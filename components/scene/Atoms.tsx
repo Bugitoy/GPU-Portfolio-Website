@@ -2,8 +2,8 @@ export default function Atoms({ z }: { z: Record<string, string> }) {
   return (
     <>
       {/* ═════ 9 · silicon lattice, in depth (starts inside the channel) ═════ */}
-      <div className={`zl Z9 ${z.z9}`}>
-        <svg className="dcdefs" width="0" height="0" aria-hidden="true">
+      <div className={`zoom-layer layer-atoms ${z.z9}`}>
+        <svg className="svg-defs" width="0" height="0" aria-hidden="true">
           <defs>
             <pattern id="atom" width="44" height="38" patternUnits="userSpaceOnUse">
               <rect width="44" height="38" fill="#141518" />
@@ -37,10 +37,10 @@ export default function Atoms({ z }: { z: Record<string, string> }) {
             </filter>
           </defs>
         </svg>
-        <div className="zart">
-          <div className="zs">
+        <div className="layer-art">
+          <div className="tilt-stage">
             <div
-              className="f zoff"
+              className="face zoom-only"
               style={{ width: '100cqw', height: '87.5cqw', left: '0', top: '0', transform: 'translateZ(0)' }}
             >
               <svg viewBox="0 0 640 560" preserveAspectRatio="none">
@@ -49,7 +49,7 @@ export default function Atoms({ z }: { z: Record<string, string> }) {
               </svg>
             </div>
             <div
-              className="f zon fade"
+              className="face settled-only edge-fade"
               style={{
                 width: '162.5cqw',
                 height: '143.75cqw',
@@ -63,7 +63,7 @@ export default function Atoms({ z }: { z: Record<string, string> }) {
               </svg>
             </div>
             <div
-              className="f zon fade"
+              className="face settled-only edge-fade"
               style={{
                 width: '162.5cqw',
                 height: '143.75cqw',
@@ -77,7 +77,7 @@ export default function Atoms({ z }: { z: Record<string, string> }) {
               </svg>
             </div>
             <div
-              className="f zon fade"
+              className="face settled-only edge-fade"
               style={{
                 width: '162.5cqw',
                 height: '143.75cqw',
@@ -91,7 +91,7 @@ export default function Atoms({ z }: { z: Record<string, string> }) {
               </svg>
             </div>
             <div
-              className="f zon fade"
+              className="face settled-only edge-fade"
               style={{
                 width: '162.5cqw',
                 height: '143.75cqw',
@@ -105,42 +105,42 @@ export default function Atoms({ z }: { z: Record<string, string> }) {
               </svg>
             </div>
             <div
-              className="f"
+              className="face"
               style={{ width: '100cqw', height: '87.5cqw', left: '0', top: '0', transform: 'translateZ(1.5625cqw)' }}
             >
               <svg viewBox="0 0 640 560" preserveAspectRatio="none">
                 <g className="glow">
-                  <circle cx="374" cy="247" r="10" className="tA" filter="url(#eblur)" />
+                  <circle cx="374" cy="247" r="10" className="text-accent" filter="url(#eblur)" />
                   <circle cx="374" cy="247" r="3.5" fill="#EFFFD6" />
                 </g>
-                <g className="glow g2">
-                  <circle cx="198" cy="152" r="10" className="tA" filter="url(#eblur)" />
+                <g className="glow glow-2">
+                  <circle cx="198" cy="152" r="10" className="text-accent" filter="url(#eblur)" />
                   <circle cx="198" cy="152" r="3.5" fill="#EFFFD6" />
                 </g>
-                <g className="glow g3">
-                  <circle cx="286" cy="361" r="10" className="tA" filter="url(#eblur)" />
+                <g className="glow glow-3">
+                  <circle cx="286" cy="361" r="10" className="text-accent" filter="url(#eblur)" />
                   <circle cx="286" cy="361" r="3.5" fill="#EFFFD6" />
                 </g>
-                <g className="glow g4">
-                  <circle cx="462" cy="133" r="10" className="tA" filter="url(#eblur)" />
+                <g className="glow glow-4">
+                  <circle cx="462" cy="133" r="10" className="text-accent" filter="url(#eblur)" />
                   <circle cx="462" cy="133" r="3.5" fill="#EFFFD6" />
                 </g>
-                <g className="glow g5">
-                  <circle cx="154" cy="323" r="10" className="tA" filter="url(#eblur)" />
+                <g className="glow glow-5">
+                  <circle cx="154" cy="323" r="10" className="text-accent" filter="url(#eblur)" />
                   <circle cx="154" cy="323" r="3.5" fill="#EFFFD6" />
                 </g>
                 <g className="glow">
-                  <circle cx="506" cy="399" r="10" className="tA" filter="url(#eblur)" />
+                  <circle cx="506" cy="399" r="10" className="text-accent" filter="url(#eblur)" />
                   <circle cx="506" cy="399" r="3.5" fill="#EFFFD6" />
                 </g>
               </svg>
             </div>
             <div
-              className="f lodp"
+              className="face lodp"
               style={{ width: '100cqw', height: '87.5cqw', left: '0', top: '0', transform: 'translateZ(6.25cqw)' }}
             >
               <svg viewBox="0 0 640 560" preserveAspectRatio="none">
-                <g className="lod">
+                <g className="parent-copy">
                   <g transform="scale(4.5714) translate(-250 -303.75)">
                     <rect x="230" y="290" width="180" height="150" fill="#1C1D20" />
                     <rect x="230" y="370" width="180" height="60" fill="#45484D" />
@@ -155,27 +155,27 @@ export default function Atoms({ z }: { z: Record<string, string> }) {
             </div>
           </div>
         </div>
-        <svg className="zlab" viewBox="0 0 640 560">
-          <g className="lbls">
-            <circle cx="335" cy="302" r="13" fill="none" stroke="#F2F2EE" className="sw15" />
-            <rect x="564" y="337" width="66" height="22" rx="3" className="bx" />
-            <text x="574" y="352" className="tb">
+        <svg className="label-layer" viewBox="0 0 640 560">
+          <g className="labels">
+            <circle cx="335" cy="302" r="13" fill="none" stroke="#F2F2EE" className="stroke-1-5" />
+            <rect x="564" y="337" width="66" height="22" rx="3" className="label-box" />
+            <text x="574" y="352" className="label-text">
               Si atom
             </text>
-            <line x1="564" y1="348" x2="335" y2="302" className="ld" />
+            <line x1="564" y1="348" x2="335" y2="302" className="leader" />
             <circle cx="335" cy="302" r="2.5" fill="#F2F2EE" />
-            <rect x="10" y="243" width="159" height="22" rx="3" className="bx" />
-            <text x="20" y="258" className="tb">
+            <rect x="10" y="243" width="159" height="22" rx="3" className="label-box" />
+            <text x="20" y="258" className="label-text">
               Si–Si bond ≈ 0.235 nm
             </text>
-            <line x1="169" y1="254" x2="308" y2="300" className="ld" />
+            <line x1="169" y1="254" x2="308" y2="300" className="leader" />
             <circle cx="308" cy="300" r="2.5" fill="#F2F2EE" />
-            <rect x="524" y="242" width="106" height="22" rx="3" className="bxA" />
-            <text x="534" y="257" className="tb tA">
+            <rect x="524" y="242" width="106" height="22" rx="3" className="label-box-accent" />
+            <text x="534" y="257" className="label-text text-accent">
               Free electron
             </text>
-            <line x1="524" y1="253" x2="378" y2="253" className="ldA" />
-            <circle cx="378" cy="253" r="2.5" className="tA" />
+            <line x1="524" y1="253" x2="378" y2="253" className="leader-accent" />
+            <circle cx="378" cy="253" r="2.5" className="text-accent" />
           </g>
         </svg>
       </div>

@@ -178,7 +178,7 @@ export function FileTree() {
     <div className="bp-tree bp-wide" role="group" aria-label="Study-Talk folder structure">
       <ul>
         <li className="bt-file">
-          <span className="n" style={{ color: 'var(--acc)' }}>
+          <span className="n" style={{ color: 'var(--accent)' }}>
             study-talk/
           </span>
         </li>

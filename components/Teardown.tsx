@@ -20,7 +20,16 @@ const LEVELS = [
 
 // the card stays a 3D scene through layer 3; layers 4+ are matched-geometry zooms
 const FIRST_ZOOM = 4;
-// zoom ratio (1/s) from each layer's parent into it — the CSS reads --pp = ratio^progress
+// the class of each matched-geometry zoom layer
+const ZOOM_LAYER: Record<number, string> = {
+  4: 'layer-package',
+  5: 'layer-die',
+  6: 'layer-sm',
+  7: 'layer-logic',
+  8: 'layer-transistor',
+  9: 'layer-atoms'
+};
+// zoom ratio (1/s) from each layer's parent into it — the CSS reads --zoom-scale = ratio^progress
 const ZOOM_RATIO: Record<number, number> = { 4: 1.7274, 5: 3.2223, 6: 12.2727, 7: 11.5628, 8: 3.8095, 9: 4.5714 };
 const ZOOM_MS = 1800;
 // when more steps are queued behind this one (fast scrolling), each zoom runs quicker so the chain keeps up
@@ -128,7 +137,7 @@ export default class Teardown extends React.Component<object, State> {
 
   // is this deep layer currently standing up in 3D? (then it needs to lie flat before the camera moves)
   raised(k: number) {
-    const zs = this.stageRef.current?.querySelector('.Z' + k + ' .zs');
+    const zs = this.stageRef.current?.querySelector('.' + ZOOM_LAYER[k] + ' .tilt-stage');
     if (!zs) return false;
     const m = getComputedStyle(zs).transform;
     if (!m || m.indexOf('matrix3d(') !== 0) return false;
@@ -138,16 +147,16 @@ export default class Teardown extends React.Component<object, State> {
   // the parent and child layers of a camera step — the only two elements that read the clock
   layerEls(from: number, to: number) {
     const k = Math.max(from, to);
-    const sel = (n: number) => '.box ' + (n < FIRST_ZOOM ? '.ZA' : '.Z' + n);
+    const sel = (n: number) => '.world .' + (n < FIRST_ZOOM ? 'layer-card' : ZOOM_LAYER[n]);
     return [sel(k - 1), sel(k)]
       .map((s) => this.stageRef.current?.querySelector<HTMLElement>(s))
       .filter((el): el is HTMLElement => !!el);
   }
 
   // one clock per step, written straight onto the two layers it moves so they stay locked frame by frame;
-  // writing it on the stage box instead would restyle every element of every layer on each frame
+  // writing it on the world box instead would restyle every element of every layer on each frame
   runZoomClock(from: number, to: number, reversing: boolean) {
-    const box = this.stageRef.current?.querySelector<HTMLElement>('.box');
+    const box = this.stageRef.current?.querySelector<HTMLElement>('.world');
     if (!box) return;
     if (this.raf) cancelAnimationFrame(this.raf);
     this.raf = 0;
@@ -160,15 +169,15 @@ export default class Teardown extends React.Component<object, State> {
     const zoom: Zoom | null = camera ? { from, to, za: begin } : null;
     this.zoom = zoom;
     this.zEls.forEach((el) => {
-      el.style.removeProperty('--za');
-      el.style.removeProperty('--pp');
+      el.style.removeProperty('--zoom-progress');
+      el.style.removeProperty('--zoom-scale');
     });
     this.zEls = camera ? this.layerEls(from, to) : [];
     const set = (z: number) => {
       const pp = String(Math.pow(ratio, z));
       for (const el of this.zEls) {
-        el.style.setProperty('--za', String(z));
-        el.style.setProperty('--pp', pp);
+        el.style.setProperty('--zoom-progress', String(z));
+        el.style.setProperty('--zoom-scale', pp);
       }
       if (this.zoom) this.zoom.za = z;
     };
@@ -224,7 +233,7 @@ export default class Teardown extends React.Component<object, State> {
     const now = Date.now();
     const quiet = now - this.lastEvt > 220;
     this.lastEvt = now;
-    const pnl = (e.target as Element).closest?.('.pnl');
+    const pnl = (e.target as Element).closest?.('.panel-copy');
     if (pnl && pnl.scrollHeight > pnl.clientHeight + 2) {
       const atTop = pnl.scrollTop <= 0;
       const atBot = pnl.scrollTop + pnl.clientHeight >= pnl.scrollHeight - 2;
@@ -267,7 +276,7 @@ export default class Teardown extends React.Component<object, State> {
     // "live" layers are the one on screen and the one just left; the CSS stops painting the rest
     const live = (on: boolean) => (on ? ' is-live' : '');
     const z: Record<string, string> = {
-      za: 'ZA ' + (lv < FIRST_ZOOM ? 'is-active' : 'is-past') + live(lv < FIRST_ZOOM || from < FIRST_ZOOM)
+      za: 'layer-card ' + (lv < FIRST_ZOOM ? 'is-active' : 'is-past') + live(lv < FIRST_ZOOM || from < FIRST_ZOOM)
     };
     for (let k = FIRST_ZOOM; k < LEVELS.length; k++) z['z' + k] = pos(k) + live(k === lv || k === from);
     const fovPos = Math.max(0, Math.min(100, ((1 - Math.log10(LEVELS[lv].m)) / 11) * 100)).toFixed(2);
@@ -275,13 +284,13 @@ export default class Teardown extends React.Component<object, State> {
     const num = String(lv + 1).padStart(2, '0');
 
     return (
-      <div className="stage" ref={this.stageRef} onWheel={(e) => this.onWheel(e)}>
-        <header className="top">
+      <div className="teardown" ref={this.stageRef} onWheel={(e) => this.onWheel(e)}>
+        <header className="site-header">
           <div className="brand">
             <b>LEFIKA MOALOSI</b>
             <span>Portfolio — an Nvidia 5090 gpu teardown</span>
           </div>
-          <nav className="links" aria-label="Links">
+          <nav className="site-links" aria-label="Links">
             <Link href="/blog">Blog</Link>
             <a href="https://github.com/Bugitoy" target="_blank" rel="noopener">
               GitHub
@@ -292,13 +301,13 @@ export default class Teardown extends React.Component<object, State> {
             <a href="mailto:lefikatmoalosi@gmail.com">Email</a>
           </nav>
         </header>
-        <div className="main">
-          <section className="viz" aria-label="GPU teardown illustration">
-            <div className="caps" aria-hidden="true">
+        <div className="teardown-grid">
+          <section className="visual" aria-label="GPU teardown illustration">
+            <div className="captions" aria-hidden="true">
               {LEVELS.map((l, i) => (
-                <p className={'cap ' + pos(i)} key={i}>
+                <p className={'caption ' + pos(i)} key={i}>
                   {l.pre}{' '}
-                  <span className="sel">
+                  <span className="caption-selection">
                     {l.key}
                     <i />
                     <i />
@@ -307,15 +316,15 @@ export default class Teardown extends React.Component<object, State> {
               ))}
             </div>
             <div className="viewport" onTouchStart={this.onTouchStart} onTouchEnd={this.onTouchEnd}>
-              <div className="fovb" aria-hidden="true">
+              <div className="fov-badge" aria-hidden="true">
                 FOV {fovVal}
               </div>
               {lv === 0 && (
-                <div className="vhint" aria-hidden="true">
+                <div className="swipe-hint" aria-hidden="true">
                   Swipe the scene or tap Dissect
                 </div>
               )}
-              <div className={'box lv-' + lv + ' from-' + from + ' dir-' + dir} aria-hidden="true">
+              <div className={'world level-' + lv + ' from-' + from + ' dir-' + dir} aria-hidden="true">
                 <Scene z={z} />
               </div>
             </div>
@@ -331,71 +340,71 @@ export default class Teardown extends React.Component<object, State> {
               restart={() => this.go(0)}
             />
           </section>
-          <aside className="fov" aria-hidden="true">
-            <p className="fovh">
+          <aside className="fov-rail" aria-hidden="true">
+            <p className="fov-heading">
               FIELD
               <br />
               OF VIEW
             </p>
-            <div className="track">
-              <span className="tick" style={{ top: '0%' }}>
+            <div className="fov-scale">
+              <span className="fov-tick" style={{ top: '0%' }}>
                 10 m
               </span>
-              <span className="tick" style={{ top: '9.09%' }}>
+              <span className="fov-tick" style={{ top: '9.09%' }}>
                 1 m
               </span>
-              <span className="tick" style={{ top: '18.18%' }}>
+              <span className="fov-tick" style={{ top: '18.18%' }}>
                 10 cm
               </span>
-              <span className="tick" style={{ top: '27.27%' }}>
+              <span className="fov-tick" style={{ top: '27.27%' }}>
                 1 cm
               </span>
-              <span className="tick" style={{ top: '36.36%' }}>
+              <span className="fov-tick" style={{ top: '36.36%' }}>
                 1 mm
               </span>
-              <span className="tick" style={{ top: '45.45%' }}>
+              <span className="fov-tick" style={{ top: '45.45%' }}>
                 100 µm
               </span>
-              <span className="tick" style={{ top: '54.55%' }}>
+              <span className="fov-tick" style={{ top: '54.55%' }}>
                 10 µm
               </span>
-              <span className="tick" style={{ top: '63.64%' }}>
+              <span className="fov-tick" style={{ top: '63.64%' }}>
                 1 µm
               </span>
-              <span className="tick" style={{ top: '72.73%' }}>
+              <span className="fov-tick" style={{ top: '72.73%' }}>
                 100 nm
               </span>
-              <span className="tick" style={{ top: '81.82%' }}>
+              <span className="fov-tick" style={{ top: '81.82%' }}>
                 10 nm
               </span>
-              <span className="tick" style={{ top: '90.91%' }}>
+              <span className="fov-tick" style={{ top: '90.91%' }}>
                 1 nm
               </span>
-              <span className="tick" style={{ top: '100%' }}>
+              <span className="fov-tick" style={{ top: '100%' }}>
                 0.1 nm
               </span>
-              <span className="mark" style={{ top: `${fovPos}%` }}>
+              <span className="fov-marker" style={{ top: `${fovPos}%` }}>
                 {fovVal}
               </span>
             </div>
           </aside>
         </div>
-        <footer className="bot">
+        <footer className="site-footer">
           <div className="legend">
             <span>
-              <i className="sw" />
+              <i className="legend-box" />
               Next layer
             </span>
             <span>
-              <i className="swl" />
+              <i className="legend-line" />
               Callout
             </span>
             <span>Illustrative · proportions approximate</span>
           </div>
-          <nav className="dots" aria-label="Layers">
+          <nav className="layer-dots" aria-label="Layers">
             {LEVELS.map((l, i) => (
               <button
-                className={i === lv ? 'dot on' : 'dot'}
+                className={i === lv ? 'layer-dot is-current' : 'layer-dot'}
                 type="button"
                 onClick={() => this.go(i)}
                 aria-label={'Layer ' + (i + 1) + ': ' + l.name}
@@ -406,8 +415,8 @@ export default class Teardown extends React.Component<object, State> {
               </button>
             ))}
           </nav>
-          <div className="nav">
-            <span className="cnt">{num} / 10</span>
+          <div className="step-nav">
+            <span className="step-count">{num} / 10</span>
             <button
               className="btn"
               type="button"
@@ -415,14 +424,14 @@ export default class Teardown extends React.Component<object, State> {
               disabled={lv === 0}
               aria-label="Back up one layer"
             >
-              <svg className="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 19V5M5 12l7-7 7 7" />
               </svg>
               Back
             </button>
-            <button className="btn pri" type="button" onClick={() => (lv === last ? this.go(0) : this.step(1))}>
+            <button className="btn btn-primary" type="button" onClick={() => (lv === last ? this.go(0) : this.step(1))}>
               {lv === last ? 'Reassemble' : 'Dissect'}
-              <svg className="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 5v14M5 12l7 7 7-7" />
               </svg>
             </button>

@@ -2,7 +2,7 @@ export default function SM({ z }: { z: Record<string, string> }) {
   return (
     <>
       {/* ═════ 6 · one SM (starts inside the die's highlighted SM tile) ═════ */}
-      <div className={`zl Z6 ${z.z6}`}>
+      <div className={`zoom-layer layer-sm ${z.z6}`}>
         <svg className="art" viewBox="0 0 640 560">
           <defs>
             <pattern id="cc2" width="27.675" height="12" patternUnits="userSpaceOnUse">
@@ -46,68 +46,68 @@ export default function SM({ z }: { z: Record<string, string> }) {
           <rect x="299.8" y="502" width="27.5" height="40" fill="#5B6470" />
           <rect x="336" y="502" width="98.7" height="40" fill="#9B5B8B" />
           <rect x="342" y="508" width="86.7" height="28" fill="none" stroke="#B87AA8" />
-          <g className="tg">
-            <rect x="231" y="110" width="59.3" height="52" rx="2" className="tgt" />
+          <g className="target">
+            <rect x="231" y="110" width="59.3" height="52" rx="2" className="target-ring" />
           </g>
-          <g className="lbls">
-            <rect x="20" y="14" width="110" height="22" rx="3" className="bx" />
-            <text x="30" y="29" className="tb">
+          <g className="labels">
+            <rect x="20" y="14" width="110" height="22" rx="3" className="label-box" />
+            <text x="30" y="29" className="label-text">
               L1 i-cache
             </text>
-            <line x1="130" y1="25" x2="205" y2="26" className="ld" />
-            <rect x="20" y="40" width="140" height="22" rx="3" className="bx" />
-            <text x="30" y="55" className="tb">
+            <line x1="130" y1="25" x2="205" y2="26" className="leader" />
+            <rect x="20" y="40" width="140" height="22" rx="3" className="label-box" />
+            <text x="30" y="55" className="label-text">
               Warp scheduler
             </text>
-            <line x1="160" y1="51" x2="205" y2="49" className="ld" />
-            <rect x="20" y="66" width="130" height="22" rx="3" className="bx" />
-            <text x="30" y="81" className="tb">
+            <line x1="160" y1="51" x2="205" y2="49" className="leader" />
+            <rect x="20" y="66" width="130" height="22" rx="3" className="label-box" />
+            <text x="30" y="81" className="label-text">
               Register file
             </text>
-            <line x1="150" y1="77" x2="205" y2="75" className="ld" />
-            <rect x="20" y="128" width="130" height="22" rx="3" className="bx" />
-            <text x="30" y="143" className="tb">
+            <line x1="150" y1="77" x2="205" y2="75" className="leader" />
+            <rect x="20" y="128" width="130" height="22" rx="3" className="label-box" />
+            <text x="30" y="143" className="label-text">
               32 CUDA cores
             </text>
-            <line x1="150" y1="139" x2="205" y2="139" className="ld" />
-            <rect x="20" y="194" width="120" height="22" rx="3" className="bx" />
-            <text x="30" y="209" className="tb">
+            <line x1="150" y1="139" x2="205" y2="139" className="leader" />
+            <rect x="20" y="194" width="120" height="22" rx="3" className="label-box" />
+            <text x="30" y="209" className="label-text">
               Tensor core
             </text>
-            <line x1="140" y1="205" x2="205" y2="200" className="ld" />
-            <rect x="20" y="222" width="120" height="22" rx="3" className="bx" />
-            <text x="30" y="237" className="tb">
+            <line x1="140" y1="205" x2="205" y2="200" className="leader" />
+            <rect x="20" y="222" width="120" height="22" rx="3" className="label-box" />
+            <text x="30" y="237" className="label-text">
               LD/ST · SFU
             </text>
-            <line x1="140" y1="233" x2="205" y2="226" className="ld" />
-            <rect x="10" y="465" width="180" height="22" rx="3" className="bx" />
-            <text x="20" y="480" className="tb">
+            <line x1="140" y1="233" x2="205" y2="226" className="leader" />
+            <rect x="10" y="465" width="180" height="22" rx="3" className="label-box" />
+            <text x="20" y="480" className="label-text">
               L1 / shared · 128 KB
             </text>
-            <line x1="190" y1="476" x2="205" y2="476" className="ld" />
-            <rect x="20" y="512" width="120" height="22" rx="3" className="bx" />
-            <text x="30" y="527" className="tb">
+            <line x1="190" y1="476" x2="205" y2="476" className="leader" />
+            <rect x="20" y="512" width="120" height="22" rx="3" className="label-box" />
+            <text x="30" y="527" className="label-text">
               Texture × 4
             </text>
-            <line x1="140" y1="523" x2="205" y2="522" className="ld" />
-            <rect x="452" y="14" width="168" height="22" rx="3" className="bx" />
-            <text x="462" y="29" className="tb">
+            <line x1="140" y1="523" x2="205" y2="522" className="leader" />
+            <rect x="452" y="14" width="168" height="22" rx="3" className="label-box" />
+            <text x="462" y="29" className="label-text">
               One SM · 1 of 192
             </text>
-            <rect x="452" y="44" width="168" height="22" rx="3" className="bx" />
-            <text x="462" y="59" className="tb">
+            <rect x="452" y="44" width="168" height="22" rx="3" className="label-box" />
+            <text x="462" y="59" className="label-text">
               4 parts · 128 cores
             </text>
-            <rect x="452" y="130" width="184" height="22" rx="3" className="bxA" />
-            <text x="462" y="145" className="tb tA">
+            <rect x="452" y="130" width="184" height="22" rx="3" className="label-box-accent" />
+            <text x="462" y="145" className="label-text text-accent">
               8 CUDA cores · next ↓
             </text>
-            <line x1="452" y1="141" x2="290" y2="141" className="ldA" />
-            <rect x="452" y="511" width="90" height="22" rx="3" className="bx" />
-            <text x="462" y="526" className="tb">
+            <line x1="452" y1="141" x2="290" y2="141" className="leader-accent" />
+            <rect x="452" y="511" width="90" height="22" rx="3" className="label-box" />
+            <text x="462" y="526" className="label-text">
               RT core
             </text>
-            <line x1="452" y1="522" x2="435" y2="522" className="ld" />
+            <line x1="452" y1="522" x2="435" y2="522" className="leader" />
           </g>
         </svg>
       </div>

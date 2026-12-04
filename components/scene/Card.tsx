@@ -2,9 +2,9 @@ export default function Card({ z }: { z: Record<string, string> }) {
   return (
     <>
       {/* ═════ 1–3 · the card as real 3D layers: shroud, fans, fins, vapor chamber, PCB ═════ */}
-      <div className={`ZA ${z.za}`}>
-        <div className="card3d">
-          <div className="pl p-pcb">
+      <div className={`layer-card ${z.za}`}>
+        <div className="card-3d">
+          <div className="card-part part-pcb">
             <svg viewBox="0 0 580 280">
               <defs>
                 <pattern id="pg" width="5" height="26" patternUnits="userSpaceOnUse">
@@ -21,13 +21,13 @@ export default function Card({ z }: { z: Record<string, string> }) {
                 </pattern>
                 <g id="ind">
                   <rect width="24" height="18" rx="2" fill="#5B6957" stroke="#3E4A3C" />
-                  <text x="12" y="11" className="tt">
+                  <text x="12" y="11" className="label-tiny">
                     R10
                   </text>
                 </g>
                 <g id="ind22">
                   <rect width="24" height="18" rx="2" fill="#7A7D80" stroke="#55585C" />
-                  <text x="12" y="11" className="tt">
+                  <text x="12" y="11" className="label-tiny">
                     R22
                   </text>
                 </g>
@@ -54,7 +54,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
                 <path
                   d="M150 120 H200 M150 330 H200 M420 120 H440 M420 330 H440 M200 360 H420 M310 300 V360 M500 150 H540 M500 300 H580"
                   stroke="#1A2A21"
-                  className="sw2"
+                  className="stroke-2"
                   fill="none"
                 />
                 <rect x="204" y="106" width="212" height="234" fill="none" stroke="#24332B" />
@@ -166,13 +166,13 @@ export default function Card({ z }: { z: Record<string, string> }) {
                 <rect x="268" y="166" width="84" height="84" fill="url(#scap)" opacity=".5" />
                 <rect x="276" y="174" width="68" height="68" rx="1" fill="#15191C" stroke="#3A4247" />
                 <path d="M276 197 H344 M276 219 H344 M299 174 V242 M321 174 V242" stroke="#1D2328" fill="none" />
-                <g className="pcbtgt">
-                  <rect x="14" y="74" width="612" height="344" rx="8" className="tgt" />
+                <g className="pcb-target">
+                  <rect x="14" y="74" width="612" height="344" rx="8" className="target-ring" />
                 </g>
               </g>
             </svg>
             <div
-              className="f pcbE"
+              className="face pcb-edge"
               style={{
                 width: '76.1719cqw',
                 height: '0.7812cqw',
@@ -182,7 +182,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f pcbE"
+              className="face pcb-edge"
               style={{
                 width: '76.1719cqw',
                 height: '0.7812cqw',
@@ -192,7 +192,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f pcbE"
+              className="face pcb-edge"
               style={{
                 width: '0.7812cqw',
                 height: '38.0859cqw',
@@ -202,7 +202,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f pcbE"
+              className="face pcb-edge"
               style={{
                 width: '0.7812cqw',
                 height: '38.0859cqw',
@@ -212,7 +212,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f pcbB"
+              className="face pcb-back"
               style={{
                 width: '76.1719cqw',
                 height: '38.0859cqw',
@@ -222,9 +222,9 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
           </div>
-          <div className="pl p-br">
+          <div className="card-part part-bracket">
             <div
-              className="f brP"
+              className="face bracket-plate"
               style={{
                 width: '9.8438cqw',
                 height: '42.5cqw',
@@ -270,7 +270,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               </svg>
             </div>
             <div
-              className="f brT"
+              className="face bracket-top"
               style={{
                 width: '2.3438cqw',
                 height: '2.5cqw',
@@ -280,7 +280,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f brP"
+              className="face bracket-plate"
               style={{
                 width: '0.9375cqw',
                 height: '3.4375cqw',
@@ -290,11 +290,20 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
           </div>
-          <div className="pl p-vc">
+          <div className="card-part part-vapor">
             <svg viewBox="0 0 580 280">
-              <path d="M60 76 H560 M70 98 H550 M80 120 H540 M70 142 H550 M60 164 H560" className="hp" />
-              <path d="M60 74 H560 M70 96 H550 M80 118 H540 M70 140 H550 M60 162 H560" className="hph" />
-              <rect x="230" y="50" width="160" height="162" rx="4" fill="#3A3C41" stroke="#5E6168" className="sw15" />
+              <path d="M60 76 H560 M70 98 H550 M80 120 H540 M70 142 H550 M60 164 H560" className="heatpipe-line" />
+              <path d="M60 74 H560 M70 96 H550 M80 118 H540 M70 140 H550 M60 162 H560" className="heatpipe-shine" />
+              <rect
+                x="230"
+                y="50"
+                width="160"
+                height="162"
+                rx="4"
+                fill="#3A3C41"
+                stroke="#5E6168"
+                className="stroke-1-5"
+              />
               <rect x="268" y="92" width="84" height="78" rx="2" fill="#B87650" />
               <rect x="276" y="100" width="68" height="62" fill="none" stroke="#D69A6E" opacity=".6" />
               <circle cx="242" cy="62" r="3.5" fill="#8A8D93" />
@@ -303,7 +312,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               <circle cx="378" cy="200" r="3.5" fill="#8A8D93" />
             </svg>
             <div
-              className="f vcE"
+              className="face vapor-edge"
               style={{
                 width: '25cqw',
                 height: '0.9375cqw',
@@ -313,7 +322,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f vcE"
+              className="face vapor-edge"
               style={{
                 width: '25cqw',
                 height: '0.9375cqw',
@@ -323,7 +332,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f vcE"
+              className="face vapor-edge"
               style={{
                 width: '0.9375cqw',
                 height: '25.3125cqw',
@@ -333,7 +342,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f vcE"
+              className="face vapor-edge"
               style={{
                 width: '0.9375cqw',
                 height: '25.3125cqw',
@@ -343,7 +352,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hpV"
+              className="face heatpipe"
               style={{
                 width: '78.125cqw',
                 height: '0.9375cqw',
@@ -353,7 +362,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hpV"
+              className="face heatpipe"
               style={{
                 width: '75cqw',
                 height: '0.9375cqw',
@@ -363,7 +372,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hpV"
+              className="face heatpipe"
               style={{
                 width: '71.875cqw',
                 height: '0.9375cqw',
@@ -373,7 +382,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hpV"
+              className="face heatpipe"
               style={{
                 width: '75cqw',
                 height: '0.9375cqw',
@@ -383,7 +392,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hpV"
+              className="face heatpipe"
               style={{
                 width: '78.125cqw',
                 height: '0.9375cqw',
@@ -393,8 +402,8 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
           </div>
-          <div className="pl p-fin">
-            <svg className="sv" viewBox="0 0 580 280" style={{ transform: 'translateZ(-5.625cqw)' }}>
+          <div className="card-part part-fins">
+            <svg className="part-svg" viewBox="0 0 580 280" style={{ transform: 'translateZ(-5.625cqw)' }}>
               <defs>
                 <pattern id="fin2" width="4" height="10" patternUnits="userSpaceOnUse">
                   <rect width="4" height="10" fill="#26282C" />
@@ -408,7 +417,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               <rect x="348" y="122" width="224" height="10" fill="#1A1B1E" />
             </svg>
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -418,7 +427,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -428,7 +437,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -438,7 +447,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -448,7 +457,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -458,7 +467,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -468,7 +477,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -478,7 +487,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -488,7 +497,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -498,7 +507,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -508,7 +517,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -518,7 +527,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -528,7 +537,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -538,7 +547,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -548,7 +557,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -558,7 +567,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -568,7 +577,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -578,7 +587,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -588,7 +597,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -598,7 +607,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -608,7 +617,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -618,7 +627,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -628,7 +637,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -638,7 +647,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -648,7 +657,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -658,7 +667,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -668,7 +677,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -678,7 +687,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -688,7 +697,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f cuH"
+              className="face copper-h"
               style={{
                 width: '35.9375cqw',
                 height: '0.9375cqw',
@@ -698,7 +707,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f cuV"
+              className="face copper-v"
               style={{
                 width: '35.9375cqw',
                 height: '0.9375cqw',
@@ -708,7 +717,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f cuH"
+              className="face copper-h"
               style={{
                 width: '35.9375cqw',
                 height: '0.9375cqw',
@@ -718,7 +727,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f cuV"
+              className="face copper-v"
               style={{
                 width: '35.9375cqw',
                 height: '0.9375cqw',
@@ -728,7 +737,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f cuH"
+              className="face copper-h"
               style={{
                 width: '35.9375cqw',
                 height: '0.9375cqw',
@@ -738,7 +747,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f cuV"
+              className="face copper-v"
               style={{
                 width: '35.9375cqw',
                 height: '0.9375cqw',
@@ -748,7 +757,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -758,7 +767,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -768,7 +777,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -778,7 +787,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -788,7 +797,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -798,7 +807,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -808,7 +817,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -818,7 +827,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -828,7 +837,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -838,7 +847,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -848,7 +857,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -858,7 +867,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -868,7 +877,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -878,7 +887,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -888,7 +897,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -898,7 +907,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -908,7 +917,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -918,7 +927,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -928,7 +937,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -938,7 +947,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -948,7 +957,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -958,7 +967,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -968,7 +977,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -978,7 +987,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -988,7 +997,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -998,7 +1007,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -1008,7 +1017,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -1018,7 +1027,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '35cqw',
@@ -1028,7 +1037,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f cuH"
+              className="face copper-h"
               style={{
                 width: '35.9375cqw',
                 height: '0.9375cqw',
@@ -1038,7 +1047,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f cuV"
+              className="face copper-v"
               style={{
                 width: '35.9375cqw',
                 height: '0.9375cqw',
@@ -1048,7 +1057,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f cuH"
+              className="face copper-h"
               style={{
                 width: '35.9375cqw',
                 height: '0.9375cqw',
@@ -1058,7 +1067,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f cuV"
+              className="face copper-v"
               style={{
                 width: '35.9375cqw',
                 height: '0.9375cqw',
@@ -1068,7 +1077,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f cuH"
+              className="face copper-h"
               style={{
                 width: '35.9375cqw',
                 height: '0.9375cqw',
@@ -1078,7 +1087,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f cuV"
+              className="face copper-v"
               style={{
                 width: '35.9375cqw',
                 height: '0.9375cqw',
@@ -1088,7 +1097,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '21.875cqw',
@@ -1098,7 +1107,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '21.875cqw',
@@ -1108,7 +1117,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '21.875cqw',
@@ -1118,7 +1127,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '21.875cqw',
@@ -1128,7 +1137,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '21.875cqw',
@@ -1138,7 +1147,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '21.875cqw',
@@ -1148,7 +1157,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '21.875cqw',
@@ -1158,7 +1167,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f fin"
+              className="face fin"
               style={{
                 width: '5.625cqw',
                 height: '21.875cqw',
@@ -1168,7 +1177,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f cuH"
+              className="face copper-h"
               style={{
                 width: '10.3125cqw',
                 height: '0.9375cqw',
@@ -1178,7 +1187,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f cuV"
+              className="face copper-v"
               style={{
                 width: '10.3125cqw',
                 height: '0.9375cqw',
@@ -1188,7 +1197,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f cuH"
+              className="face copper-h"
               style={{
                 width: '10.3125cqw',
                 height: '0.9375cqw',
@@ -1198,7 +1207,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f cuV"
+              className="face copper-v"
               style={{
                 width: '10.3125cqw',
                 height: '0.9375cqw',
@@ -1208,24 +1217,24 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
           </div>
-          <div className="pl p-fan">
+          <div className="card-part part-fans">
             <svg viewBox="0 0 580 280">
               <g transform="translate(165 131.5)">
-                <circle r="34" fill="#2C2E32" stroke="#5E5A55" className="sw15" />
+                <circle r="34" fill="#2C2E32" stroke="#5E5A55" className="stroke-1-5" />
                 <circle r="28" className="ring" />
                 <circle r="22" className="ring" />
                 <circle r="16" className="ring" />
                 <circle r="10" className="ring" />
               </g>
               <g transform="translate(455 131.5)">
-                <circle r="34" fill="#2C2E32" stroke="#5E5A55" className="sw15" />
+                <circle r="34" fill="#2C2E32" stroke="#5E5A55" className="stroke-1-5" />
                 <circle r="28" className="ring" />
                 <circle r="22" className="ring" />
                 <circle r="16" className="ring" />
                 <circle r="10" className="ring" />
               </g>
             </svg>
-            <svg className="sv" viewBox="0 0 580 280" style={{ transform: 'translateZ(-1.875cqw)' }}>
+            <svg className="part-svg" viewBox="0 0 580 280" style={{ transform: 'translateZ(-1.875cqw)' }}>
               <g transform="translate(165 131.5)">
                 <circle r="110" fill="none" stroke="#3A3C41" strokeWidth="3" />
                 <path
@@ -1248,7 +1257,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               </g>
             </svg>
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1258,7 +1267,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1268,7 +1277,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1278,7 +1287,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1288,7 +1297,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1298,7 +1307,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1308,7 +1317,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1318,7 +1327,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1328,7 +1337,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1338,7 +1347,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1348,7 +1357,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1358,7 +1367,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1368,7 +1377,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1378,7 +1387,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1388,7 +1397,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1398,7 +1407,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1408,7 +1417,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1418,7 +1427,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1428,7 +1437,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1438,7 +1447,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1448,7 +1457,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1458,7 +1467,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1468,7 +1477,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1478,7 +1487,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1488,7 +1497,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1498,7 +1507,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1508,7 +1517,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1518,7 +1527,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1528,7 +1537,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1538,7 +1547,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1547,47 +1556,50 @@ export default function Card({ z }: { z: Record<string, string> }) {
                 transform: 'rotateZ(324deg) translateY(-5.1562cqw) translateZ(-0.9375cqw) rotateX(90deg)'
               }}
             />
-            <div className="rz" style={{ left: '25.7812cqw', top: '20.5469cqw', transform: 'translateZ(-0.9375cqw)' }}>
-              <div className="rot">
-                <div className="bd" style={{ transform: 'rotateZ(0deg) rotateX(26deg) scale(.92)' }}>
+            <div
+              className="fan-rotor"
+              style={{ left: '25.7812cqw', top: '20.5469cqw', transform: 'translateZ(-0.9375cqw)' }}
+            >
+              <div className="fan-spin">
+                <div className="blade" style={{ transform: 'rotateZ(0deg) rotateX(26deg) scale(.92)' }}>
                   <svg viewBox="0 -45 120 60">
-                    <path className="bdp" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
+                    <path className="blade-path" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
                   </svg>
                 </div>
-                <div className="bd" style={{ transform: 'rotateZ(51.4286deg) rotateX(26deg) scale(.92)' }}>
+                <div className="blade" style={{ transform: 'rotateZ(51.4286deg) rotateX(26deg) scale(.92)' }}>
                   <svg viewBox="0 -45 120 60">
-                    <path className="bdp" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
+                    <path className="blade-path" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
                   </svg>
                 </div>
-                <div className="bd" style={{ transform: 'rotateZ(102.8571deg) rotateX(26deg) scale(.92)' }}>
+                <div className="blade" style={{ transform: 'rotateZ(102.8571deg) rotateX(26deg) scale(.92)' }}>
                   <svg viewBox="0 -45 120 60">
-                    <path className="bdp" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
+                    <path className="blade-path" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
                   </svg>
                 </div>
-                <div className="bd" style={{ transform: 'rotateZ(154.2857deg) rotateX(26deg) scale(.92)' }}>
+                <div className="blade" style={{ transform: 'rotateZ(154.2857deg) rotateX(26deg) scale(.92)' }}>
                   <svg viewBox="0 -45 120 60">
-                    <path className="bdp" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
+                    <path className="blade-path" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
                   </svg>
                 </div>
-                <div className="bd" style={{ transform: 'rotateZ(205.7143deg) rotateX(26deg) scale(.92)' }}>
+                <div className="blade" style={{ transform: 'rotateZ(205.7143deg) rotateX(26deg) scale(.92)' }}>
                   <svg viewBox="0 -45 120 60">
-                    <path className="bdp" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
+                    <path className="blade-path" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
                   </svg>
                 </div>
-                <div className="bd" style={{ transform: 'rotateZ(257.1429deg) rotateX(26deg) scale(.92)' }}>
+                <div className="blade" style={{ transform: 'rotateZ(257.1429deg) rotateX(26deg) scale(.92)' }}>
                   <svg viewBox="0 -45 120 60">
-                    <path className="bdp" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
+                    <path className="blade-path" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
                   </svg>
                 </div>
-                <div className="bd" style={{ transform: 'rotateZ(308.5714deg) rotateX(26deg) scale(.92)' }}>
+                <div className="blade" style={{ transform: 'rotateZ(308.5714deg) rotateX(26deg) scale(.92)' }}>
                   <svg viewBox="0 -45 120 60">
-                    <path className="bdp" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
+                    <path className="blade-path" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
                   </svg>
                 </div>
               </div>
             </div>
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1597,7 +1609,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1607,7 +1619,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1617,7 +1629,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1627,7 +1639,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1637,7 +1649,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1647,7 +1659,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1657,7 +1669,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1667,7 +1679,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1677,7 +1689,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1687,7 +1699,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1697,7 +1709,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1707,7 +1719,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1717,7 +1729,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1727,7 +1739,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1737,7 +1749,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1747,7 +1759,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1757,7 +1769,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1767,7 +1779,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1777,7 +1789,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f frR"
+              className="face fan-ring"
               style={{
                 width: '5.5871cqw',
                 height: '1.875cqw',
@@ -1787,7 +1799,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1797,7 +1809,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1807,7 +1819,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1817,7 +1829,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1827,7 +1839,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1837,7 +1849,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1847,7 +1859,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1857,7 +1869,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1867,7 +1879,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1877,7 +1889,7 @@ export default function Card({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f hubR"
+              className="face fan-hub"
               style={{
                 width: '3.396cqw',
                 height: '1.875cqw',
@@ -1886,50 +1898,53 @@ export default function Card({ z }: { z: Record<string, string> }) {
                 transform: 'rotateZ(324deg) translateY(-5.1562cqw) translateZ(-0.9375cqw) rotateX(90deg)'
               }}
             />
-            <div className="rz" style={{ left: '71.0938cqw', top: '20.5469cqw', transform: 'translateZ(-0.9375cqw)' }}>
-              <div className="rot">
-                <div className="bd" style={{ transform: 'rotateZ(0deg) rotateX(26deg) scale(.92)' }}>
+            <div
+              className="fan-rotor"
+              style={{ left: '71.0938cqw', top: '20.5469cqw', transform: 'translateZ(-0.9375cqw)' }}
+            >
+              <div className="fan-spin">
+                <div className="blade" style={{ transform: 'rotateZ(0deg) rotateX(26deg) scale(.92)' }}>
                   <svg viewBox="0 -45 120 60">
-                    <path className="bdp" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
+                    <path className="blade-path" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
                   </svg>
                 </div>
-                <div className="bd" style={{ transform: 'rotateZ(51.4286deg) rotateX(26deg) scale(.92)' }}>
+                <div className="blade" style={{ transform: 'rotateZ(51.4286deg) rotateX(26deg) scale(.92)' }}>
                   <svg viewBox="0 -45 120 60">
-                    <path className="bdp" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
+                    <path className="blade-path" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
                   </svg>
                 </div>
-                <div className="bd" style={{ transform: 'rotateZ(102.8571deg) rotateX(26deg) scale(.92)' }}>
+                <div className="blade" style={{ transform: 'rotateZ(102.8571deg) rotateX(26deg) scale(.92)' }}>
                   <svg viewBox="0 -45 120 60">
-                    <path className="bdp" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
+                    <path className="blade-path" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
                   </svg>
                 </div>
-                <div className="bd" style={{ transform: 'rotateZ(154.2857deg) rotateX(26deg) scale(.92)' }}>
+                <div className="blade" style={{ transform: 'rotateZ(154.2857deg) rotateX(26deg) scale(.92)' }}>
                   <svg viewBox="0 -45 120 60">
-                    <path className="bdp" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
+                    <path className="blade-path" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
                   </svg>
                 </div>
-                <div className="bd" style={{ transform: 'rotateZ(205.7143deg) rotateX(26deg) scale(.92)' }}>
+                <div className="blade" style={{ transform: 'rotateZ(205.7143deg) rotateX(26deg) scale(.92)' }}>
                   <svg viewBox="0 -45 120 60">
-                    <path className="bdp" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
+                    <path className="blade-path" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
                   </svg>
                 </div>
-                <div className="bd" style={{ transform: 'rotateZ(257.1429deg) rotateX(26deg) scale(.92)' }}>
+                <div className="blade" style={{ transform: 'rotateZ(257.1429deg) rotateX(26deg) scale(.92)' }}>
                   <svg viewBox="0 -45 120 60">
-                    <path className="bdp" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
+                    <path className="blade-path" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
                   </svg>
                 </div>
-                <div className="bd" style={{ transform: 'rotateZ(308.5714deg) rotateX(26deg) scale(.92)' }}>
+                <div className="blade" style={{ transform: 'rotateZ(308.5714deg) rotateX(26deg) scale(.92)' }}>
                   <svg viewBox="0 -45 120 60">
-                    <path className="bdp" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
+                    <path className="blade-path" d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" />
                   </svg>
                 </div>
               </div>
             </div>
           </div>
-          <div className="pl p-sh">
+          <div className="card-part part-shroud">
             <svg viewBox="0 0 580 280">
               <path
-                className="eo"
+                className="evenodd"
                 d="M62 10 H558 A22 22 0 0 1 580 32 V231 A22 22 0 0 1 558 253 H62 A22 22 0 0 1 40 231 V32 A22 22 0 0 1 62 10 Z M55 131.5 A110 110 0 1 0 275 131.5 A110 110 0 1 0 55 131.5 Z M345 131.5 A110 110 0 1 0 565 131.5 A110 110 0 1 0 345 131.5 Z"
                 fill="#232427"
                 stroke="#6A655F"
@@ -1938,45 +1953,45 @@ export default function Card({ z }: { z: Record<string, string> }) {
               <polygon points="232,243 388,243 310,131.5" fill="#2E2F33" />
               <circle cx="165" cy="131.5" r="110" className="ring" />
               <circle cx="455" cy="131.5" r="110" className="ring" />
-              <circle cx="165" cy="131.5" r="114" fill="none" stroke="#34363A" className="sw2" />
-              <circle cx="455" cy="131.5" r="114" fill="none" stroke="#34363A" className="sw2" />
-              <path d="M232 20 L388 243 M388 20 L232 243" className="xf" />
-              <path d="M232 20 L388 243 M388 20 L232 243" className="xfh" />
+              <circle cx="165" cy="131.5" r="114" fill="none" stroke="#34363A" className="stroke-2" />
+              <circle cx="455" cy="131.5" r="114" fill="none" stroke="#34363A" className="stroke-2" />
+              <path d="M232 20 L388 243 M388 20 L232 243" className="xframe" />
+              <path d="M232 20 L388 243 M388 20 L232 243" className="xframe-shine" />
               <rect x="292" y="2" width="36" height="10" rx="2" fill="#0B0B0C" stroke="#55585E" />
               <path
                 d="M62 10 H558 A22 22 0 0 1 580 32 V231 A22 22 0 0 1 558 253 H62 A22 22 0 0 1 40 231 V32 A22 22 0 0 1 62 10 Z"
                 fill="none"
                 stroke="#6A655F"
-                className="sw3"
+                className="stroke-3"
               />
             </svg>
-            <svg className="sv" viewBox="0 0 580 280" style={{ transform: 'translateZ(-0.3906cqw)' }}>
+            <svg className="part-svg" viewBox="0 0 580 280" style={{ transform: 'translateZ(-0.3906cqw)' }}>
               <path
-                className="eo shs"
+                className="evenodd shroud-stroke"
                 d="M62 10 H558 A22 22 0 0 1 580 32 V231 A22 22 0 0 1 558 253 H62 A22 22 0 0 1 40 231 V32 A22 22 0 0 1 62 10 Z M55 131.5 A110 110 0 1 0 275 131.5 A110 110 0 1 0 55 131.5 Z M345 131.5 A110 110 0 1 0 565 131.5 A110 110 0 1 0 345 131.5 Z"
                 fill="#1F2023"
                 stroke="#3A3835"
               />
             </svg>
-            <svg className="sv" viewBox="0 0 580 280" style={{ transform: 'translateZ(-0.7812cqw)' }}>
+            <svg className="part-svg" viewBox="0 0 580 280" style={{ transform: 'translateZ(-0.7812cqw)' }}>
               <path
-                className="eo shs"
+                className="evenodd shroud-stroke"
                 d="M62 10 H558 A22 22 0 0 1 580 32 V231 A22 22 0 0 1 558 253 H62 A22 22 0 0 1 40 231 V32 A22 22 0 0 1 62 10 Z M55 131.5 A110 110 0 1 0 275 131.5 A110 110 0 1 0 55 131.5 Z M345 131.5 A110 110 0 1 0 565 131.5 A110 110 0 1 0 345 131.5 Z"
                 fill="#1A1B1D"
                 stroke="#3A3835"
               />
             </svg>
-            <svg className="sv" viewBox="0 0 580 280" style={{ transform: 'translateZ(-1.1719cqw)' }}>
+            <svg className="part-svg" viewBox="0 0 580 280" style={{ transform: 'translateZ(-1.1719cqw)' }}>
               <path
-                className="eo shs"
+                className="evenodd shroud-stroke"
                 d="M62 10 H558 A22 22 0 0 1 580 32 V231 A22 22 0 0 1 558 253 H62 A22 22 0 0 1 40 231 V32 A22 22 0 0 1 62 10 Z M55 131.5 A110 110 0 1 0 275 131.5 A110 110 0 1 0 55 131.5 Z M345 131.5 A110 110 0 1 0 565 131.5 A110 110 0 1 0 345 131.5 Z"
                 fill="#161718"
                 stroke="#3A3835"
               />
             </svg>
-            <svg className="sv" viewBox="0 0 580 280" style={{ transform: 'translateZ(-1.5625cqw)' }}>
+            <svg className="part-svg" viewBox="0 0 580 280" style={{ transform: 'translateZ(-1.5625cqw)' }}>
               <path
-                className="eo shs"
+                className="evenodd shroud-stroke"
                 d="M62 10 H558 A22 22 0 0 1 580 32 V231 A22 22 0 0 1 558 253 H62 A22 22 0 0 1 40 231 V32 A22 22 0 0 1 62 10 Z M55 131.5 A110 110 0 1 0 275 131.5 A110 110 0 1 0 55 131.5 Z M345 131.5 A110 110 0 1 0 565 131.5 A110 110 0 1 0 345 131.5 Z"
                 fill="#121314"
                 stroke="#3A3835"
@@ -1986,121 +2001,121 @@ export default function Card({ z }: { z: Record<string, string> }) {
         </div>
       </div>
       {/* labels for the card (front view) */}
-      <svg className="ov ov1" viewBox="0 0 640 560">
-        <rect x="62" y="142" width="556" height="259" rx="26" className="tgt" />
-        <text x="20" y="104" className="tl">
+      <svg className="overlay overlay-card" viewBox="0 0 640 560">
+        <rect x="62" y="142" width="556" height="259" rx="26" className="target-ring" />
+        <text x="20" y="104" className="label-title">
           I/O BRACKET
         </text>
-        <text x="20" y="120" className="ts">
+        <text x="20" y="120" className="label-sub">
           3× DisplayPort · 1× HDMI
         </text>
-        <polyline points="58,146 58,128" className="ld" />
-        <text x="340" y="104" className="tl tm">
+        <polyline points="58,146 58,128" className="leader" />
+        <text x="340" y="104" className="label-title text-middle">
           12V-2×6 POWER
         </text>
-        <polyline points="340,112 340,140" className="ld" />
+        <polyline points="340,112 340,140" className="leader" />
         <circle cx="340" cy="140" r="3" fill="#F2F2EE" />
-        <text x="610" y="104" className="tl te">
+        <text x="610" y="104" className="label-title text-end">
           AXIAL FAN × 2
         </text>
-        <polyline points="560,112 520,166" className="ld" />
+        <polyline points="560,112 520,166" className="leader" />
         <circle cx="520" cy="166" r="3" fill="#F2F2EE" />
-        <path d="M70 432 V448 M610 432 V448 M70 440 H610" className="dim" />
-        <text x="340" y="456" className="ts tm">
+        <path d="M70 432 V448 M610 432 V448 M70 440 H610" className="dimension" />
+        <text x="340" y="456" className="label-sub text-middle">
           304 mm
         </text>
-        <path d="M618 150 H630 M618 393 H630 M626 150 V393" className="dim" />
-        <text x="0" y="0" className="ts tm" transform="translate(638 271) rotate(90)">
+        <path d="M618 150 H630 M618 393 H630 M626 150 V393" className="dimension" />
+        <text x="0" y="0" className="label-sub text-middle" transform="translate(638 271) rotate(90)">
           137 mm
         </text>
-        <polyline points="200,416 200,490" className="ld" />
-        <text x="120" y="506" className="tl">
+        <polyline points="200,416 200,490" className="leader" />
+        <text x="120" y="506" className="label-title">
           PCIe 5.0 ×16
         </text>
-        <polyline points="412,372 520,486" className="ld" />
+        <polyline points="412,372 520,486" className="leader" />
         <circle cx="412" cy="372" r="3" fill="#F2F2EE" />
-        <text x="610" y="506" className="tl te">
+        <text x="610" y="506" className="label-title text-end">
           X-FRAME · FLOW-THROUGH
         </text>
-        <text x="610" y="524" className="ts te">
+        <text x="610" y="524" className="label-sub text-end">
           take it apart · next layer ↓
         </text>
       </svg>
       {/* labels for the exploded view (positions are the projected 3D anchor points) */}
-      <svg className="ov ov2" viewBox="0 0 640 560">
-        <text x="20" y="120" className="tl">
+      <svg className="overlay overlay-cooler" viewBox="0 0 640 560">
+        <text x="20" y="120" className="label-title">
           SHROUD · X-FRAME
         </text>
-        <polyline points="182,135 152,128 20,128" className="ld" />
+        <polyline points="182,135 152,128 20,128" className="leader" />
         <circle cx="182" cy="135" r="3" fill="#F2F2EE" />
-        <text x="620" y="124" className="tl te">
+        <text x="620" y="124" className="label-title text-end">
           AXIAL FANS × 2
         </text>
-        <polyline points="459,145 482,132 620,132" className="ld" />
+        <polyline points="459,145 482,132 620,132" className="leader" />
         <circle cx="459" cy="145" r="3" fill="#F2F2EE" />
-        <text x="620" y="222" className="tl te">
+        <text x="620" y="222" className="label-title text-end">
           FIN STACKS
         </text>
-        <polyline points="483,236 500,230 620,230" className="ld" />
+        <polyline points="483,236 500,230 620,230" className="leader" />
         <circle cx="483" cy="236" r="3" fill="#F2F2EE" />
-        <text x="620" y="294" className="tl te">
+        <text x="620" y="294" className="label-title text-end">
           VAPOR CHAMBER
         </text>
-        <text x="620" y="320" className="ts te">
+        <text x="620" y="320" className="label-sub text-end">
           + 5 heatpipes
         </text>
-        <polyline points="447,302 620,302" className="ld" />
+        <polyline points="447,302 620,302" className="leader" />
         <circle cx="447" cy="302" r="3" fill="#F2F2EE" />
-        <text x="20" y="512" className="tl tA">
+        <text x="20" y="512" className="label-title text-accent">
           PCB
         </text>
-        <text x="20" y="528" className="ts">
+        <text x="20" y="528" className="label-sub">
           next layer ↓
         </text>
-        <polyline points="267,426 60,498" className="ldA" />
-        <circle cx="267" cy="426" r="3" className="tA" />
-        <text x="320" y="552" className="tl tm">
+        <polyline points="267,426 60,498" className="leader-accent" />
+        <circle cx="267" cy="426" r="3" className="text-accent" />
+        <text x="320" y="552" className="label-title text-middle">
           EXPLODED · DOUBLE FLOW-THROUGH
         </text>
       </svg>
       {/* labels for the board (top view) */}
-      <svg className="ov ov3" viewBox="0 0 640 560">
-        <rect x="244" y="142" width="132" height="132" rx="4" className="tgt" />
-        <rect x="40" y="46" width="152" height="22" rx="3" className="bx" />
-        <text x="50" y="61" className="tb">
+      <svg className="overlay overlay-board" viewBox="0 0 640 560">
+        <rect x="244" y="142" width="132" height="132" rx="4" className="target-ring" />
+        <rect x="40" y="46" width="152" height="22" rx="3" className="label-box" />
+        <text x="50" y="61" className="label-text">
           Power stages · VRM
         </text>
-        <line x1="92" y1="68" x2="92" y2="90" className="ld" />
-        <rect x="236" y="46" width="168" height="22" rx="3" className="bx" />
-        <text x="246" y="61" className="tb">
+        <line x1="92" y1="68" x2="92" y2="90" className="leader" />
+        <rect x="236" y="46" width="168" height="22" rx="3" className="label-box" />
+        <text x="246" y="61" className="label-text">
           GDDR7 × 16 · 32 GB
         </text>
-        <line x1="320" y1="68" x2="320" y2="112" className="ld" />
-        <rect x="470" y="46" width="130" height="22" rx="3" className="bx" />
-        <text x="480" y="61" className="tb">
+        <line x1="320" y1="68" x2="320" y2="112" className="leader" />
+        <rect x="470" y="46" width="130" height="22" rx="3" className="label-box" />
+        <text x="480" y="61" className="label-text">
           12V-2×6 power
         </text>
-        <line x1="574" y1="68" x2="574" y2="84" className="ld" />
-        <rect x="4" y="430" width="140" height="22" rx="3" className="bx" />
-        <text x="14" y="445" className="tb">
+        <line x1="574" y1="68" x2="574" y2="84" className="leader" />
+        <rect x="4" y="430" width="140" height="22" rx="3" className="label-box" />
+        <text x="14" y="445" className="label-text">
           3× DP · 1× HDMI
         </text>
-        <line x1="26" y1="430" x2="26" y2="298" className="ld" />
-        <rect x="200" y="430" width="120" height="22" rx="3" className="bx" />
-        <text x="210" y="445" className="tb">
+        <line x1="26" y1="430" x2="26" y2="298" className="leader" />
+        <rect x="200" y="430" width="120" height="22" rx="3" className="label-box" />
+        <text x="210" y="445" className="label-text">
           PCIe 5.0 ×16
         </text>
-        <line x1="256" y1="430" x2="256" y2="412" className="ld" />
-        <rect x="344" y="430" width="232" height="22" rx="3" className="bxA" />
-        <text x="354" y="445" className="tb tA">
+        <line x1="256" y1="430" x2="256" y2="412" className="leader" />
+        <rect x="344" y="430" width="232" height="22" rx="3" className="label-box-accent" />
+        <text x="354" y="445" className="label-text text-accent">
           GPU under the shim · next ↓
         </text>
-        <polyline points="372,430 372,274" className="ldA" />
-        <rect x="470" y="470" width="150" height="22" rx="3" className="bx" />
-        <text x="480" y="485" className="tb">
+        <polyline points="372,430 372,274" className="leader-accent" />
+        <rect x="470" y="470" width="150" height="22" rx="3" className="label-box" />
+        <text x="480" y="485" className="label-text">
           Polymer caps
         </text>
-        <polyline points="494,470 494,370" className="ld" />
+        <polyline points="494,470 494,370" className="leader" />
       </svg>
     </>
   );

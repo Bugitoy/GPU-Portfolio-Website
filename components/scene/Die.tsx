@@ -2,7 +2,7 @@ export default function Die({ z }: { z: Record<string, string> }) {
   return (
     <>
       {/* ═════ 5 · die floorplan (starts inside the package's die) ═════ */}
-      <div className={`zl Z5 ${z.z5}`}>
+      <div className={`zoom-layer layer-die ${z.z5}`}>
         <svg className="art" viewBox="0 0 640 560">
           <defs>
             <g id="smp">
@@ -56,34 +56,34 @@ export default function Die({ z }: { z: Record<string, string> }) {
           <use href="#gpc" transform="translate(328 288)" />
           <use href="#gpc" transform="translate(416 288)" />
           <use href="#gpc" transform="translate(504 288)" />
-          <g className="tg">
-            <rect x="258" y="106" width="24" height="48" rx="2" className="tgt" />
+          <g className="target">
+            <rect x="258" y="106" width="24" height="48" rx="2" className="target-ring" />
           </g>
-          <g className="lbls">
-            <rect x="82" y="253" width="96" height="22" rx="3" className="bx" />
-            <text x="96" y="268" className="tb">
+          <g className="labels">
+            <rect x="82" y="253" width="96" height="22" rx="3" className="label-box" />
+            <text x="96" y="268" className="label-text">
               L2 cache
             </text>
-            <rect x="36" y="506" width="196" height="22" rx="3" className="bx" />
-            <text x="46" y="521" className="tb">
+            <rect x="36" y="506" width="196" height="22" rx="3" className="label-box" />
+            <text x="46" y="521" className="label-text">
               GPC × 12 · 16 SMs each
             </text>
-            <polyline points="82,506 82,464" className="ld" />
-            <rect x="248" y="506" width="140" height="22" rx="3" className="bx" />
-            <text x="258" y="521" className="tb">
+            <polyline points="82,506 82,464" className="leader" />
+            <rect x="248" y="506" width="140" height="22" rx="3" className="label-box" />
+            <text x="258" y="521" className="label-text">
               Hub · PCIe · media
             </text>
-            <polyline points="325,506 325,276" className="ld" />
-            <rect x="404" y="506" width="196" height="22" rx="3" className="bx" />
-            <text x="414" y="521" className="tb">
+            <polyline points="325,506 325,276" className="leader" />
+            <rect x="404" y="506" width="196" height="22" rx="3" className="label-box" />
+            <text x="414" y="521" className="label-text">
               512-bit GDDR7 PHY
             </text>
-            <polyline points="500,506 500,480" className="ld" />
-            <rect x="340" y="4" width="196" height="22" rx="3" className="bxA" />
-            <text x="350" y="19" className="tb tA">
+            <polyline points="500,506 500,480" className="leader" />
+            <rect x="340" y="4" width="196" height="22" rx="3" className="label-box-accent" />
+            <text x="350" y="19" className="label-text text-accent">
               One SM of 192 · next ↓
             </text>
-            <polyline points="340,15 282,106" className="ldA" />
+            <polyline points="340,15 282,106" className="leader-accent" />
           </g>
         </svg>
       </div>

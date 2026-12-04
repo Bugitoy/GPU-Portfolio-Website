@@ -1,11 +1,11 @@
 export default function CardPanel() {
   return (
     <>
-      <div className="pnl">
-        <p className="kick">Layer 02 / 10 · The card</p>
-        <div className="bar" />
-        <h2 className="ttl">Spec sheet</h2>
-        <p className="sub">Every card ships with one. Here's what's on mine.</p>
+      <div className="panel-copy">
+        <p className="kicker">Layer 02 / 10 · The card</p>
+        <div className="accent-bar" />
+        <h2 className="panel-title">Spec sheet</h2>
+        <p className="subtitle">Every card ships with one. Here's what's on mine.</p>
         <dl className="spec">
           <dt>Programming languages</dt>
           <dd>C · C++ · CUDA · Python · Rust · C# · JavaScript · TypeScript</dd>

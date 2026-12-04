@@ -1,18 +1,18 @@
 export default function BoardPanel() {
   return (
     <>
-      <div className="pnl">
-        <p className="kick">Layer 04 / 10 · The PCB</p>
-        <div className="bar" />
-        <h2 className="ttl">Experience</h2>
-        <p className="sub">The traces everything else runs on</p>
-        <div className="item">
-          <div className="ih">
+      <div className="panel-copy">
+        <p className="kicker">Layer 04 / 10 · The PCB</p>
+        <div className="accent-bar" />
+        <h2 className="panel-title">Experience</h2>
+        <p className="subtitle">The traces everything else runs on</p>
+        <div className="entry">
+          <div className="entry-head">
             <h3>Graphics Engineer</h3>
-            <span className="when">Jan – May 2026</span>
+            <span className="entry-date">Jan – May 2026</span>
           </div>
-          <p className="org">Experiential Exploratory Program · University of Cincinnati</p>
-          <ul className="bul">
+          <p className="entry-org">Experiential Exploratory Program · University of Cincinnati</p>
+          <ul className="bullets">
             <li>
               Architected a high-performance, multithreaded CPU path tracer in C++ with Vulkan/Walnut, using a Surface
               Area Heuristic (SAH) BVH to accelerate ray–primitive intersections on complex polygon meshes.
@@ -41,7 +41,7 @@ export default function BoardPanel() {
               <span>rays per second</span>
             </div>
           </div>
-          <a className="lnk" href="https://github.com/Bugitoy/RayTracing" target="_blank" rel="noopener">
+          <a className="entry-link" href="https://github.com/Bugitoy/RayTracing" target="_blank" rel="noopener">
             View code ↗
           </a>
           <blockquote className="quote">
@@ -52,13 +52,13 @@ export default function BoardPanel() {
             <cite>Liz Pawley · his instructor for the program</cite>
           </blockquote>
         </div>
-        <div className="item">
-          <div className="ih">
+        <div className="entry">
+          <div className="entry-head">
             <h3>NVIDIA Summer Bridge Program</h3>
-            <span className="when">Jun – Aug 2025</span>
+            <span className="entry-date">Jun – Aug 2025</span>
           </div>
-          <p className="org">NVIDIA · Remote</p>
-          <ul className="bul">
+          <p className="entry-org">NVIDIA · Remote</p>
+          <ul className="bullets">
             <li>Selected for NVIDIA's early-talent program exploring its products, technologies and culture.</li>
             <li>Studied the chip design cycle, from architecture through fabrication to productization.</li>
           </ul>

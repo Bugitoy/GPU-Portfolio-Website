@@ -2,8 +2,8 @@ export default function Logic({ z }: { z: Record<string, string> }) {
   return (
     <>
       {/* ═════ 7 · standard cells under their metal stack (start inside the SM's highlighted cores) ═════ */}
-      <div className={`zl Z7 ${z.z7}`}>
-        <svg className="dcdefs" width="0" height="0" aria-hidden="true">
+      <div className={`zoom-layer layer-logic ${z.z7}`}>
+        <svg className="svg-defs" width="0" height="0" aria-hidden="true">
           <defs>
             <pattern id="cell" width="24" height="48" patternUnits="userSpaceOnUse">
               <rect width="24" height="48" fill="#2E3034" />
@@ -31,10 +31,10 @@ export default function Logic({ z }: { z: Record<string, string> }) {
             </pattern>
           </defs>
         </svg>
-        <div className="zart">
-          <div className="zs">
+        <div className="layer-art">
+          <div className="tilt-stage">
             <div
-              className="f zon fade"
+              className="face settled-only edge-fade"
               style={{
                 width: '200cqw',
                 height: '175cqw',
@@ -56,7 +56,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               </svg>
             </div>
             <div
-              className="f"
+              className="face"
               style={{ width: '100cqw', height: '87.5cqw', left: '0', top: '0', transform: 'translateZ(0)' }}
             >
               <svg viewBox="0 0 640 560" preserveAspectRatio="none">
@@ -71,7 +71,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               </svg>
             </div>
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -82,7 +82,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -93,7 +93,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -104,7 +104,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -115,7 +115,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -126,7 +126,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -137,7 +137,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -148,7 +148,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -159,7 +159,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -170,7 +170,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -181,7 +181,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -192,7 +192,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -203,7 +203,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -214,7 +214,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -225,7 +225,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -236,7 +236,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -247,7 +247,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -258,7 +258,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -269,7 +269,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -280,7 +280,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -291,7 +291,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -302,7 +302,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -313,7 +313,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -324,7 +324,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '100cqw',
                 height: '0.4688cqw',
@@ -335,7 +335,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.7812cqw',
@@ -345,7 +345,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.4688cqw',
@@ -355,7 +355,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -365,7 +365,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -375,7 +375,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '15cqw',
                 height: '0.7812cqw',
@@ -385,7 +385,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '15cqw',
                 height: '0.4688cqw',
@@ -395,7 +395,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -405,7 +405,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -415,7 +415,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '15cqw',
                 height: '0.7812cqw',
@@ -425,7 +425,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '15cqw',
                 height: '0.4688cqw',
@@ -435,7 +435,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -445,7 +445,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -455,7 +455,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '13.75cqw',
                 height: '0.7812cqw',
@@ -465,7 +465,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '13.75cqw',
                 height: '0.4688cqw',
@@ -475,7 +475,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -485,7 +485,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -495,7 +495,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '15cqw',
                 height: '0.7812cqw',
@@ -505,7 +505,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '15cqw',
                 height: '0.4688cqw',
@@ -515,7 +515,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -525,7 +525,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -535,7 +535,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '37.5cqw',
                 height: '0.7812cqw',
@@ -545,7 +545,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '37.5cqw',
                 height: '0.4688cqw',
@@ -555,7 +555,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -565,7 +565,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -575,7 +575,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '15cqw',
                 height: '0.7812cqw',
@@ -585,7 +585,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '15cqw',
                 height: '0.4688cqw',
@@ -595,7 +595,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -605,7 +605,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -615,7 +615,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '37.5cqw',
                 height: '0.7812cqw',
@@ -625,7 +625,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '37.5cqw',
                 height: '0.4688cqw',
@@ -635,7 +635,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -645,7 +645,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -655,7 +655,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '15cqw',
                 height: '0.7812cqw',
@@ -665,7 +665,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '15cqw',
                 height: '0.4688cqw',
@@ -675,7 +675,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -685,7 +685,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -695,7 +695,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '15cqw',
                 height: '0.7812cqw',
@@ -705,7 +705,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '15cqw',
                 height: '0.4688cqw',
@@ -715,7 +715,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -725,7 +725,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -735,7 +735,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '37.5cqw',
                 height: '0.7812cqw',
@@ -745,7 +745,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '37.5cqw',
                 height: '0.4688cqw',
@@ -755,7 +755,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -765,7 +765,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -775,7 +775,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.7812cqw',
@@ -785,7 +785,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.4688cqw',
@@ -795,7 +795,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -805,7 +805,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -815,7 +815,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '17.5cqw',
                 height: '0.7812cqw',
@@ -825,7 +825,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '17.5cqw',
                 height: '0.4688cqw',
@@ -835,7 +835,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -845,7 +845,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -855,7 +855,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.7812cqw',
@@ -865,7 +865,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.4688cqw',
@@ -875,7 +875,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -885,7 +885,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -895,7 +895,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '15cqw',
                 height: '0.7812cqw',
@@ -905,7 +905,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '15cqw',
                 height: '0.4688cqw',
@@ -915,7 +915,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -925,7 +925,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -935,7 +935,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '28.75cqw',
                 height: '0.7812cqw',
@@ -945,7 +945,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '28.75cqw',
                 height: '0.4688cqw',
@@ -955,7 +955,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -965,7 +965,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -975,7 +975,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.7812cqw',
@@ -985,7 +985,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.4688cqw',
@@ -995,7 +995,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1005,7 +1005,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1015,7 +1015,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.7812cqw',
@@ -1025,7 +1025,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.4688cqw',
@@ -1035,7 +1035,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1045,7 +1045,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1055,7 +1055,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '15cqw',
                 height: '0.7812cqw',
@@ -1065,7 +1065,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '15cqw',
                 height: '0.4688cqw',
@@ -1075,7 +1075,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1085,7 +1085,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1095,7 +1095,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '15cqw',
                 height: '0.7812cqw',
@@ -1105,7 +1105,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '15cqw',
                 height: '0.4688cqw',
@@ -1115,7 +1115,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1125,7 +1125,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1135,7 +1135,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '15cqw',
                 height: '0.7812cqw',
@@ -1145,7 +1145,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '15cqw',
                 height: '0.4688cqw',
@@ -1155,7 +1155,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1165,7 +1165,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1175,7 +1175,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.7812cqw',
@@ -1185,7 +1185,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.4688cqw',
@@ -1195,7 +1195,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1205,7 +1205,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1215,7 +1215,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '37.5cqw',
                 height: '0.7812cqw',
@@ -1225,7 +1225,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '37.5cqw',
                 height: '0.4688cqw',
@@ -1235,7 +1235,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1245,7 +1245,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1255,7 +1255,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '37.5cqw',
                 height: '0.7812cqw',
@@ -1265,7 +1265,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '37.5cqw',
                 height: '0.4688cqw',
@@ -1275,7 +1275,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1285,7 +1285,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1295,7 +1295,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '30cqw',
                 height: '0.7812cqw',
@@ -1305,7 +1305,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '30cqw',
                 height: '0.4688cqw',
@@ -1315,7 +1315,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1325,7 +1325,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1335,7 +1335,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.7812cqw',
@@ -1345,7 +1345,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.4688cqw',
@@ -1355,7 +1355,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1365,7 +1365,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1375,7 +1375,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.7812cqw',
@@ -1385,7 +1385,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.4688cqw',
@@ -1395,7 +1395,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1405,7 +1405,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1415,7 +1415,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '30cqw',
                 height: '0.7812cqw',
@@ -1425,7 +1425,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '30cqw',
                 height: '0.4688cqw',
@@ -1435,7 +1435,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1445,7 +1445,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1455,7 +1455,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '37.5cqw',
                 height: '0.7812cqw',
@@ -1465,7 +1465,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '37.5cqw',
                 height: '0.4688cqw',
@@ -1475,7 +1475,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1485,7 +1485,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1495,7 +1495,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '37.5cqw',
                 height: '0.7812cqw',
@@ -1505,7 +1505,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '37.5cqw',
                 height: '0.4688cqw',
@@ -1515,7 +1515,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1525,7 +1525,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1535,7 +1535,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '15cqw',
                 height: '0.7812cqw',
@@ -1545,7 +1545,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '15cqw',
                 height: '0.4688cqw',
@@ -1555,7 +1555,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1565,7 +1565,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1575,7 +1575,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '21.25cqw',
                 height: '0.7812cqw',
@@ -1585,7 +1585,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '21.25cqw',
                 height: '0.4688cqw',
@@ -1595,7 +1595,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1605,7 +1605,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1615,7 +1615,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.7812cqw',
@@ -1625,7 +1625,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '22.5cqw',
                 height: '0.4688cqw',
@@ -1635,7 +1635,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1645,7 +1645,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1655,7 +1655,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '37.5cqw',
                 height: '0.7812cqw',
@@ -1665,7 +1665,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '37.5cqw',
                 height: '0.4688cqw',
@@ -1675,7 +1675,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1685,7 +1685,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1695,7 +1695,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2T zon"
+              className="face metal2-top settled-only"
               style={{
                 width: '15cqw',
                 height: '0.7812cqw',
@@ -1705,7 +1705,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m2S zon"
+              className="face metal2-side settled-only"
               style={{
                 width: '15cqw',
                 height: '0.4688cqw',
@@ -1715,7 +1715,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.625cqw',
                 height: '1.4062cqw',
@@ -1725,7 +1725,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1735,7 +1735,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '26.25cqw',
@@ -1745,7 +1745,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -1755,7 +1755,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '26.25cqw',
@@ -1765,7 +1765,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -1775,7 +1775,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1785,7 +1785,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -1795,7 +1795,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1805,7 +1805,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '33.75cqw',
@@ -1815,7 +1815,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -1825,7 +1825,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '33.75cqw',
@@ -1835,7 +1835,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '11.25cqw',
@@ -1845,7 +1845,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -1855,7 +1855,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '11.25cqw',
@@ -1865,7 +1865,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '33.75cqw',
@@ -1875,7 +1875,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -1885,7 +1885,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '33.75cqw',
@@ -1895,7 +1895,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -1905,7 +1905,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1915,7 +1915,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -1925,7 +1925,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1935,7 +1935,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '26.25cqw',
@@ -1945,7 +1945,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -1955,7 +1955,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '26.25cqw',
@@ -1965,7 +1965,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -1975,7 +1975,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -1985,7 +1985,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '7.5cqw',
@@ -1995,7 +1995,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -2005,7 +2005,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '7.5cqw',
@@ -2015,7 +2015,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2025,7 +2025,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2035,7 +2035,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '18.75cqw',
@@ -2045,7 +2045,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -2055,7 +2055,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '18.75cqw',
@@ -2065,7 +2065,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '33.75cqw',
@@ -2075,7 +2075,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -2085,7 +2085,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '33.75cqw',
@@ -2095,7 +2095,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2105,7 +2105,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2115,7 +2115,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '26.25cqw',
@@ -2125,7 +2125,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -2135,7 +2135,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '26.25cqw',
@@ -2145,7 +2145,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2155,7 +2155,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2165,7 +2165,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2175,7 +2175,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2185,7 +2185,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '26.25cqw',
@@ -2195,7 +2195,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -2205,7 +2205,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '26.25cqw',
@@ -2215,7 +2215,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2225,7 +2225,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2235,7 +2235,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2245,7 +2245,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2255,7 +2255,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '33.75cqw',
@@ -2265,7 +2265,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -2275,7 +2275,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '33.75cqw',
@@ -2285,7 +2285,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2295,7 +2295,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2305,7 +2305,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2315,7 +2315,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2325,7 +2325,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '18.75cqw',
@@ -2335,7 +2335,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -2345,7 +2345,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '18.75cqw',
@@ -2355,7 +2355,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2365,7 +2365,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2375,7 +2375,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '18.75cqw',
@@ -2385,7 +2385,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -2395,7 +2395,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '18.75cqw',
@@ -2405,7 +2405,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '26.25cqw',
@@ -2415,7 +2415,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -2425,7 +2425,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '26.25cqw',
@@ -2435,7 +2435,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2445,7 +2445,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2455,7 +2455,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '22.5cqw',
@@ -2465,7 +2465,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -2475,7 +2475,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '22.5cqw',
@@ -2485,7 +2485,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2495,7 +2495,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2505,7 +2505,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2515,7 +2515,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2525,7 +2525,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '33.75cqw',
@@ -2535,7 +2535,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -2545,7 +2545,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '33.75cqw',
@@ -2555,7 +2555,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2565,7 +2565,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2575,7 +2575,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2585,7 +2585,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2595,7 +2595,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '26.25cqw',
@@ -2605,7 +2605,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -2615,7 +2615,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '26.25cqw',
@@ -2625,7 +2625,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2635,7 +2635,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2645,7 +2645,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2655,7 +2655,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2665,7 +2665,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2675,7 +2675,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2685,7 +2685,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2695,7 +2695,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2705,7 +2705,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '18.75cqw',
@@ -2715,7 +2715,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -2725,7 +2725,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '18.75cqw',
@@ -2735,7 +2735,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2745,7 +2745,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2755,7 +2755,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2765,7 +2765,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2775,7 +2775,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '18.75cqw',
@@ -2785,7 +2785,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -2795,7 +2795,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '18.75cqw',
@@ -2805,7 +2805,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '26.25cqw',
@@ -2815,7 +2815,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -2825,7 +2825,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '26.25cqw',
@@ -2835,7 +2835,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2845,7 +2845,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2855,7 +2855,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '18.75cqw',
@@ -2865,7 +2865,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -2875,7 +2875,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '18.75cqw',
@@ -2885,7 +2885,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2895,7 +2895,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2905,7 +2905,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3T zon"
+              className="face metal3-top settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '7.5cqw',
@@ -2915,7 +2915,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3S zon"
+              className="face metal3-side settled-only"
               style={{
                 width: '1.0938cqw',
                 height: '0.625cqw',
@@ -2925,7 +2925,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f m3E zon"
+              className="face metal3-edge settled-only"
               style={{
                 width: '0.625cqw',
                 height: '7.5cqw',
@@ -2935,7 +2935,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '0.7812cqw',
                 height: '1.4062cqw',
@@ -2945,7 +2945,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f viS zon"
+              className="face via-side settled-only"
               style={{
                 width: '1.4062cqw',
                 height: '0.625cqw',
@@ -2955,11 +2955,11 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f lodp"
+              className="face lodp"
               style={{ width: '100cqw', height: '87.5cqw', left: '0', top: '0', transform: 'translateZ(6.25cqw)' }}
             >
               <svg viewBox="0 0 640 560" preserveAspectRatio="none">
-                <g className="lod">
+                <g className="parent-copy">
                   <g transform="scale(11.5628) translate(-232.975 -111.785)">
                     <g transform="translate(205.3 40)">
                       <rect x="-10" y="40" width="130" height="112" fill="#181A1D" />
@@ -2970,7 +2970,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               </svg>
             </div>
             <div
-              className="f tg"
+              className="face target"
               style={{
                 width: '26.25cqw',
                 height: '22.5cqw',
@@ -2980,42 +2980,42 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             >
               <svg viewBox="216 192 168 144" preserveAspectRatio="none">
-                <rect x="216" y="192" width="168" height="144" rx="0" className="tgt" />
+                <rect x="216" y="192" width="168" height="144" rx="0" className="target-ring" />
               </svg>
             </div>
           </div>
         </div>
-        <svg className="zlab" viewBox="0 0 640 560">
-          <g className="lbls">
-            <rect x="452" y="208" width="178" height="22" rx="3" className="bxA" />
-            <text x="462" y="223" className="tb tA">
+        <svg className="label-layer" viewBox="0 0 640 560">
+          <g className="labels">
+            <rect x="452" y="208" width="178" height="22" rx="3" className="label-box-accent" />
+            <text x="462" y="223" className="label-text text-accent">
               Full-adder tile · next ↓
             </text>
-            <line x1="452" y1="219" x2="357" y2="219" className="ldA" />
-            <circle cx="357" cy="219" r="2.5" className="tA" />
-            <rect x="10" y="236" width="86" height="22" rx="3" className="bx" />
-            <text x="20" y="251" className="tb">
+            <line x1="452" y1="219" x2="357" y2="219" className="leader-accent" />
+            <circle cx="357" cy="219" r="2.5" className="text-accent" />
+            <rect x="10" y="236" width="86" height="22" rx="3" className="label-box" />
+            <text x="20" y="251" className="label-text">
               Power rail
             </text>
-            <line x1="96" y1="247" x2="150" y2="246" className="ld" />
+            <line x1="96" y1="247" x2="150" y2="246" className="leader" />
             <circle cx="150" cy="246" r="2.5" fill="#F2F2EE" />
-            <rect x="10" y="451" width="112" height="22" rx="3" className="bx" />
-            <text x="20" y="466" className="tb">
+            <rect x="10" y="451" width="112" height="22" rx="3" className="label-box" />
+            <text x="20" y="466" className="label-text">
               Standard cells
             </text>
-            <line x1="122" y1="462" x2="180" y2="432" className="ld" />
+            <line x1="122" y1="462" x2="180" y2="432" className="leader" />
             <circle cx="180" cy="432" r="2.5" fill="#F2F2EE" />
-            <rect x="518" y="392" width="112" height="22" rx="3" className="bx" />
-            <text x="528" y="407" className="tb">
+            <rect x="518" y="392" width="112" height="22" rx="3" className="label-box" />
+            <text x="528" y="407" className="label-text">
               Wiring channel
             </text>
-            <line x1="544" y1="392" x2="544" y2="363" className="ld" />
+            <line x1="544" y1="392" x2="544" y2="363" className="leader" />
             <circle cx="544" cy="363" r="2.5" fill="#F2F2EE" />
-            <rect x="478" y="91" width="152" height="22" rx="3" className="bx" />
-            <text x="488" y="106" className="tb">
+            <rect x="478" y="91" width="152" height="22" rx="3" className="label-box" />
+            <text x="488" y="106" className="label-text">
               M2 / M3 metal · vias
             </text>
-            <line x1="478" y1="102" x2="472" y2="146" className="ld" />
+            <line x1="478" y1="102" x2="472" y2="146" className="leader" />
             <circle cx="472" cy="146" r="2.5" fill="#F2F2EE" />
           </g>
         </svg>

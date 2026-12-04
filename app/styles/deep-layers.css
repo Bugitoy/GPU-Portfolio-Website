@@ -1,12 +1,12 @@
 /* 4 → 9 · each deep layer is a flat blueprint while the camera zooms (heights squashed, no tilt), so the zoom still
    lands on matched geometry; once settled it rises into 3D and tilts, and it lies flat again before the next zoom */
-.zart {
+.layer-art {
   position: absolute;
   inset: 0;
   perspective: 200cqw;
   perspective-origin: 50% 50%;
 }
-.zs {
+.tilt-stage {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
@@ -14,43 +14,43 @@
   transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale3d(1, 1, 0.02);
   transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.zl.is-active .zs {
+.zoom-layer.is-active .tilt-stage {
   transform: var(--tilt);
   transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 2.35s;
 }
-.lv-4.from-3 .Z4.is-active .zs {
+.level-4.from-3 .layer-package.is-active .tilt-stage {
   transition-delay: 1.85s;
 }
-.Z4 {
+.layer-package {
   --tilt: translate3d(10.9375cqw, 4.6875cqw, 0) rotateX(48deg) rotateY(0deg) rotateZ(-26deg) scale3d(0.92, 0.92, 0.92);
 }
-.Z7 {
+.layer-logic {
   --tilt: translate3d(0, 3.125cqw, 0) rotateX(50deg) rotateY(0deg) rotateZ(-20deg) scale3d(1.05, 1.05, 1.05);
 }
-.Z8 {
+.layer-transistor {
   --tilt: translate3d(1.5625cqw, 3.125cqw, 0) rotateX(-30deg) rotateY(-28deg) rotateZ(0deg) scale3d(0.76, 0.76, 0.76);
 }
-.Z9 {
+.layer-atoms {
   --tilt: translate3d(0, 3.125cqw, 0) rotateX(52deg) rotateY(0deg) rotateZ(-14deg) scale3d(1.35, 1.35, 1.35);
 }
-.box .Z5.is-active .lbls,
-.box .Z6.is-active .lbls,
-.box .Z5.is-active .tg,
-.box .Z6.is-active .tg {
+.world .layer-die.is-active .labels,
+.world .layer-sm.is-active .labels,
+.world .layer-die.is-active .target,
+.world .layer-sm.is-active .target {
   transition-delay: 1.75s;
 }
-.lv-5.from-4 .Z5.is-active .lbls,
-.lv-6.from-7 .Z6.is-active .lbls,
-.lv-5.from-4 .Z5.is-active .tg,
-.lv-6.from-7 .Z6.is-active .tg {
+.level-5.from-4 .layer-die.is-active .labels,
+.level-6.from-7 .layer-sm.is-active .labels,
+.level-5.from-4 .layer-die.is-active .target,
+.level-6.from-7 .layer-sm.is-active .target {
   transition-delay: 2.3s;
 }
-.box .Z5.is-past .tg,
-.box .Z6.is-past .tg {
+.world .layer-die.is-past .target,
+.world .layer-sm.is-past .target {
   transition-delay: 0.5s;
 }
-.zlab,
-.zbg {
+.label-layer,
+.back-layer {
   position: absolute;
   left: 0;
   top: 0;
@@ -58,29 +58,29 @@
   height: 100%;
   overflow: visible;
 }
-.zon {
+.settled-only {
   opacity: 0;
   transition: opacity 0.35s ease;
 }
-.zl.is-active .zon {
+.zoom-layer.is-active .settled-only {
   opacity: 1;
   transition: opacity 0.9s ease 2.45s;
 }
-.zoff {
+.zoom-only {
   transition: opacity 0.35s ease;
 }
-.zl.is-active .zoff {
+.zoom-layer.is-active .zoom-only {
   opacity: 0;
   transition: opacity 0.9s ease 2.45s;
 }
-.lv-4.from-3 .Z4.is-active .zon {
+.level-4.from-3 .layer-package.is-active .settled-only {
   transition-delay: 1.95s;
 }
-.fade {
+.edge-fade {
   -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent);
   mask-image: radial-gradient(closest-side, #000 45%, transparent);
 }
-.pkT {
+.package-top {
   background-color: #0f1412;
   background-image:
     linear-gradient(90deg, rgba(184, 118, 80, 0.12) 1px, transparent 1px),
@@ -88,135 +88,135 @@
   background-size: 3.75cqw 3.75cqw;
   border: 1px solid #26332b;
 }
-.pkS {
+.package-side {
   background: repeating-linear-gradient(180deg, #14201a 0 0.4688cqw, #8a5a3c 0.4688cqw 0.5781cqw);
 }
-.pkE {
+.package-edge {
   background: repeating-linear-gradient(90deg, #0d1612 0 0.4688cqw, #5e3e2a 0.4688cqw 0.5781cqw);
 }
-.sbS {
+.substrate-side {
   background: repeating-linear-gradient(180deg, #2e3f36 0 0.3438cqw, #b87650 0.3438cqw 0.4531cqw);
 }
-.sbE {
+.substrate-edge {
   background: repeating-linear-gradient(90deg, #1e2a24 0 0.3438cqw, #7a4e35 0.3438cqw 0.4531cqw);
 }
-.bgaS {
+.bga-side {
   background:
     radial-gradient(circle, #d4d7db 0, #8e9298 0.4062cqw, transparent 0.4844cqw) 0 0/1.4062cqw 1.0938cqw,
     #101411;
 }
-.bgaE {
+.bga-edge {
   background:
     radial-gradient(circle, #b4b8bd 0, #6e7277 0.4062cqw, transparent 0.4844cqw) 0 0/1.0938cqw 1.4062cqw,
     #0b0e0c;
 }
-.stT {
+.stiffener-top {
   background: linear-gradient(135deg, #dadde1, #b4b8be);
   border: 1px solid #9da1a7;
 }
-.stS {
+.stiffener-side {
   background: linear-gradient(#a9adb3, #73777d);
 }
-.stE {
+.stiffener-edge {
   background: linear-gradient(90deg, #868a90, #55595f);
 }
-.mbS {
+.microbump-side {
   background:
     radial-gradient(circle, #e2e4e8 0, #9a9ea4 0.1719cqw, transparent 0.2187cqw) 0 0/0.5625cqw 0.4688cqw,
     #22303a;
 }
-.mbE {
+.microbump-edge {
   background:
     radial-gradient(circle, #c2c5ca 0, #7a7e84 0.1719cqw, transparent 0.2187cqw) 0 0/0.4688cqw 0.5625cqw,
     #172028;
 }
-.dieS {
+.die-side {
   background: linear-gradient(#3e5c6a, #1e2a33);
   border-top: 1px solid #6fb3c4;
 }
-.dieE {
+.die-edge {
   background: linear-gradient(90deg, #2a3b46, #121a20);
 }
-.m2T {
+.metal2-top {
   background: linear-gradient(#e6ad84, #b87650);
 }
-.m2S {
+.metal2-side {
   background: #7a4a2c;
 }
-.m3T {
+.metal3-top {
   background: linear-gradient(90deg, #d99a6c, #f0bc93 45%, #b87650);
 }
-.m3S {
+.metal3-side {
   background: #8a5534;
 }
-.m3E {
+.metal3-edge {
   background: linear-gradient(90deg, #8a5534, #5a3520);
 }
-.viS {
+.via-side {
   background: #6e7277;
 }
 
 /* labels arrive after the motion settles */
-.lv-1 .ov1 {
+.level-1 .overlay-card {
   opacity: 1;
   transition: opacity 0.5s ease 1.5s;
 }
-.lv-1.from-0 .ov1 {
+.level-1.from-0 .overlay-card {
   transition-delay: 2.4s;
 }
-.lv-2 .ov2 {
+.level-2 .overlay-cooler {
   opacity: 1;
   transition: opacity 0.5s ease 1.8s;
 }
-.lv-3 .ov3 {
+.level-3 .overlay-board {
   opacity: 1;
   transition: opacity 0.5s ease 1.8s;
 }
-.lv-3.from-4 .ov3 {
+.level-3.from-4 .overlay-board {
   transition-delay: 1.9s;
 }
-.zl .lbls {
+.zoom-layer .labels {
   opacity: 0;
   transition: opacity 0.25s ease;
 }
-.zl.is-active .lbls {
+.zoom-layer.is-active .labels {
   opacity: 1;
   transition: opacity 0.5s ease 3.2s;
 }
-.lv-4.from-3 .Z4.is-active .lbls {
+.level-4.from-3 .layer-package.is-active .labels {
   transition-delay: 2.7s;
 }
 /* the green target stays on screen as the camera starts pushing into it */
-.zl .tg {
+.zoom-layer .target {
   opacity: 0;
   transition: opacity 0.3s ease;
 }
-.zl.is-active .tg {
+.zoom-layer.is-active .target {
   opacity: 1;
   transition: opacity 0.5s ease 3.2s;
 }
-.lv-4.from-3 .Z4.is-active .tg {
+.level-4.from-3 .layer-package.is-active .target {
   transition-delay: 2.7s;
 }
-.zl.is-past .tg {
+.zoom-layer.is-past .target {
   opacity: 0;
   transition: opacity 0.4s ease 0.95s;
 }
 
-.tl {
+.label-title {
   font:
     700 12px var(--font-poppins),
     sans-serif;
   letter-spacing: 0.14em;
   fill: #f2f2ee;
 }
-.ts {
+.label-sub {
   font:
     400 10.5px var(--font-mono),
     monospace;
   fill: #a3a39e;
 }
-.tb {
+.label-text {
   font:
     500 11px var(--font-mono),
     monospace;
@@ -228,62 +228,62 @@
     monospace;
   fill: #ecece7;
 }
-.tt {
+.label-tiny {
   font:
     600 6px var(--font-mono),
     monospace;
   fill: #1e251c;
   text-anchor: middle;
 }
-.tm {
+.text-middle {
   text-anchor: middle;
 }
-.te {
+.text-end {
   text-anchor: end;
 }
-.tA {
-  fill: var(--acc);
+.text-accent {
+  fill: var(--accent);
 }
-.ld {
+.leader {
   fill: none;
   stroke: #d6d6d2;
   stroke-width: 1;
 }
-.ldA {
+.leader-accent {
   fill: none;
-  stroke: var(--acc);
+  stroke: var(--accent);
   stroke-width: 1.2;
 }
-.dim {
+.dimension {
   fill: none;
   stroke: #85857f;
   stroke-width: 1;
 }
-.bx {
+.label-box {
   fill: #0b0b0c;
   stroke: #45454a;
 }
-.bxA {
+.label-box-accent {
   fill: #0b0b0c;
-  stroke: var(--acc);
+  stroke: var(--accent);
 }
-.tgt {
+.target-ring {
   fill: none;
-  stroke: var(--acc);
+  stroke: var(--accent);
   stroke-width: 2;
   filter: drop-shadow(0 0 6px rgba(180, 227, 90, 0.55));
   animation: pulse 2.2s ease-in-out infinite;
 }
-.eo {
+.evenodd {
   fill-rule: evenodd;
 }
-.sw15 {
+.stroke-1-5 {
   stroke-width: 1.5;
 }
-.sw2 {
+.stroke-2 {
   stroke-width: 2;
 }
-.sw3 {
+.stroke-3 {
   stroke-width: 3;
 }
 .cb {
@@ -297,26 +297,26 @@
   stroke: #55585e;
   stroke-width: 2;
 }
-.hp {
+.heatpipe-line {
   fill: none;
   stroke: #7e8187;
   stroke-width: 6;
   stroke-linecap: round;
 }
-.hph {
+.heatpipe-shine {
   fill: none;
   stroke: #b3b6bc;
   stroke-width: 1.2;
   stroke-linecap: round;
   opacity: 0.7;
 }
-.xf {
+.xframe {
   fill: none;
   stroke: #7a756f;
   stroke-width: 7;
   stroke-linecap: round;
 }
-.xfh {
+.xframe-shine {
   fill: none;
   stroke: #a9a39b;
   stroke-width: 1.5;
@@ -341,36 +341,36 @@
 .blink {
   animation: blink 1.4s steps(2) infinite;
 }
-.e {
+.flow {
   animation: flow 3.2s linear infinite;
 }
-.e2 {
+.flow-2 {
   animation-delay: -0.55s;
 }
-.e3 {
+.flow-3 {
   animation-delay: -1.1s;
 }
-.e4 {
+.flow-4 {
   animation-delay: -1.65s;
 }
-.e5 {
+.flow-5 {
   animation-delay: -2.2s;
 }
-.e6 {
+.flow-6 {
   animation-delay: -2.75s;
 }
 .glow {
   animation: glow 2.6s ease-in-out infinite;
 }
-.g2 {
+.glow-2 {
   animation-delay: -0.5s;
 }
-.g3 {
+.glow-3 {
   animation-delay: -1s;
 }
-.g4 {
+.glow-4 {
   animation-delay: -1.5s;
 }
-.g5 {
+.glow-5 {
   animation-delay: -2s;
 }

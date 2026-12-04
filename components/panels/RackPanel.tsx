@@ -1,12 +1,12 @@
 export default function RackPanel() {
   return (
     <>
-      <div className="pnl">
-        <p className="kick">Layer 01 / 10 · The rack</p>
-        <div className="bar" />
-        <h1 className="ttl">Hi, I'm Lefika.</h1>
-        <p className="sub">Electrical &amp; Computer Engineering</p>
-        <p className="body">
+      <div className="panel-copy">
+        <p className="kicker">Layer 01 / 10 · The rack</p>
+        <div className="accent-bar" />
+        <h1 className="panel-title">Hi, I'm Lefika.</h1>
+        <p className="subtitle">Electrical &amp; Computer Engineering</p>
+        <p className="body-text">
           I'm an ECE student at The Ohio State University who works across the full stack, from mobile and web apps
           people use every day, to path tracers and CUDA kernels in the middle, and chip design down to silicon. This
           page takes one GPU apart, layer by layer, and tells you about me on the way down.
@@ -24,7 +24,7 @@ export default function RackPanel() {
           <dd>English · French · Setswana</dd>
         </dl>
         <div className="cta">
-          <a className="btn pri" href="mailto:lefikatmoalosi@gmail.com">
+          <a className="btn btn-primary" href="mailto:lefikatmoalosi@gmail.com">
             Email me
           </a>
           <a className="btn" href="https://www.linkedin.com/in/lefikamoalosi/" target="_blank" rel="noopener">

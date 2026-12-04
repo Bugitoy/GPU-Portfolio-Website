@@ -18,7 +18,7 @@
   margin-bottom: 6px;
 }
 .blog-body li::marker {
-  color: var(--mut);
+  color: var(--muted);
 }
 .blog-body hr {
   border: 0;
@@ -54,7 +54,7 @@
     monospace;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--acc);
+  color: var(--accent);
 }
 .bp-series ol {
   list-style: none;
@@ -77,7 +77,7 @@
   box-sizing: border-box;
   padding: 12px 16px;
   text-decoration: none;
-  color: var(--mut);
+  color: var(--muted);
   font:
     500 14px/1.35 var(--font-poppins),
     sans-serif;
@@ -97,7 +97,7 @@
 }
 .bp-series [aria-current] {
   color: var(--ink);
-  box-shadow: inset 0 -2px 0 var(--acc);
+  box-shadow: inset 0 -2px 0 var(--accent);
 }
 
 /* contents */
@@ -113,7 +113,7 @@
     monospace;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--mut);
+  color: var(--muted);
 }
 .bp-toc ol {
   margin: 0;
@@ -132,7 +132,7 @@
   text-decoration: none;
 }
 .bp-toc a:hover {
-  color: var(--acc);
+  color: var(--accent);
 }
 
 /* headline figures */
@@ -162,7 +162,7 @@
   font:
     400 12px/1.4 var(--font-mono),
     monospace;
-  color: var(--mut);
+  color: var(--muted);
 }
 
 /* screenshots */
@@ -175,7 +175,7 @@
   transition: border-color 0.2s;
 }
 .bp-fig a:hover {
-  border-color: var(--acc);
+  border-color: var(--accent);
 }
 .blog-body .bp-fig img {
   display: block;
@@ -189,7 +189,7 @@
   font:
     400 13px/1.55 var(--font-mono),
     monospace;
-  color: var(--mut);
+  color: var(--muted);
 }
 .bp-fig figcaption b,
 .bp-diagram figcaption b {
@@ -219,7 +219,7 @@
   margin: 24px 0;
   padding: 14px 16px;
   border: 1px solid var(--line);
-  border-left: 2px solid var(--acc);
+  border-left: 2px solid var(--accent);
   background: var(--panel);
   font-size: 15px;
   line-height: 1.65;
@@ -235,7 +235,7 @@
     monospace;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--acc);
+  color: var(--accent);
 }
 
 /* code with a file label */
@@ -251,7 +251,7 @@
   font:
     400 12px var(--font-mono),
     monospace;
-  color: var(--mut);
+  color: var(--muted);
 }
 .blog-body .bp-code pre {
   margin: 0;
@@ -279,7 +279,7 @@
     monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--mut);
+  color: var(--muted);
   background: var(--panel2);
   border-bottom: 1px solid var(--line);
 }
@@ -318,12 +318,12 @@
   top: 0;
   width: 28px;
   height: 28px;
-  border: 1px solid var(--acc);
+  border: 1px solid var(--accent);
   font:
     500 13px/28px var(--font-mono),
     monospace;
   text-align: center;
-  color: var(--acc);
+  color: var(--accent);
 }
 .bp-steps > li::after {
   content: '';
@@ -375,22 +375,22 @@
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.1em;
-  fill: var(--acc);
+  fill: var(--accent);
 }
 .dg .s,
 .dg .lbl {
   font-size: 11px;
-  fill: var(--mut);
+  fill: var(--muted);
 }
 .dg .lbl.acc {
-  fill: var(--acc);
+  fill: var(--accent);
 }
 .dg .dg-box {
   fill: var(--panel2);
   stroke: var(--edge);
 }
 .dg .dg-box.acc {
-  stroke: var(--acc);
+  stroke: var(--accent);
 }
 .dg .inner {
   fill: #0f0f11;
@@ -407,7 +407,7 @@
   stroke-width: 1.25;
 }
 .dg .ln.acc {
-  stroke: var(--acc);
+  stroke: var(--accent);
   stroke-width: 1.5;
 }
 .dg .ln.dash {
@@ -421,7 +421,7 @@
   fill: #7a7a80;
 }
 .dg .head.acc {
-  fill: var(--acc);
+  fill: var(--accent);
 }
 .dg .dg-dot {
   fill: var(--panel);
@@ -468,17 +468,17 @@
   content: '+';
   display: inline-block;
   width: 16px;
-  color: var(--acc);
+  color: var(--accent);
 }
 .bp-tree details[open] > summary .n::before {
   content: '−';
 }
 .bp-tree summary:hover .n,
 .bp-tree summary:focus-visible .n {
-  color: var(--acc);
+  color: var(--accent);
 }
 .bp-tree summary:focus-visible {
-  outline: 2px solid var(--acc);
+  outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
 .bp-tree .bt-file {
@@ -497,7 +497,7 @@
   font:
     400 13px/1.5 var(--font-poppins),
     sans-serif;
-  color: var(--mut);
+  color: var(--muted);
 }
 
 /* layer stack */
@@ -525,7 +525,7 @@
   font:
     400 13px/20px var(--font-mono),
     monospace;
-  color: var(--acc);
+  color: var(--accent);
 }
 .bp-stack .l {
   font:
@@ -533,7 +533,7 @@
     monospace;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--acc);
+  color: var(--accent);
 }
 .bp-stack .w {
   font:
@@ -545,7 +545,7 @@
   grid-column: 2;
   font-size: 14px;
   line-height: 1.55;
-  color: var(--mut);
+  color: var(--muted);
 }
 
 /* provider nesting */
@@ -565,7 +565,7 @@
   margin-top: 0;
 }
 .bp-nest b {
-  color: var(--acc);
+  color: var(--accent);
   font-weight: 500;
 }
 .bp-nest span {
@@ -574,7 +574,7 @@
   font:
     400 13px/1.5 var(--font-poppins),
     sans-serif;
-  color: var(--mut);
+  color: var(--muted);
 }
 .bp-nest .page {
   border-style: dashed;
@@ -600,7 +600,7 @@
     monospace;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--acc);
+  color: var(--accent);
 }
 .bp-models ul {
   list-style: none;
@@ -619,7 +619,7 @@
   font:
     400 12px/1.45 var(--font-poppins),
     sans-serif;
-  color: var(--mut);
+  color: var(--muted);
 }
 
 /* charts */
@@ -642,7 +642,7 @@
   font:
     400 12px/1.5 var(--font-mono),
     monospace;
-  color: var(--mut);
+  color: var(--muted);
 }
 .bp-chart svg {
   display: block;
@@ -663,7 +663,7 @@
   font:
     400 11px var(--font-mono),
     monospace;
-  fill: var(--mut);
+  fill: var(--muted);
 }
 .bp-chart .vl {
   font:
@@ -698,7 +698,7 @@
 }
 .bp-tip span {
   display: block;
-  color: var(--mut);
+  color: var(--muted);
 }
 .bp-tip i {
   display: inline-block;
@@ -736,7 +736,7 @@
   font:
     400 12px var(--font-mono),
     monospace;
-  color: var(--mut);
+  color: var(--muted);
 }
 .bp-chart summary:hover {
   color: var(--ink);
@@ -756,7 +756,7 @@
   text-align: left;
 }
 .bp-chart details th {
-  color: var(--mut);
+  color: var(--muted);
   font-weight: 400;
 }
 .bp-chart details td.num,
@@ -779,7 +779,7 @@
   font:
     400 12px var(--font-mono),
     monospace;
-  color: var(--mut);
+  color: var(--muted);
 }
 .bp-hot output {
   color: var(--ink);
@@ -789,7 +789,7 @@
   width: 100%;
   height: 28px;
   margin: 0;
-  accent-color: var(--acc);
+  accent-color: var(--accent);
 }
 .bp-hot .readout {
   display: flex;
@@ -799,7 +799,7 @@
   font:
     400 12px/1.5 var(--font-mono),
     monospace;
-  color: var(--mut);
+  color: var(--muted);
 }
 .bp-hot .readout b {
   color: var(--ink);

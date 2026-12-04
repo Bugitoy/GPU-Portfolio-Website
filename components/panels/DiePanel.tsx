@@ -1,18 +1,18 @@
 export default function DiePanel() {
   return (
     <>
-      <div className="pnl">
-        <p className="kick">Layer 06 / 10 · The die</p>
-        <div className="bar" />
-        <h2 className="ttl">Past projects</h2>
-        <p className="sub">GPU &amp; web · thinking in parallel</p>
-        <div className="item">
-          <div className="ih">
+      <div className="panel-copy">
+        <p className="kicker">Layer 06 / 10 · The die</p>
+        <div className="accent-bar" />
+        <h2 className="panel-title">Past projects</h2>
+        <p className="subtitle">GPU &amp; web · thinking in parallel</p>
+        <div className="entry">
+          <div className="entry-head">
             <h3>CUDA-Accelerated Maxwell Equation Simulator</h3>
-            <span className="when">Sep – Oct 2025</span>
+            <span className="entry-date">Sep – Oct 2025</span>
           </div>
-          <p className="org">CUDA C++ · electromagnetic wave propagation</p>
-          <ul className="bul">
+          <p className="entry-org">CUDA C++ · electromagnetic wave propagation</p>
+          <ul className="bullets">
             <li>Ported a 2D Maxwell's-equations simulator from the CPU to the GPU using Thrust and device lambdas.</li>
             <li>
               Added a coarse-grid visualization that averages each tile with one thread block and{' '}
@@ -35,7 +35,7 @@ export default function DiePanel() {
             </div>
           </div>
           <a
-            className="lnk"
+            className="entry-link"
             href="https://github.com/Bugitoy/Cuda-Accelerated-Maxwell-Equation-Simulator"
             target="_blank"
             rel="noopener"
@@ -43,13 +43,13 @@ export default function DiePanel() {
             View code ↗
           </a>
         </div>
-        <div className="item">
-          <div className="ih">
+        <div className="entry">
+          <div className="entry-head">
             <h3>Study-Talk</h3>
-            <span className="when">May – Aug 2025</span>
+            <span className="entry-date">May – Aug 2025</span>
           </div>
-          <p className="org">Full-stack online study platform</p>
-          <ul className="bul">
+          <p className="entry-org">Full-stack online study platform</p>
+          <ul className="bullets">
             <li>
               Group video-call study rooms, study-time leaderboards, anonymous confessions and Kahoot-style live quizzes
               with video chat.
@@ -67,7 +67,7 @@ export default function DiePanel() {
             <li className="chip">Kinde Auth</li>
             <li className="chip">Stripe</li>
           </ul>
-          <a className="lnk" href="https://github.com/Bugitoy/Study-Talk" target="_blank" rel="noopener">
+          <a className="entry-link" href="https://github.com/Bugitoy/Study-Talk" target="_blank" rel="noopener">
             View code ↗
           </a>
         </div>

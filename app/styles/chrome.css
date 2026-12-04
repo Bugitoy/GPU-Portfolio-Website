@@ -1,24 +1,24 @@
-.fov {
+.fov-rail {
   position: relative;
   padding: 4px 0 24px;
 }
-.fovh {
+.fov-heading {
   font:
     500 10px/1.4 var(--font-mono),
     monospace;
   letter-spacing: 0.14em;
-  color: var(--mut);
+  color: var(--muted);
   text-align: right;
   margin: 0;
 }
-.track {
+.fov-scale {
   position: absolute;
   top: 46px;
   bottom: 30px;
   left: 0;
   right: 0;
 }
-.tick {
+.fov-tick {
   position: absolute;
   right: 0;
   transform: translateY(-50%);
@@ -31,35 +31,35 @@
   color: #85857f;
   white-space: nowrap;
 }
-.tick::after {
+.fov-tick::after {
   content: '';
   width: 8px;
   height: 1px;
   background: #4a4a4e;
 }
-.mark {
+.fov-marker {
   position: absolute;
   right: 0;
   transform: translateY(-50%);
-  transition: top 1.8s var(--zoom);
+  transition: top 1.8s var(--ease-zoom);
   display: flex;
   align-items: center;
   gap: 8px;
   font:
     500 12px var(--font-mono),
     monospace;
-  color: var(--acc);
+  color: var(--accent);
   white-space: nowrap;
   background: #0b0b0c;
   padding: 2px 0 2px 6px;
 }
-.mark::after {
+.fov-marker::after {
   content: '';
   width: 24px;
   height: 2px;
-  background: var(--acc);
+  background: var(--accent);
 }
-.bot {
+.site-footer {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
@@ -73,17 +73,17 @@
   font:
     400 12px var(--font-poppins),
     sans-serif;
-  color: var(--mut);
+  color: var(--muted);
 }
-.sw {
+.legend-box {
   display: inline-block;
   width: 12px;
   height: 8px;
-  border: 2px solid var(--acc);
+  border: 2px solid var(--accent);
   margin-right: 8px;
   vertical-align: -1px;
 }
-.swl {
+.legend-line {
   display: inline-block;
   width: 18px;
   height: 1px;
@@ -91,11 +91,11 @@
   margin-right: 8px;
   vertical-align: 3px;
 }
-.dots {
+.layer-dots {
   display: flex;
   gap: 0;
 }
-.dot {
+.layer-dot {
   min-width: 40px;
   height: 44px;
   border: 0;
@@ -112,7 +112,7 @@
   gap: 5px;
   padding: 0;
 }
-.dot::after {
+.layer-dot::after {
   content: '';
   width: 20px;
   height: 3px;
@@ -120,22 +120,22 @@
   border-radius: 2px;
   transition: background 0.3s;
 }
-.dot.on {
+.layer-dot.is-current {
   color: var(--ink);
 }
-.dot.on::after {
-  background: var(--acc);
+.layer-dot.is-current::after {
+  background: var(--accent);
 }
-.nav {
+.step-nav {
   display: flex;
   justify-content: flex-end;
   align-items: center;
   gap: 10px;
 }
-.cnt {
+.step-count {
   display: none;
   font:
     500 12px var(--font-mono),
     monospace;
-  color: var(--mut);
+  color: var(--muted);
 }

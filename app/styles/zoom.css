@@ -1,240 +1,271 @@
 /* 3 → 9 · matched-geometry zooms: each layer starts exactly inside its parent's highlighted part */
-.zl {
+.zoom-layer {
   position: absolute;
   inset: 0;
   transform-origin: 0 0;
   opacity: 0;
 }
-.zl,
-.ZA {
+.zoom-layer,
+.layer-card {
   transition: opacity 0.4s ease;
 }
-.zl.is-active,
-.ZA.is-active {
+.zoom-layer.is-active,
+.layer-card.is-active {
   opacity: 1;
   transform: translate(0cqw, 0cqw) scale(1);
 }
-/* --z drives the incoming layer, --zp the outgoing one; both run on the same clock so they stay locked */
-.zl.is-next {
-  --z: 0;
+/* --layer-progress drives the incoming layer, --outgoing-progress the outgoing one; both run on the same clock so they stay locked */
+.zoom-layer.is-next {
+  --layer-progress: 0;
 }
-.zl.is-active,
-.zl.is-past {
-  --z: 1;
+.zoom-layer.is-active,
+.zoom-layer.is-past {
+  --layer-progress: 1;
 }
-.zl.is-past,
-.ZA.is-past {
-  --zp: 1;
+.zoom-layer.is-past,
+.layer-card.is-past {
+  --outgoing-progress: 1;
 }
-.zl {
-  --kc: clamp(0, calc((1 - var(--z)) / 0.28), 1);
+.zoom-layer {
+  --clip-amount: clamp(0, calc((1 - var(--layer-progress)) / 0.28), 1);
 }
 /* level of detail: a deep layer opens on an exact copy of its parent's region, then dissolves into its own structure mid-zoom */
-.lod {
-  opacity: clamp(0, calc((0.62 - var(--z)) / 0.42), 1);
+.parent-copy {
+  opacity: clamp(0, calc((0.62 - var(--layer-progress)) / 0.42), 1);
 }
-.ZA.is-past {
+.layer-card.is-past {
   opacity: 0;
   transform: translate(-50.84cqw, -24.89cqw) scale(1.7274);
 }
-.Z4.is-next {
+.layer-package.is-next {
   transform: translate(29.44cqw, 14.41cqw) scale(0.5789);
 }
-.Z4.is-past {
+.layer-package.is-past {
   transform: translate(-55.73cqw, -60.01cqw) scale(3.2223);
 }
-.Z5.is-next {
+.layer-die.is-next {
   transform: translate(17.3cqw, 18.62cqw) scale(0.31034);
 }
-.Z5.is-past {
+.layer-die.is-past {
   transform: translate(-467.75cqw, -205.55cqw) scale(12.2727);
 }
-.Z6.is-next {
+.layer-sm.is-next {
   transform: translate(38.11cqw, 16.75cqw) scale(0.081482);
 }
-.Z6.is-past {
+.layer-sm.is-past {
   transform: translate(-420.91cqw, -201.95cqw) scale(11.5628);
 }
-.Z7.is-next {
+.layer-logic.is-next {
   transform: translate(36.4cqw, 17.47cqw) scale(0.086484);
 }
-.Z7.is-past {
+.layer-logic.is-past {
   transform: translate(-128.57cqw, -113.39cqw) scale(3.8095);
 }
-.Z8.is-next {
+.layer-transistor.is-next {
   transform: translate(33.75cqw, 29.77cqw) scale(0.2625);
 }
-.Z8.is-past {
+.layer-transistor.is-past {
   transform: translate(-178.57cqw, -216.96cqw) scale(4.5714);
 }
-.Z9.is-next {
+.layer-atoms.is-next {
   transform: translate(39.06cqw, 47.46cqw) scale(0.21875);
 }
 
-/* steady-pace camera zooms between neighbouring layers. The script runs one clock on .box per step:
-   --za goes 0→1 (forward) or 1→0 (back), and --pp = (1/s)^za, so scale grows geometrically and every moment feels like the same push-in.
-   parent: translate(-off·(pp−1)/(1−s)) scale(pp)        child: translate(off·(1−pp·s)/(1−s)) scale(pp·s) */
+/* steady-pace camera zooms between neighbouring layers. The script runs one clock on .world per step:
+   --zoom-progress goes 0→1 (forward) or 1→0 (back), and --zoom-scale = (1/s)^progress, so scale grows geometrically and every moment feels like the same push-in.
+   With p = --zoom-scale, s = the child's resting scale and off = its resting offset:
+   parent: translate(-off·(p−1)/(1−s)) scale(p)        child: translate(off·(1−p·s)/(1−s)) scale(p·s) */
 /* defaults = a finished step, so nothing is ever left undefined if the clock has not run yet */
-.box {
-  --za: 1;
-  --pp: 1;
+.world {
+  --zoom-progress: 1;
+  --zoom-scale: 1;
 }
 /* the clock is written onto the two moving layers themselves; registered as non-inheriting so a new value each frame
-   restyles just those two elements, not every shape inside them (the .box values above stay as a fallback) */
-@property --za {
+   restyles just those two elements, not every shape inside them (the .world values above stay as a fallback) */
+@property --zoom-progress {
   syntax: '<number>';
   inherits: false;
   initial-value: 1;
 }
-@property --pp {
+@property --zoom-scale {
   syntax: '<number>';
   inherits: false;
   initial-value: 1;
 }
 /* layers that are neither on screen nor just left are not painted, and their loops stop */
-.zl:not(.is-live),
-.ZA:not(.is-live) {
+.zoom-layer:not(.is-live),
+.layer-card:not(.is-live) {
   visibility: hidden;
   transition:
     opacity 0.4s ease,
     visibility 0s 0.4s;
 }
-.box:not(.lv-0):not(.from-0) .dc3d {
+.world:not(.level-0):not(.from-0) .rack-scene {
   visibility: hidden;
   transition:
-    transform 1.1s var(--zoom),
+    transform 1.1s var(--ease-zoom),
     opacity 0.9s ease,
     visibility 0s 2.1s;
 }
-.zl:not(.is-active) *,
-.ZA:not(.is-active) *,
-.box:not(.lv-0) .dtg,
-.box[data-zoom] * {
+.zoom-layer:not(.is-active) *,
+.layer-card:not(.is-active) *,
+.world:not(.level-0) .rack-target,
+.world[data-zoom] * {
   animation-play-state: paused;
 }
 
 /* board ↔ package */
-.lv-4.from-3 .ZA,
-.lv-3.from-4 .ZA {
-  transition: none;
-  transform: translate(calc(-29.44cqw * (var(--pp) - 1) / 0.4211), calc(-14.41cqw * (var(--pp) - 1) / 0.4211))
-    scale(var(--pp));
-  opacity: clamp(0, calc((1 - var(--za)) / 0.1), 1);
-}
-.lv-4.from-3 .Z4,
-.lv-3.from-4 .Z4 {
-  --z: var(--za);
+.level-4.from-3 .layer-card,
+.level-3.from-4 .layer-card {
   transition: none;
   transform: translate(
-      calc(29.44cqw * (1 - var(--pp) * 0.5789) / 0.4211),
-      calc(14.41cqw * (1 - var(--pp) * 0.5789) / 0.4211)
+      calc(-29.44cqw * (var(--zoom-scale) - 1) / 0.4211),
+      calc(-14.41cqw * (var(--zoom-scale) - 1) / 0.4211)
     )
-    scale(calc(var(--pp) * 0.5789));
-  opacity: clamp(0, calc(var(--za) * 3), 1);
-  clip-path: inset(calc(15.36% * var(--kc)) calc(49.38% * var(--kc)) calc(43.93% * var(--kc)) calc(15% * var(--kc)));
+    scale(var(--zoom-scale));
+  opacity: clamp(0, calc((1 - var(--zoom-progress)) / 0.1), 1);
+}
+.level-4.from-3 .layer-package,
+.level-3.from-4 .layer-package {
+  --layer-progress: var(--zoom-progress);
+  transition: none;
+  transform: translate(
+      calc(29.44cqw * (1 - var(--zoom-scale) * 0.5789) / 0.4211),
+      calc(14.41cqw * (1 - var(--zoom-scale) * 0.5789) / 0.4211)
+    )
+    scale(calc(var(--zoom-scale) * 0.5789));
+  opacity: clamp(0, calc(var(--zoom-progress) * 3), 1);
+  clip-path: inset(
+    calc(15.36% * var(--clip-amount)) calc(49.38% * var(--clip-amount)) calc(43.93% * var(--clip-amount))
+      calc(15% * var(--clip-amount))
+  );
 }
 
 /* package ↔ die */
-.lv-5.from-4 .Z4,
-.lv-4.from-5 .Z4 {
-  transition: none;
-  transform: translate(calc(-17.3cqw * (var(--pp) - 1) / 0.68966), calc(-18.62cqw * (var(--pp) - 1) / 0.68966))
-    scale(var(--pp));
-  opacity: clamp(0, calc((1 - var(--za)) / 0.1), 1);
-}
-.lv-5.from-4 .Z5,
-.lv-4.from-5 .Z5 {
-  --z: var(--za);
+.level-5.from-4 .layer-package,
+.level-4.from-5 .layer-package {
   transition: none;
   transform: translate(
-      calc(17.3cqw * (1 - var(--pp) * 0.31034) / 0.68966),
-      calc(18.62cqw * (1 - var(--pp) * 0.31034) / 0.68966)
+      calc(-17.3cqw * (var(--zoom-scale) - 1) / 0.68966),
+      calc(-18.62cqw * (var(--zoom-scale) - 1) / 0.68966)
     )
-    scale(calc(var(--pp) * 0.31034));
-  opacity: clamp(0, calc(var(--za) * 3), 1);
-  clip-path: inset(calc(5.36% * var(--kc)) calc(4.69% * var(--kc)) calc(12.5% * var(--kc)) calc(4.69% * var(--kc)));
+    scale(var(--zoom-scale));
+  opacity: clamp(0, calc((1 - var(--zoom-progress)) / 0.1), 1);
+}
+.level-5.from-4 .layer-die,
+.level-4.from-5 .layer-die {
+  --layer-progress: var(--zoom-progress);
+  transition: none;
+  transform: translate(
+      calc(17.3cqw * (1 - var(--zoom-scale) * 0.31034) / 0.68966),
+      calc(18.62cqw * (1 - var(--zoom-scale) * 0.31034) / 0.68966)
+    )
+    scale(calc(var(--zoom-scale) * 0.31034));
+  opacity: clamp(0, calc(var(--zoom-progress) * 3), 1);
+  clip-path: inset(
+    calc(5.36% * var(--clip-amount)) calc(4.69% * var(--clip-amount)) calc(12.5% * var(--clip-amount))
+      calc(4.69% * var(--clip-amount))
+  );
 }
 
 /* die ↔ SM */
-.lv-6.from-5 .Z5,
-.lv-5.from-6 .Z5 {
-  transition: none;
-  transform: translate(calc(-38.11cqw * (var(--pp) - 1) / 0.918518), calc(-16.75cqw * (var(--pp) - 1) / 0.918518))
-    scale(var(--pp));
-  opacity: clamp(0, calc((1 - var(--za)) / 0.1), 1);
-}
-.lv-6.from-5 .Z6,
-.lv-5.from-6 .Z6 {
-  --z: var(--za);
+.level-6.from-5 .layer-die,
+.level-5.from-6 .layer-die {
   transition: none;
   transform: translate(
-      calc(38.11cqw * (1 - var(--pp) * 0.081482) / 0.918518),
-      calc(16.75cqw * (1 - var(--pp) * 0.081482) / 0.918518)
+      calc(-38.11cqw * (var(--zoom-scale) - 1) / 0.918518),
+      calc(-16.75cqw * (var(--zoom-scale) - 1) / 0.918518)
     )
-    scale(calc(var(--pp) * 0.081482));
-  opacity: clamp(0, calc(var(--za) * 14), 1);
-  clip-path: inset(calc(1.79% * var(--kc)) calc(30.83% * var(--kc)) calc(1.79% * var(--kc)) calc(30.83% * var(--kc)));
+    scale(var(--zoom-scale));
+  opacity: clamp(0, calc((1 - var(--zoom-progress)) / 0.1), 1);
+}
+.level-6.from-5 .layer-sm,
+.level-5.from-6 .layer-sm {
+  --layer-progress: var(--zoom-progress);
+  transition: none;
+  transform: translate(
+      calc(38.11cqw * (1 - var(--zoom-scale) * 0.081482) / 0.918518),
+      calc(16.75cqw * (1 - var(--zoom-scale) * 0.081482) / 0.918518)
+    )
+    scale(calc(var(--zoom-scale) * 0.081482));
+  opacity: clamp(0, calc(var(--zoom-progress) * 14), 1);
+  clip-path: inset(
+    calc(1.79% * var(--clip-amount)) calc(30.83% * var(--clip-amount)) calc(1.79% * var(--clip-amount))
+      calc(30.83% * var(--clip-amount))
+  );
 }
 
 /* SM ↔ logic cells */
-.lv-7.from-6 .Z6,
-.lv-6.from-7 .Z6 {
-  transition: none;
-  transform: translate(calc(-36.4cqw * (var(--pp) - 1) / 0.913516), calc(-17.47cqw * (var(--pp) - 1) / 0.913516))
-    scale(var(--pp));
-  opacity: clamp(0, calc((1 - var(--za)) / 0.1), 1);
-}
-.lv-7.from-6 .Z7,
-.lv-6.from-7 .Z7 {
-  --z: var(--za);
+.level-7.from-6 .layer-sm,
+.level-6.from-7 .layer-sm {
   transition: none;
   transform: translate(
-      calc(36.4cqw * (1 - var(--pp) * 0.086484) / 0.913516),
-      calc(17.47cqw * (1 - var(--pp) * 0.086484) / 0.913516)
+      calc(-36.4cqw * (var(--zoom-scale) - 1) / 0.913516),
+      calc(-17.47cqw * (var(--zoom-scale) - 1) / 0.913516)
     )
-    scale(calc(var(--pp) * 0.086484));
-  opacity: clamp(0, calc(var(--za) * 14), 1);
-  clip-path: inset(calc(0.4% * var(--kc)) 0 calc(0.4% * var(--kc)) 0);
+    scale(var(--zoom-scale));
+  opacity: clamp(0, calc((1 - var(--zoom-progress)) / 0.1), 1);
+}
+.level-7.from-6 .layer-logic,
+.level-6.from-7 .layer-logic {
+  --layer-progress: var(--zoom-progress);
+  transition: none;
+  transform: translate(
+      calc(36.4cqw * (1 - var(--zoom-scale) * 0.086484) / 0.913516),
+      calc(17.47cqw * (1 - var(--zoom-scale) * 0.086484) / 0.913516)
+    )
+    scale(calc(var(--zoom-scale) * 0.086484));
+  opacity: clamp(0, calc(var(--zoom-progress) * 14), 1);
+  clip-path: inset(calc(0.4% * var(--clip-amount)) 0 calc(0.4% * var(--clip-amount)) 0);
 }
 
 /* logic cells ↔ transistor */
-.lv-8.from-7 .Z7,
-.lv-7.from-8 .Z7 {
-  transition: none;
-  transform: translate(calc(-33.75cqw * (var(--pp) - 1) / 0.7375), calc(-29.77cqw * (var(--pp) - 1) / 0.7375))
-    scale(var(--pp));
-  opacity: clamp(0, calc((1 - var(--za)) / 0.1), 1);
-}
-.lv-8.from-7 .Z8,
-.lv-7.from-8 .Z8 {
-  --z: var(--za);
+.level-8.from-7 .layer-logic,
+.level-7.from-8 .layer-logic {
   transition: none;
   transform: translate(
-      calc(33.75cqw * (1 - var(--pp) * 0.2625) / 0.7375),
-      calc(29.77cqw * (1 - var(--pp) * 0.2625) / 0.7375)
+      calc(-33.75cqw * (var(--zoom-scale) - 1) / 0.7375),
+      calc(-29.77cqw * (var(--zoom-scale) - 1) / 0.7375)
     )
-    scale(calc(var(--pp) * 0.2625));
-  opacity: clamp(0, calc(var(--za) * 14), 1);
-  clip-path: inset(calc(1% * var(--kc)) 0 calc(1% * var(--kc)) 0);
+    scale(var(--zoom-scale));
+  opacity: clamp(0, calc((1 - var(--zoom-progress)) / 0.1), 1);
+}
+.level-8.from-7 .layer-transistor,
+.level-7.from-8 .layer-transistor {
+  --layer-progress: var(--zoom-progress);
+  transition: none;
+  transform: translate(
+      calc(33.75cqw * (1 - var(--zoom-scale) * 0.2625) / 0.7375),
+      calc(29.77cqw * (1 - var(--zoom-scale) * 0.2625) / 0.7375)
+    )
+    scale(calc(var(--zoom-scale) * 0.2625));
+  opacity: clamp(0, calc(var(--zoom-progress) * 14), 1);
+  clip-path: inset(calc(1% * var(--clip-amount)) 0 calc(1% * var(--clip-amount)) 0);
 }
 
 /* transistor ↔ atoms */
-.lv-9.from-8 .Z8,
-.lv-8.from-9 .Z8 {
-  transition: none;
-  transform: translate(calc(-39.06cqw * (var(--pp) - 1) / 0.78125), calc(-47.46cqw * (var(--pp) - 1) / 0.78125))
-    scale(var(--pp));
-  opacity: clamp(0, calc((1 - var(--za)) / 0.1), 1);
-}
-.lv-9.from-8 .Z9,
-.lv-8.from-9 .Z9 {
-  --z: var(--za);
+.level-9.from-8 .layer-transistor,
+.level-8.from-9 .layer-transistor {
   transition: none;
   transform: translate(
-      calc(39.06cqw * (1 - var(--pp) * 0.21875) / 0.78125),
-      calc(47.46cqw * (1 - var(--pp) * 0.21875) / 0.78125)
+      calc(-39.06cqw * (var(--zoom-scale) - 1) / 0.78125),
+      calc(-47.46cqw * (var(--zoom-scale) - 1) / 0.78125)
     )
-    scale(calc(var(--pp) * 0.21875));
-  opacity: clamp(0, calc(var(--za) * 14), 1);
-  clip-path: inset(calc(29.6% * var(--kc)) calc(2.86% * var(--kc)) calc(29.6% * var(--kc)) calc(2.86% * var(--kc)));
+    scale(var(--zoom-scale));
+  opacity: clamp(0, calc((1 - var(--zoom-progress)) / 0.1), 1);
+}
+.level-9.from-8 .layer-atoms,
+.level-8.from-9 .layer-atoms {
+  --layer-progress: var(--zoom-progress);
+  transition: none;
+  transform: translate(
+      calc(39.06cqw * (1 - var(--zoom-scale) * 0.21875) / 0.78125),
+      calc(47.46cqw * (1 - var(--zoom-scale) * 0.21875) / 0.78125)
+    )
+    scale(calc(var(--zoom-scale) * 0.21875));
+  opacity: clamp(0, calc(var(--zoom-progress) * 14), 1);
+  clip-path: inset(
+    calc(29.6% * var(--clip-amount)) calc(2.86% * var(--clip-amount)) calc(29.6% * var(--clip-amount))
+      calc(2.86% * var(--clip-amount))
+  );
 }

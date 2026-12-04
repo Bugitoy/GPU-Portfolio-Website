@@ -2,8 +2,8 @@ export default function Package({ z }: { z: Record<string, string> }) {
   return (
     <>
       {/* ═════ 4 · package, as a 3D cutaway (starts inside the PCB's shim) ═════ */}
-      <div className={`zl Z4 ${z.z4}`}>
-        <svg className="dcdefs" width="0" height="0" aria-hidden="true">
+      <div className={`zoom-layer layer-package ${z.z4}`}>
+        <svg className="svg-defs" width="0" height="0" aria-hidden="true">
           <defs>
             <pattern id="dtx" width="24" height="24" patternUnits="userSpaceOnUse">
               <rect width="24" height="24" fill="#16212A" />
@@ -27,10 +27,10 @@ export default function Package({ z }: { z: Record<string, string> }) {
             </linearGradient>
           </defs>
         </svg>
-        <div className="zart">
-          <div className="zs">
+        <div className="layer-art">
+          <div className="tilt-stage">
             <div
-              className="f pkT zon"
+              className="face package-top settled-only"
               style={{
                 width: '68.75cqw',
                 height: '68.75cqw',
@@ -40,7 +40,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f pkS zon"
+              className="face package-side settled-only"
               style={{
                 width: '68.75cqw',
                 height: '2.5cqw',
@@ -50,7 +50,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f pkE zon"
+              className="face package-edge settled-only"
               style={{
                 width: '2.5cqw',
                 height: '68.75cqw',
@@ -60,7 +60,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f bgaS"
+              className="face bga-side"
               style={{
                 width: '45.625cqw',
                 height: '1.0938cqw',
@@ -70,7 +70,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f bgaE"
+              className="face bga-edge"
               style={{
                 width: '1.0938cqw',
                 height: '45.625cqw',
@@ -80,7 +80,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '46.875cqw',
                 height: '46.875cqw',
@@ -95,7 +95,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               </svg>
             </div>
             <div
-              className="f sbS"
+              className="face substrate-side"
               style={{
                 width: '46.875cqw',
                 height: '1.875cqw',
@@ -105,7 +105,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f sbE"
+              className="face substrate-edge"
               style={{
                 width: '1.875cqw',
                 height: '46.875cqw',
@@ -115,7 +115,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '30.625cqw',
                 height: '30.625cqw',
@@ -130,7 +130,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               </svg>
             </div>
             <div
-              className="f stT"
+              className="face stiffener-top"
               style={{
                 width: '35.625cqw',
                 height: '2.5cqw',
@@ -140,7 +140,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f stS"
+              className="face stiffener-side"
               style={{
                 width: '35.625cqw',
                 height: '1.875cqw',
@@ -150,7 +150,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f stE"
+              className="face stiffener-edge"
               style={{
                 width: '1.875cqw',
                 height: '2.5cqw',
@@ -160,7 +160,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f stT"
+              className="face stiffener-top"
               style={{
                 width: '35.625cqw',
                 height: '2.5cqw',
@@ -170,7 +170,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f stS"
+              className="face stiffener-side"
               style={{
                 width: '35.625cqw',
                 height: '1.875cqw',
@@ -180,7 +180,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f stE"
+              className="face stiffener-edge"
               style={{
                 width: '1.875cqw',
                 height: '2.5cqw',
@@ -190,7 +190,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f stT"
+              className="face stiffener-top"
               style={{
                 width: '2.5cqw',
                 height: '30.625cqw',
@@ -200,7 +200,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f stS"
+              className="face stiffener-side"
               style={{
                 width: '2.5cqw',
                 height: '1.875cqw',
@@ -210,7 +210,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f stE"
+              className="face stiffener-edge"
               style={{
                 width: '1.875cqw',
                 height: '30.625cqw',
@@ -220,7 +220,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f stT"
+              className="face stiffener-top"
               style={{
                 width: '2.5cqw',
                 height: '30.625cqw',
@@ -230,7 +230,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f stS"
+              className="face stiffener-side"
               style={{
                 width: '2.5cqw',
                 height: '1.875cqw',
@@ -240,7 +240,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f stE"
+              className="face stiffener-edge"
               style={{
                 width: '1.875cqw',
                 height: '30.625cqw',
@@ -250,7 +250,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f mbS"
+              className="face microbump-side"
               style={{
                 width: '28.125cqw',
                 height: '0.4688cqw',
@@ -260,7 +260,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f mbE"
+              className="face microbump-edge"
               style={{
                 width: '0.4688cqw',
                 height: '22.3438cqw',
@@ -270,7 +270,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f"
+              className="face"
               style={{
                 width: '28.125cqw',
                 height: '22.3438cqw',
@@ -288,14 +288,14 @@ export default function Package({ z }: { z: Record<string, string> }) {
                   rx="2"
                   fill="url(#dtx)"
                   stroke="#4E8C9C"
-                  className="sw2"
+                  className="stroke-2"
                 />
                 <rect x="120" y="128.5" width="180" height="143" rx="2" fill="url(#dsh)" />
-                <path d="M120 200 H300 M210 128.5 V271.5" stroke="#2E4552" className="sw2" fill="none" />
+                <path d="M120 200 H300 M210 128.5 V271.5" stroke="#2E4552" className="stroke-2" fill="none" />
               </svg>
             </div>
             <div
-              className="f dieS"
+              className="face die-side"
               style={{
                 width: '28.125cqw',
                 height: '1.5625cqw',
@@ -305,7 +305,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f dieE"
+              className="face die-edge"
               style={{
                 width: '1.5625cqw',
                 height: '22.3438cqw',
@@ -315,7 +315,7 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="f tg"
+              className="face target"
               style={{
                 width: '30cqw',
                 height: '24.2188cqw',
@@ -325,64 +325,64 @@ export default function Package({ z }: { z: Record<string, string> }) {
               }}
             >
               <svg viewBox="114 122.5 192 155" preserveAspectRatio="none">
-                <rect x="114" y="122.5" width="192" height="155" rx="4" className="tgt" />
+                <rect x="114" y="122.5" width="192" height="155" rx="4" className="target-ring" />
               </svg>
             </div>
           </div>
         </div>
-        <svg className="zlab" viewBox="0 0 640 560">
-          <g className="lbls">
-            <rect x="504" y="207" width="126" height="22" rx="3" className="bxA" />
-            <text x="514" y="222" className="tb tA">
+        <svg className="label-layer" viewBox="0 0 640 560">
+          <g className="labels">
+            <rect x="504" y="207" width="126" height="22" rx="3" className="label-box-accent" />
+            <text x="514" y="222" className="label-text text-accent">
               GPU die · next ↓
             </text>
-            <line x1="504" y1="218" x2="317" y2="218" className="ldA" />
-            <circle cx="317" cy="218" r="2.5" className="tA" />
-            <rect x="419" y="234" width="211" height="22" rx="3" className="bx" />
-            <text x="429" y="249" className="tb">
+            <line x1="504" y1="218" x2="317" y2="218" className="leader-accent" />
+            <circle cx="317" cy="218" r="2.5" className="text-accent" />
+            <rect x="419" y="234" width="211" height="22" rx="3" className="label-box" />
+            <text x="429" y="249" className="label-text">
               ≈ 750 mm² · 92.2B transistors
             </text>
-            <rect x="551" y="261" width="79" height="22" rx="3" className="bx" />
-            <text x="561" y="276" className="tb">
+            <rect x="551" y="261" width="79" height="22" rx="3" className="label-box" />
+            <text x="561" y="276" className="label-text">
               Stiffener
             </text>
-            <line x1="551" y1="272" x2="373" y2="260" className="ld" />
+            <line x1="551" y1="272" x2="373" y2="260" className="leader" />
             <circle cx="373" cy="260" r="2.5" fill="#F2F2EE" />
-            <rect x="511" y="307" width="119" height="22" rx="3" className="bx" />
-            <text x="521" y="322" className="tb">
+            <rect x="511" y="307" width="119" height="22" rx="3" className="label-box" />
+            <text x="521" y="322" className="label-text">
               Decoupling caps
             </text>
-            <line x1="511" y1="318" x2="438" y2="318" className="ld" />
+            <line x1="511" y1="318" x2="438" y2="318" className="leader" />
             <circle cx="438" cy="318" r="2.5" fill="#F2F2EE" />
-            <rect x="10" y="315" width="93" height="22" rx="3" className="bx" />
-            <text x="20" y="330" className="tb">
+            <rect x="10" y="315" width="93" height="22" rx="3" className="label-box" />
+            <text x="20" y="330" className="label-text">
               Silicon die
             </text>
-            <line x1="103" y1="326" x2="269" y2="326" className="ld" />
+            <line x1="103" y1="326" x2="269" y2="326" className="leader" />
             <circle cx="269" cy="326" r="2.5" fill="#F2F2EE" />
-            <rect x="10" y="342" width="93" height="22" rx="3" className="bx" />
-            <text x="20" y="357" className="tb">
+            <rect x="10" y="342" width="93" height="22" rx="3" className="label-box" />
+            <text x="20" y="357" className="label-text">
               Micro-bumps
             </text>
-            <line x1="103" y1="353" x2="251" y2="336" className="ld" />
+            <line x1="103" y1="353" x2="251" y2="336" className="leader" />
             <circle cx="251" cy="336" r="2.5" fill="#F2F2EE" />
-            <rect x="10" y="394" width="79" height="22" rx="3" className="bx" />
-            <text x="20" y="409" className="tb">
+            <rect x="10" y="394" width="79" height="22" rx="3" className="label-box" />
+            <text x="20" y="409" className="label-text">
               Substrate
             </text>
-            <line x1="89" y1="405" x2="246" y2="405" className="ld" />
+            <line x1="89" y1="405" x2="246" y2="405" className="leader" />
             <circle cx="246" cy="405" r="2.5" fill="#F2F2EE" />
-            <rect x="10" y="421" width="79" height="22" rx="3" className="bx" />
-            <text x="20" y="436" className="tb">
+            <rect x="10" y="421" width="79" height="22" rx="3" className="label-box" />
+            <text x="20" y="436" className="label-text">
               BGA balls
             </text>
-            <line x1="89" y1="432" x2="228" y2="418" className="ld" />
+            <line x1="89" y1="432" x2="228" y2="418" className="leader" />
             <circle cx="228" cy="418" r="2.5" fill="#F2F2EE" />
-            <rect x="10" y="478" width="93" height="22" rx="3" className="bx" />
-            <text x="20" y="493" className="tb">
+            <rect x="10" y="478" width="93" height="22" rx="3" className="label-box" />
+            <text x="20" y="493" className="label-text">
               Board (PCB)
             </text>
-            <line x1="103" y1="489" x2="219" y2="489" className="ld" />
+            <line x1="103" y1="489" x2="219" y2="489" className="leader" />
             <circle cx="219" cy="489" r="2.5" fill="#F2F2EE" />
           </g>
         </svg>

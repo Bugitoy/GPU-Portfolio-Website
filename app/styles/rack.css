@@ -1,5 +1,5 @@
 /* the stage box: a 640×560 world that always fits the viewport; 1cqw = 6.4 world units */
-.box {
+.world {
   position: absolute;
   inset: 0;
   margin: auto;
@@ -8,7 +8,7 @@
   container-type: size;
 }
 .scene,
-.ov {
+.overlay {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -19,31 +19,31 @@
 .dcs {
   z-index: 1;
 }
-.ZA {
+.layer-card {
   z-index: 2;
 }
-.ov {
+.overlay {
   z-index: 3;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.25s ease;
 }
-.Z4 {
+.layer-package {
   z-index: 4;
 }
-.Z5 {
+.layer-die {
   z-index: 5;
 }
-.Z6 {
+.layer-sm {
   z-index: 6;
 }
-.Z7 {
+.layer-logic {
   z-index: 7;
 }
-.Z8 {
+.layer-transistor {
   z-index: 8;
 }
-.Z9 {
+.layer-atoms {
   z-index: 9;
 }
 .art {
@@ -54,7 +54,7 @@
 }
 
 /* 0 → 1 · a real 3D rack: the drawer slides out on its rails while the camera dollies over it, then one GPU lifts out */
-.dc3d {
+.rack-scene {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -62,14 +62,14 @@
   perspective-origin: 50% 50%;
   transform-origin: 48% 52%;
   transition:
-    transform 1.1s var(--zoom),
+    transform 1.1s var(--ease-zoom),
     opacity 0.9s ease;
   background: radial-gradient(ellipse 55% 42% at 50% 36%, rgba(140, 150, 170, 0.09), transparent 70%);
 }
 /* the full-bleed scenes (the rack row, logic cells, transistor, atoms) fade out at the stage's edges into the page,
    instead of stopping at a hard rectangle; labels sit outside the fade so they stay sharp */
-.dc3d,
-.zart {
+.rack-scene,
+.layer-art {
   -webkit-mask-image:
     linear-gradient(
       90deg,
@@ -95,24 +95,24 @@
     linear-gradient(transparent, rgba(0, 0, 0, 0.5) 6%, #000 16%, #000 70%, rgba(0, 0, 0, 0.4) 87%, transparent);
   mask-composite: intersect;
 }
-.box:not(.lv-0) .dc3d {
+.world:not(.level-0) .rack-scene {
   transform: scale(1.45);
   opacity: 0;
 }
-.from-0:not(.lv-0) .dc3d {
+.from-0:not(.level-0) .rack-scene {
   transition-delay: 1.05s, 1.15s;
 }
-.dcdefs {
+.svg-defs {
   position: absolute;
   width: 0;
   height: 0;
   overflow: hidden;
 }
-.dw,
-.drw,
-.gp,
-.rz,
-.rot {
+.rack-world,
+.rack-drawer,
+.rack-gpu,
+.fan-rotor,
+.fan-spin {
   position: absolute;
   left: 0;
   top: 0;
@@ -120,117 +120,117 @@
   height: 0;
   transform-style: preserve-3d;
 }
-.dw {
+.rack-world {
   left: 50%;
   top: 50%;
   transform: translate3d(0, 0, -87.5cqw) rotateX(-14deg) rotateY(34deg) translate3d(-23.4375cqw, -1.5625cqw, 23.4375cqw);
   transition: transform 1s cubic-bezier(0.45, 0, 0.2, 1);
 }
-.box:not(.lv-0) .dw {
+.world:not(.level-0) .rack-world {
   transform: translate3d(0, 0, 87.5cqw) rotateX(-56deg) rotateY(-16deg) translate3d(1.25cqw, -4.6875cqw, -17.1875cqw);
 }
-.lv-0:not(.from-0) .dw {
+.level-0:not(.from-0) .rack-world {
   transition-duration: 1.2s;
   transition-delay: 1.2s;
 }
-.drw {
+.rack-drawer {
   transform: translate3d(0, 3.75cqw, 0);
   transition: transform 0.85s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
-.box:not(.lv-0) .drw {
+.world:not(.level-0) .rack-drawer {
   transform: translate3d(0, 3.75cqw, 29.6875cqw);
 }
-.from-0:not(.lv-0) .drw {
+.from-0:not(.level-0) .rack-drawer {
   transition-delay: 0.12s;
 }
-.lv-0:not(.from-0) .drw {
+.level-0:not(.from-0) .rack-drawer {
   transition-delay: 1.4s;
 }
-.f {
+.face {
   position: absolute;
   box-sizing: border-box;
 }
-.f > svg {
+.face > svg {
   width: 100%;
   height: 100%;
   display: block;
   overflow: visible;
 }
-.rkF {
+.rack-front {
   box-shadow: 0 0 0 1px #2c2d31;
 }
-.nb {
+.neighbor {
   filter: brightness(0.55);
 }
-.rkT {
+.rack-top {
   background: linear-gradient(#1b1c1f, #121315);
   border: 1px solid #2c2d31;
 }
-.rkS {
+.rack-side {
   background-color: #0c0d0e;
   background-image:
     linear-gradient(90deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.25)),
     repeating-linear-gradient(0deg, transparent 0 1.5625cqw, rgba(255, 255, 255, 0.025) 1.5625cqw 1.875cqw);
   border: 1px solid #232428;
 }
-.dfl {
+.floor {
   background-color: #0d0e10;
   background-image: linear-gradient(#1c1d21 1px, transparent 1px), linear-gradient(90deg, #1c1d21 1px, transparent 1px);
   background-size: 8.75cqw 8.75cqw;
   -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent);
   mask-image: radial-gradient(closest-side, #000 35%, transparent);
 }
-.dzF {
+.drawer-front {
   background: linear-gradient(#24262a, #17181b);
   border: 1px solid #33353a;
 }
-.dzW {
+.drawer-wall {
   background: linear-gradient(#2a2c30, #141517);
   border: 1px solid #3a3b40;
 }
-.dzR {
+.drawer-rail {
   background: linear-gradient(#9a9da3, #4a4d52);
 }
-.gpT {
+.gpu-top {
   background: #0f1412;
 }
-.gpS {
+.gpu-side {
   background: linear-gradient(#3a3c41, #141517);
   border: 1px solid #4a4c51;
 }
-.hsT {
+.heatsink-top {
   background: repeating-linear-gradient(90deg, #9a9ea5 0 1px, #3a3c41 1px 0.625cqw);
   border: 1px solid #6a6d73;
 }
-.hsS {
+.heatsink-side {
   background: repeating-linear-gradient(90deg, #b5b9bf 0 1px, #55585e 1px 0.625cqw);
 }
-.dmm {
+.dimm {
   background: linear-gradient(#2e6a4a, #1b3d2b);
   border-top: 2px solid #c9a245;
 }
-.psT {
+.psu-top {
   background: linear-gradient(90deg, #2a2b2f, #1e1f22);
   border: 1px solid #3a3b40;
 }
-.psS {
+.psu-side {
   background: #16171a;
   border: 1px solid #2e2f33;
 }
-.gs {
+.picked-gpu {
   transition: opacity 0.05s linear;
 }
-.box:not(.lv-0) .gs {
+.world:not(.level-0) .picked-gpu {
   opacity: 0;
 }
-.from-0:not(.lv-0) .gs {
+.from-0:not(.level-0) .picked-gpu {
   transition-delay: 1.05s;
 }
-.lv-0:not(.from-0) .gs {
+.level-0:not(.from-0) .picked-gpu {
   transition-delay: 1.15s;
 }
-.dtg {
-  border: 2px solid var(--acc);
+.rack-target {
+  border: 2px solid var(--accent);
   border-radius: 3px;
   box-shadow:
     0 0 10px rgba(180, 227, 90, 0.55),
@@ -238,13 +238,13 @@
   animation: pulseb 2.2s ease-in-out infinite;
   transition: opacity 0.25s ease;
 }
-.box:not(.lv-0) .dtg {
+.world:not(.level-0) .rack-target {
   opacity: 0;
 }
-.lv-0:not(.from-0) .dtg {
+.level-0:not(.from-0) .rack-target {
   transition: opacity 0.5s ease 2.5s;
 }
-.dcl {
+.rack-labels {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -254,11 +254,11 @@
   opacity: 1;
   transition: opacity 0.5s ease 0.3s;
 }
-.box:not(.lv-0) .dcl {
+.world:not(.level-0) .rack-labels {
   opacity: 0;
   transition: opacity 0.25s ease;
 }
-.lv-0:not(.from-0) .dcl {
+.level-0:not(.from-0) .rack-labels {
   transition-delay: 2.5s;
 }
 @keyframes pulseb {

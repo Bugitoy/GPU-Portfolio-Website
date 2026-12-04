@@ -1,9 +1,9 @@
 /* /blog pages: same palette and grid as the teardown; scoped to .blog so the teardown is untouched */
 /* .blog is its own scroll container, since responsive.css locks html/body scrolling on mobile */
 .blog {
-  --acc: #b4e35a;
+  --accent: #b4e35a;
   --ink: #f2f2ee;
-  --mut: #a3a39e;
+  --muted: #a3a39e;
   --line: #2a2a2e;
   height: 100vh;
   height: 100dvh;
@@ -21,9 +21,9 @@
 .blog .brand {
   text-decoration: none;
 }
-.blog .links a:focus-visible,
+.blog .site-links a:focus-visible,
 .blog-main a:focus-visible {
-  outline: 2px solid var(--acc);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 .blog-main {
@@ -40,7 +40,7 @@
     500 13px var(--font-mono),
     monospace;
   letter-spacing: 0.06em;
-  color: var(--mut);
+  color: var(--muted);
   text-decoration: none;
 }
 .blog-kick {
@@ -51,7 +51,7 @@
     monospace;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--acc);
+  color: var(--accent);
 }
 .blog-ttl {
   margin: 0 0 32px;
@@ -61,7 +61,7 @@
   letter-spacing: 0.02em;
 }
 .blog-empty {
-  color: var(--mut);
+  color: var(--muted);
 }
 .blog-list {
   list-style: none;
@@ -78,7 +78,7 @@
     400 12px var(--font-mono),
     monospace;
   letter-spacing: 0.08em;
-  color: var(--mut);
+  color: var(--muted);
 }
 .blog-list h2 {
   margin: 6px 0 8px;
@@ -124,7 +124,7 @@
   color: var(--ink);
 }
 .blog-body a {
-  color: var(--acc);
+  color: var(--accent);
 }
 .blog-body img {
   max-width: 100%;
@@ -134,8 +134,8 @@
 .blog-body blockquote {
   margin: 0 0 20px;
   padding-left: 16px;
-  border-left: 2px solid var(--acc);
-  color: var(--mut);
+  border-left: 2px solid var(--accent);
+  color: var(--muted);
 }
 .blog-body code {
   font:
@@ -170,7 +170,7 @@
   transition: border-color 0.2s;
 }
 .blog-thumb:hover {
-  border-color: var(--acc);
+  border-color: var(--accent);
 }
 .blog-thumb img,
 .blog-hero {

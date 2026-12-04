@@ -9,18 +9,18 @@ export default function AtomsPanel({
 }) {
   return (
     <>
-      <div className="pnl">
-        <p className="kick">Layer 10 / 10 · Atoms</p>
-        <div className="bar" />
-        <h2 className="ttl">In their words</h2>
-        <p className="sub">What everything above is built from</p>
-        <div className="item letter">
-          <p className="lab" style={{ marginBottom: '14px' }}>
+      <div className="panel-copy">
+        <p className="kicker">Layer 10 / 10 · Atoms</p>
+        <div className="accent-bar" />
+        <h2 className="panel-title">In their words</h2>
+        <p className="subtitle">What everything above is built from</p>
+        <div className="entry letter">
+          <p className="field-label" style={{ marginBottom: '14px' }}>
             Letter of recommendation
           </p>
-          <div className={letterOpen ? 'letter-txt open' : 'letter-txt'} id="letter-txt">
-            <p className="body">To Whom It May Concern:</p>
-            <p className="body">
+          <div className={letterOpen ? 'letter-text is-open' : 'letter-text'} id="letter-txt">
+            <p className="body-text">To Whom It May Concern:</p>
+            <p className="body-text">
               I am happy to recommend Lefika Moalosi for employment opportunities in engineering and technology. I have
               known Lefika for approximately two years in my role as his co-op advisor at the University of Cincinnati,
               and I also had the opportunity to work with him more closely as his instructor during his Experiential
@@ -30,7 +30,7 @@ export default function AtomsPanel({
             </p>
             {letterOpen && (
               <>
-                <p className="body">
+                <p className="body-text">
                   One of the things I appreciate most about Lefika is his willingness to challenge himself. During his
                   EEP experience, he chose to spend the semester learning about ray tracing and building a ray tracer in
                   C++. This was not a simple project. He independently worked through the mathematics, graphics
@@ -39,7 +39,7 @@ export default function AtomsPanel({
                   and demonstrated a significant amount of technical growth along the way. What stood out to me was not
                   only the final product, but the amount of self-directed learning it took for him to get there.
                 </p>
-                <p className="body">
+                <p className="body-text">
                   That initiative extends well beyond the classroom. Lefika is constantly finding something new to
                   learn, build, or pursue. His technical interests have ranged from GPU computing and CUDA to artificial
                   intelligence, embedded systems, computer graphics, and full-stack development. He has built projects
@@ -48,7 +48,7 @@ export default function AtomsPanel({
                   Revolution hackathon. Rather than abandoning that project when the hackathon ended, he continued
                   developing it afterward with the goal of eventually releasing it.
                 </p>
-                <p className="body">
+                <p className="body-text">
                   I have also watched Lefika approach his professional development with that same persistence. He
                   actively seeks out networking opportunities, technical training, interview preparation, and
                   challenging internship opportunities. He has put significant effort into strengthening his technical
@@ -57,15 +57,15 @@ export default function AtomsPanel({
                   seen him respond by continuing to learn and looking for the next opportunity rather than becoming
                   discouraged. That resilience is an important quality in a young engineer.
                 </p>
-                <p className="body">
+                <p className="body-text">
                   I believe Lefika would be especially valuable to an organization that appreciates employees who are
                   curious, technically ambitious, and willing to take initiative. He is the type of student who does not
                   wait for someone else to tell him what he should learn next; he goes looking for the next challenge
                   himself. I am excited to see where that drive takes him, and I am pleased to recommend him for
                   employment.
                 </p>
-                <p className="body">Please feel free to contact me if I can provide any additional information.</p>
-                <p className="sig">
+                <p className="body-text">Please feel free to contact me if I can provide any additional information.</p>
+                <p className="signature">
                   Sincerely,
                   <br />
                   Liz Pawley
@@ -87,13 +87,13 @@ export default function AtomsPanel({
             {letterOpen ? 'Show less' : 'Show more'}
           </button>
         </div>
-        <div className="item">
-          <p className="body" style={{ marginBottom: '14px' }}>
+        <div className="entry">
+          <p className="body-text" style={{ marginBottom: '14px' }}>
             That's the whole teardown — from a rack in a datacenter down to single atoms. Want to build something
             together?
           </p>
           <div className="cta">
-            <a className="btn pri" href="mailto:lefikatmoalosi@gmail.com">
+            <a className="btn btn-primary" href="mailto:lefikatmoalosi@gmail.com">
               Email me
             </a>
             <a className="btn" href="https://www.linkedin.com/in/lefikamoalosi/" target="_blank" rel="noopener">

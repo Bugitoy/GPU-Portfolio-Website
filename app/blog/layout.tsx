@@ -4,12 +4,12 @@ import Link from 'next/link';
 export default function BlogLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="blog">
-      <header className="top">
+      <header className="site-header">
         <Link href="/" className="brand">
           <b>LEFIKA MOALOSI</b>
           <span>Blog</span>
         </Link>
-        <nav className="links" aria-label="Links">
+        <nav className="site-links" aria-label="Links">
           <Link href="/">Portfolio</Link>
           <a href="https://github.com/Bugitoy" target="_blank" rel="noopener">
             GitHub

@@ -2,8 +2,8 @@ export default function Rack() {
   return (
     <>
       {/* ═════ 0 · datacenter: a real 3D rack; the server drawer slides out on its rails ═════ */}
-      <div className="dc3d">
-        <svg className="dcdefs" width="0" height="0" aria-hidden="true">
+      <div className="rack-scene">
+        <svg className="svg-defs" width="0" height="0" aria-hidden="true">
           <defs>
             <pattern id="dcv" width="5" height="4" patternUnits="userSpaceOnUse">
               <rect width="3" height="2" fill="#2A2B2F" />
@@ -59,7 +59,7 @@ export default function Rack() {
               <rect x="46" y="6" width="488" height="244" rx="3" fill="#0F1412" stroke="#26332B" strokeWidth="3" />
               <rect x="22" y="8" width="14" height="272" fill="#5A5D62" />
               <path
-                className="eo"
+                className="evenodd"
                 d="M62 10 H558 A22 22 0 0 1 580 32 V231 A22 22 0 0 1 558 253 H62 A22 22 0 0 1 40 231 V32 A22 22 0 0 1 62 10 Z M55 131.5 A110 110 0 1 0 275 131.5 A110 110 0 1 0 55 131.5 Z M345 131.5 A110 110 0 1 0 565 131.5 A110 110 0 1 0 345 131.5 Z"
                 fill="#232427"
                 stroke="#6A655F"
@@ -67,13 +67,13 @@ export default function Rack() {
               />
               <use href="#gfan" transform="translate(165 131.5)" />
               <use href="#gfan" transform="translate(455 131.5)" />
-              <path d="M232 20 L388 243 M388 20 L232 243" className="xf" />
+              <path d="M232 20 L388 243 M388 20 L232 243" className="xframe" />
             </g>
           </defs>
         </svg>
-        <div className="dw">
+        <div className="rack-world">
           <div
-            className="f dfl"
+            className="face floor"
             style={{
               width: '265.625cqw',
               height: '171.875cqw',
@@ -83,7 +83,7 @@ export default function Rack() {
             }}
           />
           <div
-            className="f rkF nb"
+            className="face rack-front neighbor"
             style={{
               width: '34.375cqw',
               height: '73.4375cqw',
@@ -97,7 +97,7 @@ export default function Rack() {
             </svg>
           </div>
           <div
-            className="f rkT nb"
+            className="face rack-top neighbor"
             style={{
               width: '34.375cqw',
               height: '46.875cqw',
@@ -107,7 +107,7 @@ export default function Rack() {
             }}
           />
           <div
-            className="f rkS nb"
+            className="face rack-side neighbor"
             style={{
               width: '46.875cqw',
               height: '73.4375cqw',
@@ -117,7 +117,7 @@ export default function Rack() {
             }}
           />
           <div
-            className="f rkS nb"
+            className="face rack-side neighbor"
             style={{
               width: '46.875cqw',
               height: '73.4375cqw',
@@ -127,7 +127,7 @@ export default function Rack() {
             }}
           />
           <div
-            className="f rkF nb"
+            className="face rack-front neighbor"
             style={{
               width: '34.375cqw',
               height: '73.4375cqw',
@@ -141,7 +141,7 @@ export default function Rack() {
             </svg>
           </div>
           <div
-            className="f rkT nb"
+            className="face rack-top neighbor"
             style={{
               width: '34.375cqw',
               height: '46.875cqw',
@@ -151,7 +151,7 @@ export default function Rack() {
             }}
           />
           <div
-            className="f rkS nb"
+            className="face rack-side neighbor"
             style={{
               width: '46.875cqw',
               height: '73.4375cqw',
@@ -161,7 +161,7 @@ export default function Rack() {
             }}
           />
           <div
-            className="f rkS nb"
+            className="face rack-side neighbor"
             style={{
               width: '46.875cqw',
               height: '73.4375cqw',
@@ -171,7 +171,7 @@ export default function Rack() {
             }}
           />
           <div
-            className="f rkF nb"
+            className="face rack-front neighbor"
             style={{
               width: '34.375cqw',
               height: '73.4375cqw',
@@ -185,7 +185,7 @@ export default function Rack() {
             </svg>
           </div>
           <div
-            className="f rkT nb"
+            className="face rack-top neighbor"
             style={{
               width: '34.375cqw',
               height: '46.875cqw',
@@ -195,7 +195,7 @@ export default function Rack() {
             }}
           />
           <div
-            className="f rkS nb"
+            className="face rack-side neighbor"
             style={{
               width: '46.875cqw',
               height: '73.4375cqw',
@@ -205,7 +205,7 @@ export default function Rack() {
             }}
           />
           <div
-            className="f rkS nb"
+            className="face rack-side neighbor"
             style={{
               width: '46.875cqw',
               height: '73.4375cqw',
@@ -215,7 +215,7 @@ export default function Rack() {
             }}
           />
           <div
-            className="f rkF"
+            className="face rack-front"
             style={{
               width: '34.375cqw',
               height: '73.4375cqw',
@@ -230,7 +230,7 @@ export default function Rack() {
             </svg>
           </div>
           <div
-            className="f rkT"
+            className="face rack-top"
             style={{
               width: '34.375cqw',
               height: '46.875cqw',
@@ -240,7 +240,7 @@ export default function Rack() {
             }}
           />
           <div
-            className="f rkS"
+            className="face rack-side"
             style={{
               width: '46.875cqw',
               height: '73.4375cqw',
@@ -250,7 +250,7 @@ export default function Rack() {
             }}
           />
           <div
-            className="f rkS"
+            className="face rack-side"
             style={{
               width: '46.875cqw',
               height: '73.4375cqw',
@@ -260,7 +260,7 @@ export default function Rack() {
             }}
           />
           <div
-            className="f dtg"
+            className="face rack-target"
             style={{
               width: '33.4375cqw',
               height: '6.25cqw',
@@ -269,9 +269,9 @@ export default function Rack() {
               transform: 'translate3d(0,3.75cqw,0.625cqw)'
             }}
           />
-          <div className="drw">
+          <div className="rack-drawer">
             <div
-              className="f"
+              className="face"
               style={{
                 width: '31.25cqw',
                 height: '4.6875cqw',
@@ -291,7 +291,7 @@ export default function Rack() {
               </svg>
             </div>
             <div
-              className="f dzF"
+              className="face drawer-front"
               style={{
                 width: '30.625cqw',
                 height: '37.5cqw',
@@ -301,7 +301,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f dzW"
+              className="face drawer-wall"
               style={{
                 width: '37.5cqw',
                 height: '4.6875cqw',
@@ -311,7 +311,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f dzW"
+              className="face drawer-wall"
               style={{
                 width: '37.5cqw',
                 height: '4.6875cqw',
@@ -321,7 +321,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f dzW"
+              className="face drawer-wall"
               style={{
                 width: '30.625cqw',
                 height: '4.6875cqw',
@@ -331,7 +331,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f dzR"
+              className="face drawer-rail"
               style={{
                 width: '45.3125cqw',
                 height: '0.7812cqw',
@@ -341,7 +341,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f dzR"
+              className="face drawer-rail"
               style={{
                 width: '45.3125cqw',
                 height: '0.7812cqw',
@@ -350,9 +350,9 @@ export default function Rack() {
                 transform: 'translate3d(15.7812cqw,0.4688cqw,-22.6562cqw) rotateY(90deg)'
               }}
             />
-            <div className="gp" style={{ transform: 'translate3d(-11.25cqw,2.0312cqw,-9.6875cqw)' }}>
+            <div className="rack-gpu" style={{ transform: 'translate3d(-11.25cqw,2.0312cqw,-9.6875cqw)' }}>
               <div
-                className="f gpT"
+                className="face gpu-top"
                 style={{
                   width: '14.5cqw',
                   height: '7cqw',
@@ -366,7 +366,7 @@ export default function Rack() {
                 </svg>
               </div>
               <div
-                className="f gpS"
+                className="face gpu-side"
                 style={{
                   width: '14.5cqw',
                   height: '1.675cqw',
@@ -376,7 +376,7 @@ export default function Rack() {
                 }}
               />
               <div
-                className="f gpS"
+                className="face gpu-side"
                 style={{
                   width: '14.5cqw',
                   height: '1.675cqw',
@@ -386,7 +386,7 @@ export default function Rack() {
                 }}
               />
               <div
-                className="f gpS"
+                className="face gpu-side"
                 style={{
                   width: '7cqw',
                   height: '1.675cqw',
@@ -396,7 +396,7 @@ export default function Rack() {
                 }}
               />
               <div
-                className="f gpS"
+                className="face gpu-side"
                 style={{
                   width: '7cqw',
                   height: '1.675cqw',
@@ -406,9 +406,9 @@ export default function Rack() {
                 }}
               />
             </div>
-            <div className="gp" style={{ transform: 'translate3d(-3.75cqw,2.0312cqw,-9.6875cqw)' }}>
+            <div className="rack-gpu" style={{ transform: 'translate3d(-3.75cqw,2.0312cqw,-9.6875cqw)' }}>
               <div
-                className="f gpT"
+                className="face gpu-top"
                 style={{
                   width: '14.5cqw',
                   height: '7cqw',
@@ -422,7 +422,7 @@ export default function Rack() {
                 </svg>
               </div>
               <div
-                className="f gpS"
+                className="face gpu-side"
                 style={{
                   width: '14.5cqw',
                   height: '1.675cqw',
@@ -432,7 +432,7 @@ export default function Rack() {
                 }}
               />
               <div
-                className="f gpS"
+                className="face gpu-side"
                 style={{
                   width: '14.5cqw',
                   height: '1.675cqw',
@@ -442,7 +442,7 @@ export default function Rack() {
                 }}
               />
               <div
-                className="f gpS"
+                className="face gpu-side"
                 style={{
                   width: '7cqw',
                   height: '1.675cqw',
@@ -452,7 +452,7 @@ export default function Rack() {
                 }}
               />
               <div
-                className="f gpS"
+                className="face gpu-side"
                 style={{
                   width: '7cqw',
                   height: '1.675cqw',
@@ -462,9 +462,9 @@ export default function Rack() {
                 }}
               />
             </div>
-            <div className="gp" style={{ transform: 'translate3d(3.75cqw,2.0312cqw,-9.6875cqw)' }}>
+            <div className="rack-gpu" style={{ transform: 'translate3d(3.75cqw,2.0312cqw,-9.6875cqw)' }}>
               <div
-                className="f gpT gs"
+                className="face gpu-top picked-gpu"
                 style={{
                   width: '14.5cqw',
                   height: '7cqw',
@@ -479,7 +479,7 @@ export default function Rack() {
                 </svg>
               </div>
               <div
-                className="f gpS gs"
+                className="face gpu-side picked-gpu"
                 style={{
                   width: '14.5cqw',
                   height: '1.675cqw',
@@ -489,7 +489,7 @@ export default function Rack() {
                 }}
               />
               <div
-                className="f gpS gs"
+                className="face gpu-side picked-gpu"
                 style={{
                   width: '14.5cqw',
                   height: '1.675cqw',
@@ -499,7 +499,7 @@ export default function Rack() {
                 }}
               />
               <div
-                className="f gpS gs"
+                className="face gpu-side picked-gpu"
                 style={{
                   width: '7cqw',
                   height: '1.675cqw',
@@ -509,7 +509,7 @@ export default function Rack() {
                 }}
               />
               <div
-                className="f gpS gs"
+                className="face gpu-side picked-gpu"
                 style={{
                   width: '7cqw',
                   height: '1.675cqw',
@@ -519,9 +519,9 @@ export default function Rack() {
                 }}
               />
             </div>
-            <div className="gp" style={{ transform: 'translate3d(11.25cqw,2.0312cqw,-9.6875cqw)' }}>
+            <div className="rack-gpu" style={{ transform: 'translate3d(11.25cqw,2.0312cqw,-9.6875cqw)' }}>
               <div
-                className="f gpT"
+                className="face gpu-top"
                 style={{
                   width: '14.5cqw',
                   height: '7cqw',
@@ -535,7 +535,7 @@ export default function Rack() {
                 </svg>
               </div>
               <div
-                className="f gpS"
+                className="face gpu-side"
                 style={{
                   width: '14.5cqw',
                   height: '1.675cqw',
@@ -545,7 +545,7 @@ export default function Rack() {
                 }}
               />
               <div
-                className="f gpS"
+                className="face gpu-side"
                 style={{
                   width: '14.5cqw',
                   height: '1.675cqw',
@@ -555,7 +555,7 @@ export default function Rack() {
                 }}
               />
               <div
-                className="f gpS"
+                className="face gpu-side"
                 style={{
                   width: '7cqw',
                   height: '1.675cqw',
@@ -565,7 +565,7 @@ export default function Rack() {
                 }}
               />
               <div
-                className="f gpS"
+                className="face gpu-side"
                 style={{
                   width: '7cqw',
                   height: '1.675cqw',
@@ -576,7 +576,7 @@ export default function Rack() {
               />
             </div>
             <div
-              className="f hsT"
+              className="face heatsink-top"
               style={{
                 width: '7.1875cqw',
                 height: '7.1875cqw',
@@ -586,7 +586,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f hsS"
+              className="face heatsink-side"
               style={{
                 width: '7.1875cqw',
                 height: '3.75cqw',
@@ -596,7 +596,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f hsS"
+              className="face heatsink-side"
               style={{
                 width: '7.1875cqw',
                 height: '3.75cqw',
@@ -606,7 +606,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f hsS"
+              className="face heatsink-side"
               style={{
                 width: '7.1875cqw',
                 height: '3.75cqw',
@@ -616,7 +616,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f hsS"
+              className="face heatsink-side"
               style={{
                 width: '7.1875cqw',
                 height: '3.75cqw',
@@ -626,7 +626,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f hsT"
+              className="face heatsink-top"
               style={{
                 width: '7.1875cqw',
                 height: '7.1875cqw',
@@ -636,7 +636,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f hsS"
+              className="face heatsink-side"
               style={{
                 width: '7.1875cqw',
                 height: '3.75cqw',
@@ -646,7 +646,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f hsS"
+              className="face heatsink-side"
               style={{
                 width: '7.1875cqw',
                 height: '3.75cqw',
@@ -656,7 +656,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f hsS"
+              className="face heatsink-side"
               style={{
                 width: '7.1875cqw',
                 height: '3.75cqw',
@@ -666,7 +666,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f hsS"
+              className="face heatsink-side"
               style={{
                 width: '7.1875cqw',
                 height: '3.75cqw',
@@ -676,7 +676,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f dmm"
+              className="face dimm"
               style={{
                 width: '8.125cqw',
                 height: '2.5cqw',
@@ -686,7 +686,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f dmm"
+              className="face dimm"
               style={{
                 width: '8.125cqw',
                 height: '2.5cqw',
@@ -696,7 +696,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f dmm"
+              className="face dimm"
               style={{
                 width: '8.125cqw',
                 height: '2.5cqw',
@@ -706,7 +706,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f dmm"
+              className="face dimm"
               style={{
                 width: '8.125cqw',
                 height: '2.5cqw',
@@ -716,7 +716,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f dmm"
+              className="face dimm"
               style={{
                 width: '8.125cqw',
                 height: '2.5cqw',
@@ -726,7 +726,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f dmm"
+              className="face dimm"
               style={{
                 width: '8.125cqw',
                 height: '2.5cqw',
@@ -736,7 +736,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f dmm"
+              className="face dimm"
               style={{
                 width: '8.125cqw',
                 height: '2.5cqw',
@@ -746,7 +746,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f dmm"
+              className="face dimm"
               style={{
                 width: '8.125cqw',
                 height: '2.5cqw',
@@ -756,7 +756,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f dmm"
+              className="face dimm"
               style={{
                 width: '8.125cqw',
                 height: '2.5cqw',
@@ -766,7 +766,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f dmm"
+              className="face dimm"
               style={{
                 width: '8.125cqw',
                 height: '2.5cqw',
@@ -776,7 +776,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f dmm"
+              className="face dimm"
               style={{
                 width: '8.125cqw',
                 height: '2.5cqw',
@@ -786,7 +786,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f dmm"
+              className="face dimm"
               style={{
                 width: '8.125cqw',
                 height: '2.5cqw',
@@ -796,7 +796,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f psT"
+              className="face psu-top"
               style={{
                 width: '11.25cqw',
                 height: '5.3125cqw',
@@ -806,7 +806,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f psS"
+              className="face psu-side"
               style={{
                 width: '11.25cqw',
                 height: '3.4375cqw',
@@ -816,7 +816,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f psS"
+              className="face psu-side"
               style={{
                 width: '11.25cqw',
                 height: '3.4375cqw',
@@ -826,7 +826,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f psS"
+              className="face psu-side"
               style={{
                 width: '5.3125cqw',
                 height: '3.4375cqw',
@@ -836,7 +836,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f psS"
+              className="face psu-side"
               style={{
                 width: '5.3125cqw',
                 height: '3.4375cqw',
@@ -846,7 +846,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f psT"
+              className="face psu-top"
               style={{
                 width: '11.25cqw',
                 height: '5.3125cqw',
@@ -856,7 +856,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f psS"
+              className="face psu-side"
               style={{
                 width: '11.25cqw',
                 height: '3.4375cqw',
@@ -866,7 +866,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f psS"
+              className="face psu-side"
               style={{
                 width: '11.25cqw',
                 height: '3.4375cqw',
@@ -876,7 +876,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f psS"
+              className="face psu-side"
               style={{
                 width: '5.3125cqw',
                 height: '3.4375cqw',
@@ -886,7 +886,7 @@ export default function Rack() {
               }}
             />
             <div
-              className="f psS"
+              className="face psu-side"
               style={{
                 width: '5.3125cqw',
                 height: '3.4375cqw',
@@ -898,19 +898,19 @@ export default function Rack() {
           </div>
         </div>
       </div>
-      <svg className="dcl" viewBox="0 0 640 560" preserveAspectRatio="xMidYMid meet">
-        <polyline points="152,66 196,66 224,110" className="ld" />
+      <svg className="rack-labels" viewBox="0 0 640 560" preserveAspectRatio="xMidYMid meet">
+        <polyline points="152,66 196,66 224,110" className="leader" />
         <circle cx="226" cy="116" r="3" fill="#F2F2EE" />
-        <text x="40" y="70" className="tl">
+        <text x="40" y="70" className="label-title">
           SERVER RACK
         </text>
         <rect x="476" y="236" width="134" height="52" rx="3" fill="#0B0B0C" opacity=".82" />
-        <polyline points="356,316 404,262 600,262" className="ldA" />
-        <circle cx="353" cy="318" r="3" className="tA" />
-        <text x="600" y="254" className="tl tA te">
+        <polyline points="356,316 404,262 600,262" className="leader-accent" />
+        <circle cx="353" cy="318" r="3" className="text-accent" />
+        <text x="600" y="254" className="label-title text-accent text-end">
           GPU SERVER
         </text>
-        <text x="600" y="280" className="ts te">
+        <text x="600" y="280" className="label-sub text-end">
           next layer ↓
         </text>
       </svg>
