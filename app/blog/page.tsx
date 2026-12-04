@@ -10,7 +10,9 @@ export const metadata: Metadata = {
 export default function BlogIndex() {
   return (
     <>
-      <Link href="/" className="blog-back">← Portfolio</Link>
+      <Link href="/" className="blog-back">
+        ← Portfolio
+      </Link>
       <p className="blog-kick">Notes &amp; write-ups</p>
       <h1 className="blog-ttl">Blog</h1>
       {posts.length === 0 ? (
@@ -26,7 +28,9 @@ export default function BlogIndex() {
               )}
               <div>
                 <time dateTime={p.date}>{formatDate(p.date)}</time>
-                <h2><Link href={`/blog/${p.slug}`}>{p.title}</Link></h2>
+                <h2>
+                  <Link href={`/blog/${p.slug}`}>{p.title}</Link>
+                </h2>
                 <p>{p.summary}</p>
               </div>
             </li>

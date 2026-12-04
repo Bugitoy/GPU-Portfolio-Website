@@ -266,7 +266,9 @@ export default class Teardown extends React.Component<object, State> {
     });
     // "live" layers are the one on screen and the one just left; the CSS stops painting the rest
     const live = (on: boolean) => (on ? ' is-live' : '');
-    const z: Record<string, string> = { za: 'ZA ' + (lv < FIRST_ZOOM ? 'is-active' : 'is-past') + live(lv < FIRST_ZOOM || from < FIRST_ZOOM) };
+    const z: Record<string, string> = {
+      za: 'ZA ' + (lv < FIRST_ZOOM ? 'is-active' : 'is-past') + live(lv < FIRST_ZOOM || from < FIRST_ZOOM)
+    };
     for (let k = FIRST_ZOOM; k < LEVELS.length; k++) z['z' + k] = pos(k) + live(k === lv || k === from);
     const fovPos = Math.max(0, Math.min(100, ((1 - Math.log10(LEVELS[lv].m)) / 11) * 100)).toFixed(2);
     const fovVal = LEVELS[lv].fov;
@@ -281,8 +283,12 @@ export default class Teardown extends React.Component<object, State> {
           </div>
           <nav className="links" aria-label="Links">
             <Link href="/blog">Blog</Link>
-            <a href="https://github.com/Bugitoy" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://www.linkedin.com/in/lefikamoalosi/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/Bugitoy" target="_blank" rel="noopener">
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/lefikamoalosi/" target="_blank" rel="noopener">
+              LinkedIn
+            </a>
             <a href="mailto:lefikatmoalosi@gmail.com">Email</a>
           </nav>
         </header>
@@ -290,12 +296,25 @@ export default class Teardown extends React.Component<object, State> {
           <section className="viz" aria-label="GPU teardown illustration">
             <div className="caps" aria-hidden="true">
               {LEVELS.map((l, i) => (
-                <p className={'cap ' + pos(i)} key={i}>{l.pre} <span className="sel">{l.key}<i /><i /></span></p>
+                <p className={'cap ' + pos(i)} key={i}>
+                  {l.pre}{' '}
+                  <span className="sel">
+                    {l.key}
+                    <i />
+                    <i />
+                  </span>
+                </p>
               ))}
             </div>
             <div className="viewport" onTouchStart={this.onTouchStart} onTouchEnd={this.onTouchEnd}>
-              <div className="fovb" aria-hidden="true">FOV {fovVal}</div>
-              {lv === 0 && <div className="vhint" aria-hidden="true">Swipe the scene or tap Dissect</div>}
+              <div className="fovb" aria-hidden="true">
+                FOV {fovVal}
+              </div>
+              {lv === 0 && (
+                <div className="vhint" aria-hidden="true">
+                  Swipe the scene or tap Dissect
+                </div>
+              )}
               <div className={'box lv-' + lv + ' from-' + from + ' dir-' + dir} aria-hidden="true">
                 <Scene z={z} />
               </div>
@@ -313,28 +332,64 @@ export default class Teardown extends React.Component<object, State> {
             />
           </section>
           <aside className="fov" aria-hidden="true">
-            <p className="fovh">FIELD<br />OF VIEW</p>
+            <p className="fovh">
+              FIELD
+              <br />
+              OF VIEW
+            </p>
             <div className="track">
-              <span className="tick" style={{ top: "0%" }}>10 m</span>
-              <span className="tick" style={{ top: "9.09%" }}>1 m</span>
-              <span className="tick" style={{ top: "18.18%" }}>10 cm</span>
-              <span className="tick" style={{ top: "27.27%" }}>1 cm</span>
-              <span className="tick" style={{ top: "36.36%" }}>1 mm</span>
-              <span className="tick" style={{ top: "45.45%" }}>100 µm</span>
-              <span className="tick" style={{ top: "54.55%" }}>10 µm</span>
-              <span className="tick" style={{ top: "63.64%" }}>1 µm</span>
-              <span className="tick" style={{ top: "72.73%" }}>100 nm</span>
-              <span className="tick" style={{ top: "81.82%" }}>10 nm</span>
-              <span className="tick" style={{ top: "90.91%" }}>1 nm</span>
-              <span className="tick" style={{ top: "100%" }}>0.1 nm</span>
-              <span className="mark" style={{ top: `${fovPos}%` }}>{fovVal}</span>
+              <span className="tick" style={{ top: '0%' }}>
+                10 m
+              </span>
+              <span className="tick" style={{ top: '9.09%' }}>
+                1 m
+              </span>
+              <span className="tick" style={{ top: '18.18%' }}>
+                10 cm
+              </span>
+              <span className="tick" style={{ top: '27.27%' }}>
+                1 cm
+              </span>
+              <span className="tick" style={{ top: '36.36%' }}>
+                1 mm
+              </span>
+              <span className="tick" style={{ top: '45.45%' }}>
+                100 µm
+              </span>
+              <span className="tick" style={{ top: '54.55%' }}>
+                10 µm
+              </span>
+              <span className="tick" style={{ top: '63.64%' }}>
+                1 µm
+              </span>
+              <span className="tick" style={{ top: '72.73%' }}>
+                100 nm
+              </span>
+              <span className="tick" style={{ top: '81.82%' }}>
+                10 nm
+              </span>
+              <span className="tick" style={{ top: '90.91%' }}>
+                1 nm
+              </span>
+              <span className="tick" style={{ top: '100%' }}>
+                0.1 nm
+              </span>
+              <span className="mark" style={{ top: `${fovPos}%` }}>
+                {fovVal}
+              </span>
             </div>
           </aside>
         </div>
         <footer className="bot">
           <div className="legend">
-            <span><i className="sw" />Next layer</span>
-            <span><i className="swl" />Callout</span>
+            <span>
+              <i className="sw" />
+              Next layer
+            </span>
+            <span>
+              <i className="swl" />
+              Callout
+            </span>
             <span>Illustrative · proportions approximate</span>
           </div>
           <nav className="dots" aria-label="Layers">
@@ -353,8 +408,24 @@ export default class Teardown extends React.Component<object, State> {
           </nav>
           <div className="nav">
             <span className="cnt">{num} / 10</span>
-            <button className="btn" type="button" onClick={() => this.step(-1)} disabled={lv === 0} aria-label="Back up one layer"><svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>Back</button>
-            <button className="btn pri" type="button" onClick={() => (lv === last ? this.go(0) : this.step(1))}>{lv === last ? 'Reassemble' : 'Dissect'}<svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" /></svg></button>
+            <button
+              className="btn"
+              type="button"
+              onClick={() => this.step(-1)}
+              disabled={lv === 0}
+              aria-label="Back up one layer"
+            >
+              <svg className="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 19V5M5 12l7-7 7 7" />
+              </svg>
+              Back
+            </button>
+            <button className="btn pri" type="button" onClick={() => (lv === last ? this.go(0) : this.step(1))}>
+              {lv === last ? 'Reassemble' : 'Dissect'}
+              <svg className="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7" />
+              </svg>
+            </button>
           </div>
         </footer>
       </div>

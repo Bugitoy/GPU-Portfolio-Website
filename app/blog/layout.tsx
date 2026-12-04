@@ -11,8 +11,12 @@ export default function BlogLayout({ children }: { children: React.ReactNode }) 
         </Link>
         <nav className="links" aria-label="Links">
           <Link href="/">Portfolio</Link>
-          <a href="https://github.com/Bugitoy" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/lefikamoalosi/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/Bugitoy" target="_blank" rel="noopener">
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/lefikamoalosi/" target="_blank" rel="noopener">
+            LinkedIn
+          </a>
           <a href="mailto:lefikatmoalosi@gmail.com">Email</a>
         </nav>
       </header>

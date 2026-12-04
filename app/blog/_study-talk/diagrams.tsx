@@ -5,10 +5,26 @@ type XY = { x: number; y: number };
 function Defs({ id }: { id: string }) {
   return (
     <defs>
-      <marker id={`${id}-h`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <marker
+        id={`${id}-h`}
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto-start-reverse"
+      >
         <path d="M0 0L10 5L0 10z" className="head" />
       </marker>
-      <marker id={`${id}-a`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <marker
+        id={`${id}-a`}
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto-start-reverse"
+      >
         <path d="M0 0L10 5L0 10z" className="head acc" />
       </marker>
     </defs>
@@ -17,28 +33,55 @@ function Defs({ id }: { id: string }) {
 
 function Arrow({ id, d, acc, dash, both }: { id: string; d: string; acc?: boolean; dash?: boolean; both?: boolean }) {
   const m = `url(#${id}-${acc ? 'a' : 'h'})`;
-  return <path d={d} className={['ln', acc && 'acc', dash && 'dash'].filter(Boolean).join(' ')} markerEnd={m} markerStart={both ? m : undefined} />;
+  return (
+    <path
+      d={d}
+      className={['ln', acc && 'acc', dash && 'dash'].filter(Boolean).join(' ')}
+      markerEnd={m}
+      markerStart={both ? m : undefined}
+    />
+  );
 }
 
 // a text label with a panel-coloured plate behind it, so it stays readable where it crosses a line
-function Label({ x, y, text, anchor = 'middle', acc }: XY & { text: string; anchor?: 'start' | 'middle' | 'end'; acc?: boolean }) {
+function Label({
+  x,
+  y,
+  text,
+  anchor = 'middle',
+  acc
+}: XY & { text: string; anchor?: 'start' | 'middle' | 'end'; acc?: boolean }) {
   const w = text.length * 6.7 + 10;
   const left = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w + 5 : x - 5;
   return (
     <g>
       <rect x={left} y={y - 12} width={w} height={17} fill="#121214" />
-      <text x={x} y={y} textAnchor={anchor} className={acc ? 'lbl acc' : 'lbl'}>{text}</text>
+      <text x={x} y={y} textAnchor={anchor} className={acc ? 'lbl acc' : 'lbl'}>
+        {text}
+      </text>
     </g>
   );
 }
 
-function Box({ x, y, w, h, title, lines = [], acc }: XY & { w: number; h: number; title: string; lines?: string[]; acc?: boolean }) {
+function Box({
+  x,
+  y,
+  w,
+  h,
+  title,
+  lines = [],
+  acc
+}: XY & { w: number; h: number; title: string; lines?: string[]; acc?: boolean }) {
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} className={acc ? 'dg-box acc' : 'dg-box'} />
-      <text x={x + 12} y={y + 21} className="h">{title}</text>
+      <text x={x + 12} y={y + 21} className="h">
+        {title}
+      </text>
       {lines.map((l, i) => (
-        <text key={i} x={x + 12} y={y + 41 + i * 17} className={i === 0 ? undefined : 's'}>{l}</text>
+        <text key={i} x={x + 12} y={y + 41 + i * 17} className={i === 0 ? undefined : 's'}>
+          {l}
+        </text>
       ))}
     </g>
   );
@@ -48,8 +91,12 @@ function Row({ x, y, w, main, sub }: XY & { w: number; main: string; sub: string
   return (
     <g>
       <rect x={x} y={y} width={w} height={44} className="inner" />
-      <text x={x + 10} y={y + 18}>{main}</text>
-      <text x={x + 10} y={y + 35} className="s">{sub}</text>
+      <text x={x + 10} y={y + 18}>
+        {main}
+      </text>
+      <text x={x + 10} y={y + 35} className="s">
+        {sub}
+      </text>
     </g>
   );
 }
@@ -82,16 +129,28 @@ export function ArchitectureDiagram() {
   return (
     <svg className="dg" viewBox="0 0 960 590" role="img" aria-labelledby="arch-t arch-d">
       <title id="arch-t">Study-Talk architecture</title>
-      <desc id="arch-d">The browser talks to one Next.js app for pages and APIs. The app uses Stream for video, Kinde for sign-in, Stripe for payments and MongoDB for data. A separate Socket.IO server with Redis pairs strangers for Talk, whose video then flows directly between the two browsers.</desc>
+      <desc id="arch-d">
+        The browser talks to one Next.js app for pages and APIs. The app uses Stream for video, Kinde for sign-in,
+        Stripe for payments and MongoDB for data. A separate Socket.IO server with Redis pairs strangers for Talk, whose
+        video then flows directly between the two browsers.
+      </desc>
       <Defs id={id} />
 
       <rect x="20" y="50" width="200" height="300" className="dg-box" />
-      <text x="32" y="70" className="h">YOUR BROWSER</text>
-      {browser.map(([m, s], i) => <Row key={m} x={32} y={rowsY[i]} w={176} main={m} sub={s} />)}
+      <text x="32" y="70" className="h">
+        YOUR BROWSER
+      </text>
+      {browser.map(([m, s], i) => (
+        <Row key={m} x={32} y={rowsY[i]} w={176} main={m} sub={s} />
+      ))}
 
       <rect x="310" y="50" width="300" height="300" className="dg-box acc" />
-      <text x="322" y="70" className="h">NEXT.JS APP · :8080</text>
-      {next.map(([m, s], i) => <Row key={m} x={322} y={rowsY[i]} w={276} main={m} sub={s} />)}
+      <text x="322" y="70" className="h">
+        NEXT.JS APP · :8080
+      </text>
+      {next.map(([m, s], i) => (
+        <Row key={m} x={322} y={rowsY[i]} w={276} main={m} sub={s} />
+      ))}
 
       {services.map(([t, s, y, label]) => (
         <g key={t}>
@@ -110,7 +169,14 @@ export function ArchitectureDiagram() {
       <Label x={478} y={18} text="audio + video for study and quiz rooms run through Stream" acc />
 
       {/* Talk */}
-      <Box x={300} y={440} w={200} h={120} title="TALK SERVER · :3001" lines={['websocket/app.js', 'Express + Socket.IO', 'pairs strangers and', 'relays WebRTC messages']} />
+      <Box
+        x={300}
+        y={440}
+        w={200}
+        h={120}
+        title="TALK SERVER · :3001"
+        lines={['websocket/app.js', 'Express + Socket.IO', 'pairs strangers and', 'relays WebRTC messages']}
+      />
       <Box x={530} y={440} w={110} h={120} title="REDIS" lines={['list "users"', "who's waiting"]} />
       <Box x={20} y={470} w={200} h={90} title="STRANGER'S BROWSER" lines={['the same Talk page']} />
       <Arrow id={id} d="M160 352V405H360V437" both />
@@ -122,9 +188,18 @@ export function ArchitectureDiagram() {
 
       {/* legend */}
       <g transform="translate(700 470)">
-        <path d="M0 6H34" className="ln" /><text x="46" y="10" className="s">request / response</text>
-        <path d="M0 32H34" className="ln acc" /><text x="46" y="36" className="s">live audio + video</text>
-        <path d="M0 58H34" className="ln acc dash" /><text x="46" y="62" className="s">direct, browser to browser</text>
+        <path d="M0 6H34" className="ln" />
+        <text x="46" y="10" className="s">
+          request / response
+        </text>
+        <path d="M0 32H34" className="ln acc" />
+        <text x="46" y="36" className="s">
+          live audio + video
+        </text>
+        <path d="M0 58H34" className="ln acc dash" />
+        <text x="46" y="62" className="s">
+          direct, browser to browser
+        </text>
       </g>
     </svg>
   );
@@ -133,9 +208,34 @@ export function ArchitectureDiagram() {
 /* ---------- sequence-diagram helpers ---------- */
 
 type Lane = { x: number; title: string };
-type Msg = { from: number; to: number; y: number; label: string; acc?: boolean; dash?: boolean; via?: number; both?: boolean };
+type Msg = {
+  from: number;
+  to: number;
+  y: number;
+  label: string;
+  acc?: boolean;
+  dash?: boolean;
+  via?: number;
+  both?: boolean;
+};
 
-function Sequence({ id, lanes, msgs, height, title, desc, headW = 170 }: { id: string; lanes: Lane[]; msgs: Msg[]; height: number; title: string; desc: string; headW?: number }) {
+function Sequence({
+  id,
+  lanes,
+  msgs,
+  height,
+  title,
+  desc,
+  headW = 170
+}: {
+  id: string;
+  lanes: Lane[];
+  msgs: Msg[];
+  height: number;
+  title: string;
+  desc: string;
+  headW?: number;
+}) {
   return (
     <svg className="dg" viewBox={`0 0 960 ${height}`} role="img" aria-labelledby={`${id}-t ${id}-d`}>
       <title id={`${id}-t`}>{title}</title>
@@ -145,7 +245,9 @@ function Sequence({ id, lanes, msgs, height, title, desc, headW = 170 }: { id: s
         <g key={l.title}>
           <line x1={l.x} y1={60} x2={l.x} y2={height - 14} className="life" />
           <rect x={l.x - headW / 2} y={20} width={headW} height={40} className="dg-box" />
-          <text x={l.x} y={45} textAnchor="middle" className="h">{l.title}</text>
+          <text x={l.x} y={45} textAnchor="middle" className="h">
+            {l.title}
+          </text>
         </g>
       ))}
       {msgs.map((m, i) => {
@@ -202,14 +304,44 @@ export function QuizSyncDiagram() {
   return (
     <svg className="dg" viewBox="0 0 960 400" role="img" aria-labelledby="quiz-t quiz-d">
       <title id="quiz-t">How a quiz stays in sync</title>
-      <desc id="quiz-d">The host's browser writes the quiz state into the Stream call's custom data. Every player subscribes to it and works out the time left from the shared start time. Answers go to the API, which stores one answer per session, question and user in MongoDB.</desc>
+      <desc id="quiz-d">
+        The host's browser writes the quiz state into the Stream call's custom data. Every player subscribes to it and
+        works out the time left from the shared start time. Answers go to the API, which stores one answer per session,
+        question and user in MongoDB.
+      </desc>
       <Defs id={id} />
-      <Box x={20} y={40} w={230} h={180} acc title="HOST'S BROWSER" lines={['Start · Restart · Topic', 'runs the question clock;', 'when time runs out it', 'moves everyone on with', 'call.update({ custom })']} />
+      <Box
+        x={20}
+        y={40}
+        w={230}
+        h={180}
+        acc
+        title="HOST'S BROWSER"
+        lines={[
+          'Start · Restart · Topic',
+          'runs the question clock;',
+          'when time runs out it',
+          'moves everyone on with',
+          'call.update({ custom })'
+        ]}
+      />
 
       <rect x="320" y="30" width="300" height="200" className="dg-box" />
-      <text x="332" y="51" className="h">STREAM CALL · custom</text>
-      {['{', '  quizStarted: true,', '  sessionId: "66b2…",', '  currentIdx: 2,', '  startTime: 1756139420000,', '  quizEnded: false', '}'].map((l, i) => (
-        <text key={i} x={340} y={80 + i * 20} xmlSpace="preserve" style={{ whiteSpace: 'pre' }}>{l}</text>
+      <text x="332" y="51" className="h">
+        STREAM CALL · custom
+      </text>
+      {[
+        '{',
+        '  quizStarted: true,',
+        '  sessionId: "66b2…",',
+        '  currentIdx: 2,',
+        '  startTime: 1756139420000,',
+        '  quizEnded: false',
+        '}'
+      ].map((l, i) => (
+        <text key={i} x={340} y={80 + i * 20} xmlSpace="preserve" style={{ whiteSpace: 'pre' }}>
+          {l}
+        </text>
       ))}
 
       <Arrow id={id} d="M252 130H317" acc />
@@ -221,10 +353,21 @@ export function QuizSyncDiagram() {
           <Arrow id={id} d={`M622 130L707 ${y + 28}`} acc />
         </g>
       ))}
-      <text x="940" y="254" textAnchor="end" className="s">each player subscribes to call.state.custom$</text>
-      <text x="940" y="270" textAnchor="end" className="s">time left = limit − (now − startTime)</text>
+      <text x="940" y="254" textAnchor="end" className="s">
+        each player subscribes to call.state.custom$
+      </text>
+      <text x="940" y="270" textAnchor="end" className="s">
+        time left = limit − (now − startTime)
+      </text>
 
-      <Box x={320} y={300} w={300} h={80} title="NEXT.JS API" lines={['POST /api/quiz-room/[id]/answer', 'GET  …/results → score per player']} />
+      <Box
+        x={320}
+        y={300}
+        w={300}
+        h={80}
+        title="NEXT.JS API"
+        lines={['POST /api/quiz-room/[id]/answer', 'GET  …/results → score per player']}
+      />
       <Box x={20} y={300} w={230} h={80} title="MONGODB" lines={['QuizAnswer', 'unique per session+question+user']} />
       <Arrow id={id} d="M825 288V340H623" />
       <Label x={725} y={333} text="answers" />
@@ -259,7 +402,7 @@ export function TalkDiagram() {
         { from: 1, to: 0, y: 298, label: 'getStrangerData { polite: true }' },
         { from: 1, to: 3, y: 334, label: 'getStrangerData { polite: false }' },
         { from: 0, to: 4, y: 380, label: 'what is my public address? (the stranger asks too)', dash: true },
-        { from: 0, to: 3, y: 426, via: 1, label: "message { offer } — server only forwards it" },
+        { from: 0, to: 3, y: 426, via: 1, label: 'message { offer } — server only forwards it' },
         { from: 3, to: 0, y: 470, via: 1, label: 'message { answer }' },
         { from: 0, to: 3, y: 514, via: 1, both: true, label: 'message { candidate } · ICE, both ways' },
         { from: 0, to: 3, y: 562, both: true, acc: true, label: 'audio + video flow directly, peer to peer' }
@@ -281,12 +424,20 @@ export function LocalSetupDiagram() {
   return (
     <svg className="dg" viewBox="0 0 960 480" role="img" aria-labelledby="local-t local-d">
       <title id="local-t">What runs where during local development</title>
-      <desc id="local-d">Four cloud services sit above your machine. On your machine the browser talks to Next.js on port 8080 and to the Talk server on port 3001, which uses Redis on 6379. Stream's webhooks reach you through a tunnel, and Stripe's through the Stripe CLI.</desc>
+      <desc id="local-d">
+        Four cloud services sit above your machine. On your machine the browser talks to Next.js on port 8080 and to the
+        Talk server on port 3001, which uses Redis on 6379. Stream's webhooks reach you through a tunnel, and Stripe's
+        through the Stripe CLI.
+      </desc>
       <Defs id={id} />
-      {cloud.map(([t, s, x]) => <Box key={t} x={x} y={20} w={200} h={56} title={t} lines={[s]} />)}
+      {cloud.map(([t, s, x]) => (
+        <Box key={t} x={x} y={20} w={200} h={56} title={t} lines={[s]} />
+      ))}
 
       <rect x="20" y="118" width="920" height="342" className="grp" />
-      <text x="36" y="142" className="h">YOUR MACHINE</text>
+      <text x="36" y="142" className="h">
+        YOUR MACHINE
+      </text>
 
       <Box x={50} y={200} w={180} h={64} title="BROWSER" lines={['localhost:8080']} />
       <Box x={330} y={200} w={260} h={64} acc title="NEXT.JS" lines={['npm run dev  →  :8080']} />

@@ -61,18 +61,28 @@ export default function Die({ z }: { z: Record<string, string> }) {
           </g>
           <g className="lbls">
             <rect x="82" y="253" width="96" height="22" rx="3" className="bx" />
-            <text x="96" y="268" className="tb">L2 cache</text>
+            <text x="96" y="268" className="tb">
+              L2 cache
+            </text>
             <rect x="36" y="506" width="196" height="22" rx="3" className="bx" />
-            <text x="46" y="521" className="tb">GPC × 12 · 16 SMs each</text>
+            <text x="46" y="521" className="tb">
+              GPC × 12 · 16 SMs each
+            </text>
             <polyline points="82,506 82,464" className="ld" />
             <rect x="248" y="506" width="140" height="22" rx="3" className="bx" />
-            <text x="258" y="521" className="tb">Hub · PCIe · media</text>
+            <text x="258" y="521" className="tb">
+              Hub · PCIe · media
+            </text>
             <polyline points="325,506 325,276" className="ld" />
             <rect x="404" y="506" width="196" height="22" rx="3" className="bx" />
-            <text x="414" y="521" className="tb">512-bit GDDR7 PHY</text>
+            <text x="414" y="521" className="tb">
+              512-bit GDDR7 PHY
+            </text>
             <polyline points="500,506 500,480" className="ld" />
             <rect x="340" y="4" width="196" height="22" rx="3" className="bxA" />
-            <text x="350" y="19" className="tb tA">One SM of 192 · next ↓</text>
+            <text x="350" y="19" className="tb tA">
+              One SM of 192 · next ↓
+            </text>
             <polyline points="340,15 282,106" className="ldA" />
           </g>
         </svg>

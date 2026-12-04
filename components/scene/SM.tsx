@@ -51,38 +51,62 @@ export default function SM({ z }: { z: Record<string, string> }) {
           </g>
           <g className="lbls">
             <rect x="20" y="14" width="110" height="22" rx="3" className="bx" />
-            <text x="30" y="29" className="tb">L1 i-cache</text>
+            <text x="30" y="29" className="tb">
+              L1 i-cache
+            </text>
             <line x1="130" y1="25" x2="205" y2="26" className="ld" />
             <rect x="20" y="40" width="140" height="22" rx="3" className="bx" />
-            <text x="30" y="55" className="tb">Warp scheduler</text>
+            <text x="30" y="55" className="tb">
+              Warp scheduler
+            </text>
             <line x1="160" y1="51" x2="205" y2="49" className="ld" />
             <rect x="20" y="66" width="130" height="22" rx="3" className="bx" />
-            <text x="30" y="81" className="tb">Register file</text>
+            <text x="30" y="81" className="tb">
+              Register file
+            </text>
             <line x1="150" y1="77" x2="205" y2="75" className="ld" />
             <rect x="20" y="128" width="130" height="22" rx="3" className="bx" />
-            <text x="30" y="143" className="tb">32 CUDA cores</text>
+            <text x="30" y="143" className="tb">
+              32 CUDA cores
+            </text>
             <line x1="150" y1="139" x2="205" y2="139" className="ld" />
             <rect x="20" y="194" width="120" height="22" rx="3" className="bx" />
-            <text x="30" y="209" className="tb">Tensor core</text>
+            <text x="30" y="209" className="tb">
+              Tensor core
+            </text>
             <line x1="140" y1="205" x2="205" y2="200" className="ld" />
             <rect x="20" y="222" width="120" height="22" rx="3" className="bx" />
-            <text x="30" y="237" className="tb">LD/ST · SFU</text>
+            <text x="30" y="237" className="tb">
+              LD/ST · SFU
+            </text>
             <line x1="140" y1="233" x2="205" y2="226" className="ld" />
             <rect x="10" y="465" width="180" height="22" rx="3" className="bx" />
-            <text x="20" y="480" className="tb">L1 / shared · 128 KB</text>
+            <text x="20" y="480" className="tb">
+              L1 / shared · 128 KB
+            </text>
             <line x1="190" y1="476" x2="205" y2="476" className="ld" />
             <rect x="20" y="512" width="120" height="22" rx="3" className="bx" />
-            <text x="30" y="527" className="tb">Texture × 4</text>
+            <text x="30" y="527" className="tb">
+              Texture × 4
+            </text>
             <line x1="140" y1="523" x2="205" y2="522" className="ld" />
             <rect x="452" y="14" width="168" height="22" rx="3" className="bx" />
-            <text x="462" y="29" className="tb">One SM · 1 of 192</text>
+            <text x="462" y="29" className="tb">
+              One SM · 1 of 192
+            </text>
             <rect x="452" y="44" width="168" height="22" rx="3" className="bx" />
-            <text x="462" y="59" className="tb">4 parts · 128 cores</text>
+            <text x="462" y="59" className="tb">
+              4 parts · 128 cores
+            </text>
             <rect x="452" y="130" width="184" height="22" rx="3" className="bxA" />
-            <text x="462" y="145" className="tb tA">8 CUDA cores · next ↓</text>
+            <text x="462" y="145" className="tb tA">
+              8 CUDA cores · next ↓
+            </text>
             <line x1="452" y1="141" x2="290" y2="141" className="ldA" />
             <rect x="452" y="511" width="90" height="22" rx="3" className="bx" />
-            <text x="462" y="526" className="tb">RT core</text>
+            <text x="462" y="526" className="tb">
+              RT core
+            </text>
             <line x1="452" y1="522" x2="435" y2="522" className="ld" />
           </g>
         </svg>

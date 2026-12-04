@@ -19,9 +19,15 @@ export function SeriesNav({ current }: { current: SeriesSlug }) {
         {SERIES.map((s, i) => (
           <li key={s.slug}>
             {s.slug === current ? (
-              <span aria-current="page"><small>Part {i + 1}</small>{s.title}</span>
+              <span aria-current="page">
+                <small>Part {i + 1}</small>
+                {s.title}
+              </span>
             ) : (
-              <Link href={`/blog/${s.slug}`}><small>Part {i + 1}</small>{s.title}</Link>
+              <Link href={`/blog/${s.slug}`}>
+                <small>Part {i + 1}</small>
+                {s.title}
+              </Link>
             )}
           </li>
         ))}
@@ -34,7 +40,10 @@ export function NextPart({ to }: { to: SeriesSlug }) {
   const i = SERIES.findIndex((s) => s.slug === to);
   return (
     <p>
-      <strong>Next:</strong> <Link href={`/blog/${to}`}>Part {i + 1}: {SERIES[i].title} →</Link>
+      <strong>Next:</strong>{' '}
+      <Link href={`/blog/${to}`}>
+        Part {i + 1}: {SERIES[i].title} →
+      </Link>
     </p>
   );
 }
@@ -45,7 +54,9 @@ export function Toc({ items }: { items: [id: string, label: string][] }) {
       <p>Contents</p>
       <ol>
         {items.map(([id, label]) => (
-          <li key={id}><a href={`#${id}`}>{label}</a></li>
+          <li key={id}>
+            <a href={`#${id}`}>{label}</a>
+          </li>
         ))}
       </ol>
     </nav>
@@ -108,7 +119,9 @@ export function Code({ file, children }: { file?: string; children: string }) {
   return (
     <div className="bp-code">
       {file && <span>{file}</span>}
-      <pre><code>{children}</code></pre>
+      <pre>
+        <code>{children}</code>
+      </pre>
     </div>
   );
 }
@@ -117,13 +130,24 @@ export function Stats({ items }: { items: [value: string, label: string][] }) {
   return (
     <div className="bp-stats">
       {items.map(([v, l]) => (
-        <div key={l}><b>{v}</b><span>{l}</span></div>
+        <div key={l}>
+          <b>{v}</b>
+          <span>{l}</span>
+        </div>
       ))}
     </div>
   );
 }
 
-export function Diagram({ caption, wide = true, children }: { caption: ReactNode; wide?: boolean; children: ReactNode }) {
+export function Diagram({
+  caption,
+  wide = true,
+  children
+}: {
+  caption: ReactNode;
+  wide?: boolean;
+  children: ReactNode;
+}) {
   return (
     <figure className={wide ? 'bp-diagram bp-wide' : 'bp-diagram'}>
       <div className="scroll">{children}</div>
