@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import React from 'react';
 import Panels from './Panels';
 import Scene from './Scene';
@@ -278,7 +279,8 @@ export default class Teardown extends React.Component<object, State> {
             <b>LEFIKA MOALOSI</b>
             <span>Portfolio — an Nvidia 5090 gpu teardown</span>
           </div>
-          <nav className="links" aria-label="Contact">
+          <nav className="links" aria-label="Links">
+            <Link href="/blog">Blog</Link>
             <a href="https://github.com/Bugitoy" target="_blank" rel="noopener">GitHub</a>
             <a href="https://www.linkedin.com/in/lefikamoalosi/" target="_blank" rel="noopener">LinkedIn</a>
             <a href="mailto:lefikatmoalosi@gmail.com">Email</a>
