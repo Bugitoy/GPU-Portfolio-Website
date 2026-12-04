@@ -43,7 +43,7 @@ export default function LogicPanel() {
             </div>
             <p className="org">1st Place · Best Social Impact · University of Cincinnati</p>
             <ul className="bul">
-              <li>Built a location-aware, gamified productivity app with live map navigation — the prototype that became <b>Lua</b>.</li>
+              <li>Built a location-aware, gamified productivity app with live map navigation — the prototype that became <b>Luarly</b>.</li>
             </ul>
           </div>
           <div className="item">

@@ -8,7 +8,7 @@ const mono = JetBrains_Mono({ weight: ['400', '500'], subsets: ['latin'], variab
 const poppins = Poppins({ weight: ['400', '500', '600', '700'], subsets: ['latin'], variable: '--font-poppins', adjustFontFallback: false });
 
 export const metadata: Metadata = {
-  title: 'Lefika Moalosi — Teardown',
+  title: 'Lefika Moalosi - GPU Teardown',
   description: 'Portfolio of Lefika Moalosi, told as a layer-by-layer teardown of an Nvidia 5090 GPU.'
 };
 

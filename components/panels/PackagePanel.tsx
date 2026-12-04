@@ -8,7 +8,7 @@ export default function PackagePanel() {
           <p className="sub">Still on the fab line</p>
           <div className="item">
             <div className="ih">
-              <h3>Lua <span className="tag">In progress</span></h3>
+              <h3>Luarly <span className="tag">In progress</span></h3>
               <span className="when">Mar 2026 – Present</span>
             </div>
             <p className="org">Founder · Gamified productivity app</p>
@@ -27,7 +27,7 @@ export default function PackagePanel() {
           </div>
           <div className="item">
             <div className="ih">
-              <h3>Thanodi Tutoring Platform <span className="tag">In progress</span></h3>
+              <h3>Thanodi <span className="tag">In progress</span></h3>
               <span className="when">Oct 2026 – Present</span>
             </div>
             <p className="org">Co-Founder · Online tutoring for Botswana</p>
