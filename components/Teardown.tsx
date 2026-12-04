@@ -276,7 +276,7 @@ export default class Teardown extends React.Component<object, State> {
     // "live" layers are the one on screen and the one just left; the CSS stops painting the rest
     const live = (on: boolean) => (on ? ' is-live' : '');
     const z: Record<string, string> = {
-      za: 'layer-card ' + (lv < FIRST_ZOOM ? 'is-active' : 'is-past') + live(lv < FIRST_ZOOM || from < FIRST_ZOOM)
+      za: (lv < FIRST_ZOOM ? 'is-active' : 'is-past') + live(lv < FIRST_ZOOM || from < FIRST_ZOOM)
     };
     for (let k = FIRST_ZOOM; k < LEVELS.length; k++) z['z' + k] = pos(k) + live(k === lv || k === from);
     const fovPos = Math.max(0, Math.min(100, ((1 - Math.log10(LEVELS[lv].m)) / 11) * 100)).toFixed(2);

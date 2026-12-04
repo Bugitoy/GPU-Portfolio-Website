@@ -7,7 +7,6 @@
   height: min(100cqh, calc(100cqw * 560 / 640));
   container-type: size;
 }
-.scene,
 .overlay {
   position: absolute;
   inset: 0;
@@ -15,9 +14,6 @@
   height: 100%;
   display: block;
   overflow: visible;
-}
-.dcs {
-  z-index: 1;
 }
 .layer-card {
   z-index: 2;
@@ -235,7 +231,7 @@
   box-shadow:
     0 0 10px rgba(180, 227, 90, 0.55),
     inset 0 0 8px rgba(180, 227, 90, 0.25);
-  animation: pulseb 2.2s ease-in-out infinite;
+  animation: pulse-border 2.2s ease-in-out infinite;
   transition: opacity 0.25s ease;
 }
 .world:not(.level-0) .rack-target {
@@ -261,7 +257,7 @@
 .level-0:not(.from-0) .rack-labels {
   transition-delay: 2.5s;
 }
-@keyframes pulseb {
+@keyframes pulse-border {
   50% {
     border-color: rgba(180, 227, 90, 0.45);
     box-shadow:

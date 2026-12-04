@@ -22,7 +22,7 @@
   overflow-y: auto;
   padding: 4px 12px 28px 0;
   box-sizing: border-box;
-  animation: pin 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: panel-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }

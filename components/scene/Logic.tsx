@@ -2955,7 +2955,7 @@ export default function Logic({ z }: { z: Record<string, string> }) {
               }}
             />
             <div
-              className="face lodp"
+              className="face"
               style={{ width: '100cqw', height: '87.5cqw', left: '0', top: '0', transform: 'translateZ(6.25cqw)' }}
             >
               <svg viewBox="0 0 640 560" preserveAspectRatio="none">

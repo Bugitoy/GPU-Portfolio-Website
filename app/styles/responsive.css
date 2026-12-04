@@ -118,7 +118,7 @@
     color: var(--muted);
     z-index: 20;
     pointer-events: none;
-    animation: pin 0.7s 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: panel-in 0.7s 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
   .panel {
     padding-left: 0;
@@ -200,7 +200,6 @@
     transition-duration: 0.01s !important;
     transition-delay: 0s !important;
   }
-  .spin,
   .fan-spin,
   .rack-target,
   .blink,

@@ -188,12 +188,12 @@
   stroke-width: 1.2;
 }
 .fan-spin {
-  animation: rot 2.4s linear infinite;
+  animation: spin 2.4s linear infinite;
 }
 .shroud-stroke {
   stroke-width: 1.5;
 }
-@keyframes rot {
+@keyframes spin {
   to {
     transform: rotateZ(360deg);
   }

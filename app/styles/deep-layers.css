@@ -222,12 +222,6 @@
     monospace;
   fill: #f2f2ee;
 }
-.tin {
-  font:
-    500 9.5px var(--font-mono),
-    monospace;
-  fill: #ecece7;
-}
 .label-tiny {
   font:
     600 6px var(--font-mono),
@@ -286,17 +280,6 @@
 .stroke-3 {
   stroke-width: 3;
 }
-.cb {
-  fill: none;
-  stroke: #26282c;
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-.rail {
-  fill: none;
-  stroke: #55585e;
-  stroke-width: 2;
-}
 .heatpipe-line {
   fill: none;
   stroke: #7e8187;
@@ -332,11 +315,6 @@
   stroke: #4d5157;
   stroke-width: 3;
   stroke-linecap: round;
-}
-.spin {
-  animation: spin 2.4s linear infinite;
-  transform-box: fill-box;
-  transform-origin: center;
 }
 .blink {
   animation: blink 1.4s steps(2) infinite;

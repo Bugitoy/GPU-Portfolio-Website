@@ -14,17 +14,13 @@
   opacity: 1;
   transform: translate(0cqw, 0cqw) scale(1);
 }
-/* --layer-progress drives the incoming layer, --outgoing-progress the outgoing one; both run on the same clock so they stay locked */
+/* --layer-progress is 0 while a layer waits and 1 once it has arrived; during a camera zoom it follows the clock (below) */
 .zoom-layer.is-next {
   --layer-progress: 0;
 }
 .zoom-layer.is-active,
 .zoom-layer.is-past {
   --layer-progress: 1;
-}
-.zoom-layer.is-past,
-.layer-card.is-past {
-  --outgoing-progress: 1;
 }
 .zoom-layer {
   --clip-amount: clamp(0, calc((1 - var(--layer-progress)) / 0.28), 1);
