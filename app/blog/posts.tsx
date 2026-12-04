@@ -5,6 +5,7 @@ export type Post = {
   title: string;
   date: string; // YYYY-MM-DD
   summary: string; // one or two sentences, shown on /blog and in link previews
+  thumbnail?: { src: string; alt: string }; // image in public/, e.g. '/blog/my-post.png'; best at 1200×630
   body: ReactNode;
 };
 
@@ -15,6 +16,7 @@ export const posts: Post[] = [
     title: 'Hello, world',
     date: '2026-12-04',
     summary: 'A placeholder post. Replace it with your first real one.',
+    thumbnail: { src: '/blog/hello-world.svg', alt: 'A GPU die with one core highlighted, beside the title Hello, world' },
     body: (
       <>
         <p>This is a placeholder post so you can see how the blog looks. Edit or remove it in <code>app/blog/posts.tsx</code>.</p>

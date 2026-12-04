@@ -18,10 +18,17 @@ export default function BlogIndex() {
       ) : (
         <ul className="blog-list">
           {posts.map((p) => (
-            <li key={p.slug}>
-              <time dateTime={p.date}>{formatDate(p.date)}</time>
-              <h2><Link href={`/blog/${p.slug}`}>{p.title}</Link></h2>
-              <p>{p.summary}</p>
+            <li key={p.slug} className={p.thumbnail ? 'has-thumb' : undefined}>
+              {p.thumbnail && (
+                <Link href={`/blog/${p.slug}`} className="blog-thumb" tabIndex={-1} aria-hidden="true">
+                  <img src={p.thumbnail.src} alt="" width={1200} height={630} loading="lazy" />
+                </Link>
+              )}
+              <div>
+                <time dateTime={p.date}>{formatDate(p.date)}</time>
+                <h2><Link href={`/blog/${p.slug}`}>{p.title}</Link></h2>
+                <p>{p.summary}</p>
+              </div>
             </li>
           ))}
         </ul>

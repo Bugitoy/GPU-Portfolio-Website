@@ -15,7 +15,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
-  return { title: `${post.title} - Lefika Moalosi`, description: post.summary };
+  return {
+    title: `${post.title} - Lefika Moalosi`,
+    description: post.summary,
+    openGraph: post.thumbnail ? { images: [{ url: post.thumbnail.src, alt: post.thumbnail.alt }] } : undefined
+  };
 }
 
 export default async function PostPage({ params }: Props) {
@@ -26,6 +30,7 @@ export default async function PostPage({ params }: Props) {
       <Link href="/blog" className="blog-back">← All posts</Link>
       <time className="blog-kick" dateTime={post.date}>{formatDate(post.date)}</time>
       <h1 className="blog-ttl">{post.title}</h1>
+      {post.thumbnail && <img className="blog-hero" src={post.thumbnail.src} alt={post.thumbnail.alt} width={1200} height={630} />}
       <div className="blog-body">{post.body}</div>
     </article>
   );
