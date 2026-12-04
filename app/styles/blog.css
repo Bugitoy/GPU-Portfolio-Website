@@ -14,10 +14,10 @@
 .blog-list h2{margin:6px 0 8px;font:600 28px/1.15 var(--font-barlow),sans-serif;letter-spacing:.02em}
 .blog-list h2 a{text-decoration:none}
 .blog-list p{margin:0;font:400 15px/1.6 var(--font-poppins),sans-serif;color:#DCDCD7}
-.blog-body{font:400 16px/1.75 var(--font-poppins),sans-serif;color:#DCDCD7}
+.blog-body{font:400 14px/1.7 var(--font-poppins),sans-serif;color:#DCDCD7}
 .blog-body p,.blog-body ul,.blog-body ol{margin:0 0 20px}
-.blog-body h2{margin:40px 0 12px;font:600 30px/1.15 var(--font-barlow),sans-serif;letter-spacing:.02em;color:var(--ink)}
-.blog-body h3{margin:32px 0 10px;font:600 22px/1.2 var(--font-barlow),sans-serif;color:var(--ink)}
+.blog-body h2{margin:40px 0 12px;font:600 28px/1.15 var(--font-barlow),sans-serif;letter-spacing:.02em;color:var(--ink)}
+.blog-body h3{margin:32px 0 10px;font:600 20px/1.2 var(--font-barlow),sans-serif;color:var(--ink)}
 .blog-body a{color:var(--acc)}
 .blog-body img{max-width:100%;height:auto;border:1px solid var(--line)}
 .blog-body blockquote{margin:0 0 20px;padding-left:16px;border-left:2px solid var(--acc);color:var(--mut)}
@@ -30,6 +30,14 @@
 .blog-thumb:hover{border-color:var(--acc)}
 .blog-thumb img,.blog-hero{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
 .blog-hero{margin:0 0 32px;border:1px solid var(--line)}
+/* larger screens: a wider column */
+@media (min-width:960px){
+  .blog-main{max-width:880px}
+  .blog-list li.has-thumb{grid-template-columns:240px minmax(0,1fr);gap:24px}
+}
+@media (min-width:1440px){
+  .blog-main{max-width:960px}
+}
 @media (max-width:640px){
   .blog-list li.has-thumb{grid-template-columns:minmax(0,1fr);gap:14px}
   .blog-main{padding:16px 16px 72px}
