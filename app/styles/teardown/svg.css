@@ -1,0 +1,174 @@
+/**
+ * Teardown · SVG drawing kit
+ *
+ * Shared classes for the illustrations' SVG: label text, leader lines, label boxes, the pulsing target ring,
+ * stroke widths, and the small animated loops.
+ *
+ * Contents
+ *   1. Label text
+ *   2. Leaders, boxes and targets
+ *   3. Strokes and outlines
+ *   4. Animated loops
+ */
+
+/* 1. Label text
+   ================================================================================================ */
+
+.label-title {
+  font:
+    700 12px var(--font-poppins),
+    sans-serif;
+  letter-spacing: 0.14em;
+  fill: #f2f2ee;
+}
+.label-sub {
+  font:
+    400 10.5px var(--font-mono),
+    monospace;
+  fill: #a3a39e;
+}
+.label-text {
+  font:
+    500 11px var(--font-mono),
+    monospace;
+  fill: #f2f2ee;
+}
+.label-tiny {
+  font:
+    600 6px var(--font-mono),
+    monospace;
+  fill: #1e251c;
+  text-anchor: middle;
+}
+.text-middle {
+  text-anchor: middle;
+}
+.text-end {
+  text-anchor: end;
+}
+.text-accent {
+  fill: var(--accent);
+}
+
+/* 2. Leaders, boxes and targets
+   ================================================================================================ */
+.leader {
+  fill: none;
+  stroke: #d6d6d2;
+  stroke-width: 1;
+}
+.leader-accent {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+.dimension {
+  fill: none;
+  stroke: #85857f;
+  stroke-width: 1;
+}
+.label-box {
+  fill: #0b0b0c;
+  stroke: #45454a;
+}
+.label-box-accent {
+  fill: #0b0b0c;
+  stroke: var(--accent);
+}
+.target-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px rgba(180, 227, 90, 0.55));
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+/* 3. Strokes and outlines
+   ================================================================================================ */
+.evenodd {
+  fill-rule: evenodd;
+}
+.stroke-1-5 {
+  stroke-width: 1.5;
+}
+.stroke-2 {
+  stroke-width: 2;
+}
+.stroke-3 {
+  stroke-width: 3;
+}
+.heatpipe-line {
+  fill: none;
+  stroke: #7e8187;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.heatpipe-shine {
+  fill: none;
+  stroke: #b3b6bc;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+.xframe {
+  fill: none;
+  stroke: #7a756f;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.xframe-shine {
+  fill: none;
+  stroke: #a9a39b;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.ring {
+  fill: none;
+  stroke: #3e4045;
+  stroke-width: 1;
+}
+.bond {
+  fill: none;
+  stroke: #4d5157;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* 4. Animated loops
+   ================================================================================================ */
+.blink {
+  animation: blink 1.4s steps(2) infinite;
+}
+.flow {
+  animation: flow 3.2s linear infinite;
+}
+.flow-2 {
+  animation-delay: -0.55s;
+}
+.flow-3 {
+  animation-delay: -1.1s;
+}
+.flow-4 {
+  animation-delay: -1.65s;
+}
+.flow-5 {
+  animation-delay: -2.2s;
+}
+.flow-6 {
+  animation-delay: -2.75s;
+}
+.glow {
+  animation: glow 2.6s ease-in-out infinite;
+}
+.glow-2 {
+  animation-delay: -0.5s;
+}
+.glow-3 {
+  animation-delay: -1s;
+}
+.glow-4 {
+  animation-delay: -1.5s;
+}
+.glow-5 {
+  animation-delay: -2s;
+}

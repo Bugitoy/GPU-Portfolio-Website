@@ -1,0 +1,114 @@
+/**
+ * Teardown · the world
+ *
+ * The fixed-size stage every layer is drawn on, how the layers stack inside it, and the pieces they share.
+ *
+ * Contents
+ *   1. World box
+ *   2. Layer stacking
+ *   3. Shared pieces
+ */
+
+/* 1. World box
+   ================================================================================================ */
+/* the stage box: a 640×560 world that always fits the viewport; 1cqw = 6.4 world units */
+.world {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100cqw, calc(100cqh * 640 / 560));
+  height: min(100cqh, calc(100cqw * 560 / 640));
+  container-type: size;
+}
+
+/* 2. Layer stacking
+   ================================================================================================ */
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.layer-card {
+  z-index: 2;
+}
+.overlay {
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.layer-package {
+  z-index: 4;
+}
+.layer-die {
+  z-index: 5;
+}
+.layer-sm {
+  z-index: 6;
+}
+.layer-logic {
+  z-index: 7;
+}
+.layer-transistor {
+  z-index: 8;
+}
+.layer-atoms {
+  z-index: 9;
+}
+
+/* 3. Shared pieces
+   ================================================================================================ */
+.art {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+/* the full-bleed scenes (the rack row, logic cells, transistor, atoms) fade out at the stage's edges into the page,
+   instead of stopping at a hard rectangle; labels sit outside the fade so they stay sharp */
+.rack-scene,
+.layer-art {
+  -webkit-mask-image:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(0, 0, 0, 0.45) 7%,
+      #000 18%,
+      #000 82%,
+      rgba(0, 0, 0, 0.45) 93%,
+      transparent
+    ),
+    linear-gradient(transparent, rgba(0, 0, 0, 0.5) 6%, #000 16%, #000 70%, rgba(0, 0, 0, 0.4) 87%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(0, 0, 0, 0.45) 7%,
+      #000 18%,
+      #000 82%,
+      rgba(0, 0, 0, 0.45) 93%,
+      transparent
+    ),
+    linear-gradient(transparent, rgba(0, 0, 0, 0.5) 6%, #000 16%, #000 70%, rgba(0, 0, 0, 0.4) 87%, transparent);
+  mask-composite: intersect;
+}
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.face {
+  position: absolute;
+  box-sizing: border-box;
+}
+.face > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}

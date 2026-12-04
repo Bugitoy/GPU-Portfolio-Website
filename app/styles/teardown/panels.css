@@ -1,3 +1,20 @@
+/**
+ * Teardown · panels
+ *
+ * The copy beside the illustration. Each layer has one panel (components/panels), built from these blocks.
+ *
+ * Contents
+ *   1. Panel column
+ *   2. Headings and body text
+ *   3. Entries
+ *   4. Chips, stats and spec lists
+ *   5. Buttons and hints
+ *   6. Quotes and the letter
+ *   7. Tags, links and notes
+ */
+
+/* 1. Panel column
+   ================================================================================================ */
 /* the copy sits centered on the illustration's viewport (the column minus the 62px caption row);
    a long panel eats the spacer first (huge shrink factor), then shrinks itself and scrolls */
 .panel {
@@ -31,6 +48,9 @@
   width: 0;
   height: 0;
 }
+
+/* 2. Headings and body text
+   ================================================================================================ */
 .kicker {
   font:
     500 12px var(--font-mono),
@@ -73,6 +93,9 @@
   color: #dcdcd7;
   margin: 0 0 18px;
 }
+
+/* 3. Entries
+   ================================================================================================ */
 .entry {
   border-top: 1px solid var(--line);
   padding: 16px 0;
@@ -123,6 +146,9 @@
   color: var(--muted);
   margin: 0 0 10px;
 }
+
+/* 4. Chips, stats and spec lists
+   ================================================================================================ */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -217,6 +243,9 @@
   color: var(--copper);
   font-weight: 600;
 }
+
+/* 5. Buttons and hints
+   ================================================================================================ */
 .cta {
   display: flex;
   gap: 10px;
@@ -282,6 +311,9 @@
   color: var(--ink);
   font-weight: 500;
 }
+
+/* 6. Quotes and the letter
+   ================================================================================================ */
 .quote {
   margin: 0 0 18px;
   padding: 2px 0 2px 16px;
@@ -334,6 +366,9 @@
 .letter-more {
   margin-top: 14px;
 }
+
+/* 7. Tags, links and notes
+   ================================================================================================ */
 .tag {
   display: inline-block;
   margin-left: 8px;

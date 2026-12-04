@@ -1,4 +1,20 @@
-/* 3 → 9 · matched-geometry zooms: each layer starts exactly inside its parent's highlighted part */
+/**
+ * Teardown · camera zooms (3 → 9)
+ *
+ * Matched-geometry zooms: each layer starts exactly inside its parent's highlighted part, and one clock
+ * drives both layers of a step so they stay locked together.
+ *
+ * Contents
+ *   1. Layer positions
+ *   2. Level of detail
+ *   3. Resting transforms
+ *   4. The zoom clock
+ *   5. Painting only live layers
+ *   6. One rule pair per camera step
+ */
+
+/* 1. Layer positions
+   ================================================================================================ */
 .zoom-layer {
   position: absolute;
   inset: 0;
@@ -25,10 +41,16 @@
 .zoom-layer {
   --clip-amount: clamp(0, calc((1 - var(--layer-progress)) / 0.28), 1);
 }
+
+/* 2. Level of detail
+   ================================================================================================ */
 /* level of detail: a deep layer opens on an exact copy of its parent's region, then dissolves into its own structure mid-zoom */
 .parent-copy {
   opacity: clamp(0, calc((0.62 - var(--layer-progress)) / 0.42), 1);
 }
+
+/* 3. Resting transforms
+   ================================================================================================ */
 .layer-card.is-past {
   opacity: 0;
   transform: translate(-50.84cqw, -24.89cqw) scale(1.7274);
@@ -67,6 +89,9 @@
   transform: translate(39.06cqw, 47.46cqw) scale(0.21875);
 }
 
+/* 4. The zoom clock
+   ================================================================================================ */
+
 /* steady-pace camera zooms between neighbouring layers. The script runs one clock on .world per step:
    --zoom-progress goes 0→1 (forward) or 1→0 (back), and --zoom-scale = (1/s)^progress, so scale grows geometrically and every moment feels like the same push-in.
    With p = --zoom-scale, s = the child's resting scale and off = its resting offset:
@@ -88,6 +113,9 @@
   inherits: false;
   initial-value: 1;
 }
+
+/* 5. Painting only live layers
+   ================================================================================================ */
 /* layers that are neither on screen nor just left are not painted, and their loops stop */
 .zoom-layer:not(.is-live),
 .layer-card:not(.is-live) {
@@ -109,6 +137,9 @@
 .world[data-zoom] * {
   animation-play-state: paused;
 }
+
+/* 6. One rule pair per camera step
+   ================================================================================================ */
 
 /* board ↔ package */
 .level-4.from-3 .layer-card,

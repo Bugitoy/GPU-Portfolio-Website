@@ -1,4 +1,4 @@
-// hand-placed SVG diagrams for the Study-Talk posts. Colours and fonts come from .dg rules in blog-post.css.
+// hand-placed SVG diagrams for the Study-Talk posts. Colours and fonts come from .dg rules in app/styles/blog/post.css.
 
 type XY = { x: number; y: number };
 

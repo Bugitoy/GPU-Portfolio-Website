@@ -1,12 +1,14 @@
-/* global styles, split by area; order matters — later files override earlier ones */
-@import './styles/layout.css';
-@import './styles/rack.css';
-@import './styles/card.css';
-@import './styles/zoom.css';
-@import './styles/deep-layers.css';
-@import './styles/panels.css';
-@import './styles/chrome.css';
-@import './styles/keyframes.css';
-@import './styles/responsive.css';
-@import './styles/blog.css';
-@import './styles/blog-post.css';
+/* Global styles: the teardown, then the blog. Order matters: at equal specificity a later file wins. */
+@import './styles/teardown/layout.css';
+@import './styles/teardown/world.css';
+@import './styles/teardown/rack.css';
+@import './styles/teardown/card.css';
+@import './styles/teardown/zoom.css';
+@import './styles/teardown/deep-layers.css';
+@import './styles/teardown/svg.css';
+@import './styles/teardown/panels.css';
+@import './styles/teardown/chrome.css';
+@import './styles/teardown/keyframes.css';
+@import './styles/teardown/responsive.css';
+@import './styles/blog/blog.css';
+@import './styles/blog/post.css';

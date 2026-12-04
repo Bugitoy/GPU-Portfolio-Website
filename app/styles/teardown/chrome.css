@@ -1,3 +1,18 @@
+/**
+ * Teardown · chrome
+ *
+ * The field-of-view rail on the right, and the footer: the legend, the layer dots and the Back / Dissect
+ * buttons.
+ *
+ * Contents
+ *   1. Field-of-view rail
+ *   2. Footer and legend
+ *   3. Layer dots
+ *   4. Step buttons
+ */
+
+/* 1. Field-of-view rail
+   ================================================================================================ */
 .fov-rail {
   position: relative;
   padding: 4px 0 24px;
@@ -59,6 +74,9 @@
   height: 2px;
   background: var(--accent);
 }
+
+/* 2. Footer and legend
+   ================================================================================================ */
 .site-footer {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -91,6 +109,9 @@
   margin-right: 8px;
   vertical-align: 3px;
 }
+
+/* 3. Layer dots
+   ================================================================================================ */
 .layer-dots {
   display: flex;
   gap: 0;
@@ -126,6 +147,9 @@
 .layer-dot.is-current::after {
   background: var(--accent);
 }
+
+/* 4. Step buttons
+   ================================================================================================ */
 .step-nav {
   display: flex;
   justify-content: flex-end;

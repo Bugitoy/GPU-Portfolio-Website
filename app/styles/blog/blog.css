@@ -1,5 +1,21 @@
-/* /blog pages: same palette and grid as the teardown; scoped to .blog so the teardown is untouched */
-/* .blog is its own scroll container, since responsive.css locks html/body scrolling on mobile */
+/**
+ * Blog · pages
+ *
+ * The /blog list and the post pages: the same palette and grid as the teardown, scoped to .blog so the
+ * teardown is untouched.
+ *
+ * Contents
+ *   1. Page
+ *   2. Column and headings
+ *   3. Post list
+ *   4. Post body
+ *   5. Thumbnails and hero image
+ *   6. Wider screens and phones
+ */
+
+/* 1. Page
+   ================================================================================================ */
+/* .blog is its own scroll container, since teardown/responsive.css locks html/body scrolling on mobile */
 .blog {
   --accent: #b4e35a;
   --ink: #f2f2ee;
@@ -26,6 +42,9 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* 2. Column and headings
+   ================================================================================================ */
 .blog-main {
   max-width: 720px;
   margin: 0 auto;
@@ -63,6 +82,9 @@
 .blog-empty {
   color: var(--muted);
 }
+
+/* 3. Post list
+   ================================================================================================ */
 .blog-list {
   list-style: none;
   margin: 0;
@@ -97,6 +119,9 @@
     sans-serif;
   color: #dcdcd7;
 }
+
+/* 4. Post body
+   ================================================================================================ */
 .blog-body {
   font:
     400 14px/1.7 var(--font-poppins),
@@ -157,6 +182,9 @@
   border: 0;
   padding: 0;
 }
+
+/* 5. Thumbnails and hero image
+   ================================================================================================ */
 /* thumbnails: 1200×630 (link-preview size), cropped to fit */
 .blog-list li.has-thumb {
   display: grid;
@@ -184,6 +212,9 @@
   margin: 0 0 32px;
   border: 1px solid var(--line);
 }
+
+/* 6. Wider screens and phones
+   ================================================================================================ */
 /* larger screens: a wider column */
 @media (min-width: 960px) {
   .blog-main {

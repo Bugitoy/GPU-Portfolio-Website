@@ -1,0 +1,61 @@
+/**
+ * Teardown · keyframes
+ *
+ * Every animation the teardown uses. blink: status LEDs · pulse: target rings · flow: carriers crossing the
+ * transistor channel · glow: highlighted atoms · panel-in: a panel arriving · pulse-border: the rack target ·
+ * spin: fans.
+ */
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+@keyframes flow {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(520px);
+    opacity: 0;
+  }
+}
+@keyframes glow {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulse-border {
+  50% {
+    border-color: rgba(180, 227, 90, 0.45);
+    box-shadow:
+      0 0 4px rgba(180, 227, 90, 0.2),
+      inset 0 0 4px rgba(180, 227, 90, 0.1);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotateZ(360deg);
+  }
+}

@@ -1,3 +1,19 @@
+/**
+ * Teardown · page layout
+ *
+ * The frame around the illustration: the palette, the site header (the blog uses it too), the three-column
+ * grid, the captions above the illustration and the viewport that holds it.
+ *
+ * Contents
+ *   1. Page and palette
+ *   2. Site header
+ *   3. Grid
+ *   4. Captions
+ *   5. Viewport
+ */
+
+/* 1. Page and palette
+   ================================================================================================ */
 body {
   margin: 0;
   background: #0b0b0c;
@@ -30,6 +46,9 @@ a:hover {
   font-family: var(--font-poppins), system-ui, sans-serif;
   overflow: hidden;
 }
+
+/* 2. Site header
+   ================================================================================================ */
 .site-header {
   display: flex;
   justify-content: space-between;
@@ -73,6 +92,9 @@ a:hover {
     sans-serif;
   text-decoration: none;
 }
+
+/* 3. Grid
+   ================================================================================================ */
 .teardown-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(400px, 1.45fr) 88px;
@@ -86,6 +108,9 @@ a:hover {
   flex-direction: column;
   min-height: 0;
 }
+
+/* 4. Captions
+   ================================================================================================ */
 .captions {
   position: relative;
   height: 62px;
@@ -140,6 +165,9 @@ a:hover {
   right: -7px;
   bottom: -7px;
 }
+
+/* 5. Viewport
+   ================================================================================================ */
 .viewport {
   position: relative;
   flex: 1;
