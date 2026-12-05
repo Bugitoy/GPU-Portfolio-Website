@@ -2,6 +2,17 @@
 
 A portfolio told as a layer-by-layer teardown of an Nvidia 5090: rack → card → cooler → board → package → die → SM → logic cells → transistor → atoms. Each layer has a panel of portfolio copy beside it. There is also a blog at `/blog`. Built with Next.js (App Router).
 
+![Layer 1, the rack: the opening panel beside a server rack with one GPU server highlighted](docs/screenshots/rack.jpg)
+
+| | |
+| --- | --- |
+| ![Layer 3, the cooler: the card exploded into shroud, fans, fin stacks, vapor chamber and PCB, beside the Education panel](docs/screenshots/cooler.jpg) | ![Layer 6, the die: the GPU die floor plan with one SM highlighted, beside the Past Projects panel](docs/screenshots/die.jpg) |
+| ![Layer 8, logic cells: copper metal wiring over rows of standard cells, beside the Leadership panel](docs/screenshots/logic.jpg) | ![Layer 10, atoms: a silicon lattice with free electrons, beside a letter of recommendation](docs/screenshots/atoms.jpg) |
+
+![The blog: one card for the Study-Talk series, linking its three parts](docs/screenshots/blog.jpg)
+
+Screenshots are in `docs/screenshots/`.
+
 ## Running
 
 ```bash
