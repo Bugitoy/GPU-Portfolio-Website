@@ -2,28 +2,36 @@ import type { ReactNode } from 'react';
 import { StudyTalkCodebase } from './_study-talk/Codebase';
 import { StudyTalkOverview } from './_study-talk/Overview';
 import { StudyTalkSetup } from './_study-talk/Setup';
+import { SERIES } from './_study-talk/ui';
 
 export type Post = {
   slug: string; // becomes the URL: /blog/<slug>
   title: string;
   date: string; // YYYY-MM-DD
   summary: string; // one or two sentences, shown on /blog and in link previews
-  thumbnail?: { src: string; alt: string }; // image in public/, e.g. '/blog/my-post.png'; best at 1200×630
+  // image in public/, e.g. '/blog/my-post.png'; best at 1200×630. `card` is an optional squarer version (about
+  // 5:4) for the /blog list, where the thumbnail sits beside the text and is as tall as it
+  thumbnail?: { src: string; alt: string; card?: string };
+  series?: readonly { slug: string; title: string }[]; // a series' parts, linked from its one card on /blog
+  unlisted?: boolean; // left off /blog (later parts of a series), but still published at its URL
   body: ReactNode;
 };
 
-// To publish a post, add an entry here, newest first.
+// To publish a post, add an entry here, newest first. A series is listed once: its first part carries `series`,
+// and the later parts are `unlisted`.
 export const posts: Post[] = [
   {
     slug: 'study-talk',
     title: 'Building Study-Talk: a social study platform',
     date: '2025-08-06',
     summary:
-      'A tour of Study-Talk, my Next.js app for studying together on video, quiz battles, anonymous campus confessions and random video chat, and how each piece works underneath.',
+      'A tour of Study-Talk, my Next.js app for studying together on video, quiz battles, campus confessions and random video chat, and how each piece works underneath.',
     thumbnail: {
       src: '/blog/study-talk.jpg',
+      card: '/blog/study-talk-card.jpg',
       alt: 'Screenshots of Study-Talk: a quiz question with four answers, a study room on video, and the confessions feed'
     },
+    series: SERIES,
     body: <StudyTalkOverview />
   },
   {
@@ -36,6 +44,7 @@ export const posts: Post[] = [
       src: '/blog/study-talk-codebase.jpg',
       alt: 'The Study-Talk folder tree: src/app, components, hooks, lib, prisma, scripts and websocket'
     },
+    unlisted: true,
     body: <StudyTalkCodebase />
   },
   {
@@ -48,6 +57,7 @@ export const posts: Post[] = [
       src: '/blog/study-talk-setup.jpg',
       alt: 'A terminal running the Study-Talk setup commands, ending with ready on port 8080'
     },
+    unlisted: true,
     body: <StudyTalkSetup />
   }
 ];

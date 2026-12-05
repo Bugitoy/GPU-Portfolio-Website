@@ -89,11 +89,14 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--line);
 }
-.blog-list li {
-  padding: 24px 0;
-  border-bottom: 1px solid var(--line);
+.blog-list > li {
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+.blog-list > li + li {
+  margin-top: 16px;
 }
 .blog-list time {
   font:
@@ -118,6 +121,47 @@
     400 15px/1.6 var(--font-poppins),
     sans-serif;
   color: #dcdcd7;
+}
+/* a series' parts, under its card */
+.blog-list .blog-parts {
+  /* one equal-width column per part */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  border: 0;
+}
+.blog-list .blog-parts li {
+  padding: 0;
+  border: 0;
+}
+.blog-parts a {
+  display: block;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  font:
+    400 13px/1.4 var(--font-poppins),
+    sans-serif;
+  color: #dcdcd7;
+  text-decoration: none;
+}
+.blog-parts a:hover {
+  border-color: var(--accent);
+  color: #fff;
+}
+.blog-parts small {
+  display: block;
+  font:
+    400 11px var(--font-mono),
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 /* 4. Post body
@@ -185,17 +229,20 @@
 
 /* 5. Thumbnails and hero image
    ================================================================================================ */
-/* thumbnails: 1200×630 (link-preview size), cropped to fit */
+/* thumbnails: 1200×630 (link-preview size), above the text; on wide screens they sit beside it (section 6) */
 .blog-list li.has-thumb {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
 }
 .blog-thumb {
   display: block;
   border: 1px solid var(--line);
   transition: border-color 0.2s;
+}
+.blog-thumb picture {
+  display: block;
+  height: 100%;
 }
 .blog-thumb:hover {
   border-color: var(--accent);
@@ -220,9 +267,15 @@
   .blog-main {
     max-width: 880px;
   }
+  /* the thumbnail beside the text, as tall as it and cropped to fill it; a post's `card` image (used from this
+     width, see app/blog/page.tsx) is made for this shape, so little is lost */
   .blog-list li.has-thumb {
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: 280px minmax(0, 1fr);
     gap: 24px;
+  }
+  .blog-list li.has-thumb .blog-thumb img {
+    height: 100%;
+    object-position: top; /* any crop comes off the bottom, never the title */
   }
 }
 @media (min-width: 1440px) {
@@ -231,9 +284,8 @@
   }
 }
 @media (max-width: 640px) {
-  .blog-list li.has-thumb {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+  .blog-list .blog-parts {
+    grid-auto-flow: row;
   }
   .blog-main {
     padding: 16px 16px 72px;
