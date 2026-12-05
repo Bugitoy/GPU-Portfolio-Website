@@ -1,3 +1,5 @@
+import { EMAIL_HREF } from '../../contact';
+
 export default function RackPanel() {
   return (
     <>
@@ -24,7 +26,7 @@ export default function RackPanel() {
           <dd>English · French · Setswana</dd>
         </dl>
         <div className="cta">
-          <a className="btn btn-primary" href="mailto:lefikatmoalosi@gmail.com">
+          <a className="btn btn-primary" href={EMAIL_HREF} target="_blank" rel="noopener">
             Email me
           </a>
           <a className="btn" href="https://www.linkedin.com/in/lefikamoalosi/" target="_blank" rel="noopener">

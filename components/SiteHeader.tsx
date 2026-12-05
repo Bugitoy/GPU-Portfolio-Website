@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { EMAIL_HREF } from './contact';
 
 // The header on every page. On the home page the name is plain text and the first link goes to the blog;
 // on the blog the name links home and the first link goes back to the portfolio.
@@ -25,7 +26,9 @@ export default function SiteHeader({ page }: { page: 'home' | 'blog' }) {
         <a href="https://www.linkedin.com/in/lefikamoalosi/" target="_blank" rel="noopener">
           LinkedIn
         </a>
-        <a href="mailto:lefikatmoalosi@gmail.com">Email</a>
+        <a href={EMAIL_HREF} target="_blank" rel="noopener">
+          Email
+        </a>
       </nav>
     </header>
   );
