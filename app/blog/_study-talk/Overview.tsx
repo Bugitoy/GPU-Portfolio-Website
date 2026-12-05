@@ -10,10 +10,10 @@ export function StudyTalkOverview() {
       <SeriesNav current="study-talk" />
 
       <p className="lede">
-        Study-Talk is a website where students meet online to study together, quiz each other, post anonymously about
-        campus life and video-chat with strangers. I built it on my own over the summer of 2025, and it became the
-        biggest thing I had made: a Next.js app with 75 API routes and 29 database models, three outside services, and a
-        separate realtime server.
+        Study-Talk is a website where students meet online to study together, quiz each other, post about campus life
+        (anonymously, if they choose) and video-chat with strangers. I built it on my own over the summer of 2025, and
+        it became the biggest thing I had made: a Next.js app with 75 API routes and 29 database models, three outside
+        services, and a separate realtime server.
       </p>
       <p>
         This first part is a tour of what it does, followed by a plain-language look at how each piece works. Part 2
@@ -63,8 +63,8 @@ export function StudyTalkOverview() {
           yourself.
         </li>
         <li>
-          <strong>Confessions.</strong> A feed of campus confessions, anonymous by default and filterable by university,
-          where readers vote <em>believe</em> or <em>doubt</em>.
+          <strong>Confessions.</strong> A feed of campus confessions, with the option to post anonymously, filterable by
+          university, where readers vote <em>believe</em> or <em>doubt</em>.
         </li>
         <li>
           <strong>Talk.</strong> A random one-to-one video chat with another student, with a text chat beside it.
@@ -100,7 +100,7 @@ export function StudyTalkOverview() {
       <p>
         The study-groups page lists live rooms, refreshing every few seconds, alongside your streak and today&apos;s
         hours against a 10-hour goal. Creating a room sets its name, the mic and camera rules, whether it&apos;s public,
-        and how many people fit; free accounts can open rooms for up to five.
+        and how many people fit; free accounts can contain have rooms with up to 5 individuals.
       </p>
       <Gallery>
         <Shot
@@ -193,9 +193,9 @@ export function StudyTalkOverview() {
 
       <h3>Confessions</h3>
       <p>
-        Confessions is a feed of short posts, anonymous by default. Tabs show the newest or the hottest posts, browse by
-        university, or list what you saved and wrote. Every post can be believed or doubted, commented on, shared, saved
-        or reported.
+        Confessions is a feed of short posts. Posting anonymously is an option, a checkbox on the new-post form. Tabs
+        show the newest or the hottest posts, browse by university, or list what you saved and wrote. Every post can be
+        believed or doubted, commented on, shared, saved or reported.
       </p>
       <Gallery>
         <Shot
@@ -208,7 +208,7 @@ export function StudyTalkOverview() {
           name="new-confession"
           alt="The Create a confession dialog with title and body fields and a Post anonymously checkbox"
         >
-          <b>new post</b> · anonymous by default
+          <b>new post</b> · with the option to post anonymously
         </Shot>
         <Shot
           name="confession-comments"
@@ -400,8 +400,19 @@ export const tokenProvider = async () => {
   await client.upsertUsers([{ id: user.id, name, image: user.picture }]);
 
   const exp = Math.floor(Date.now() / 1000) + 3600; // valid for one hour
-  return client.createToken(user.id, exp);
+  const issued = Math.floor(Date.now() / 1000) - 60; // dated a minute back, for clock drift
+  return client.createToken(user.id, exp, issued);
 };`}</Code>
+      <p>
+        Why only an hour? The token lives in the browser, where it could leak, and anyone holding it can act as you on
+        Stream until it expires. A short life limits that, and once you sign out of Study-Talk you can&apos;t get a new
+        one. You never notice the limit, because <code>StreamClientProvider.tsx</code> hands the SDK this function, not
+        a token. When a token runs out, the SDK calls <code>tokenProvider()</code> again, which checks your Kinde
+        session and returns a fresh one, so a three-hour study session quietly uses three tokens. The{' '}
+        <code>issued</code> line dates the token a minute back. Stream rejects a token issued &ldquo;in the
+        future&rdquo;, and if the server&apos;s clock runs a few seconds ahead of Stream&apos;s, a brand-new token would
+        look exactly like that. The minute of slack absorbs the difference without shortening the token&apos;s hour.
+      </p>
 
       <h2 id="study-rooms">Study rooms and the study clock</h2>
       <p>
@@ -680,7 +691,7 @@ if (description.type === 'offer') {
       <h2 id="run-it">Running it yourself</h2>
       <p>
         You will need free accounts with MongoDB Atlas, Kinde and Stream (Stripe only if you want payments), Node 18 or
-        newer, and Docker for Redis. The short version:
+        newer, and Docker for the Talk server and Redis. The short version:
       </p>
       <Code file="terminal">{`npm install
 

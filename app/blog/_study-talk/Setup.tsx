@@ -242,6 +242,14 @@ npx tsx scripts/seed-universities-from-files.ts    # about 14,000 universities`}
       </p>
 
       <h2 id="talk-server">4. The Talk server</h2>
+      <p>
+        Docker runs just this part of Study-Talk. <code>websocket/docker-compose.yml</code> starts two containers: the
+        Talk server, built from <code>websocket/Dockerfile</code> (Node 18, port 3001), and Redis, which holds the list
+        of people waiting for a match. That way you don&apos;t have to install Redis yourself. The compose file also
+        mounts the <code>websocket</code> folder into the server&apos;s container, so a code change needs only a
+        restart, not a rebuild. Everything else runs outside Docker: the Next.js app with <code>npm run dev</code>, the
+        database on Atlas, and Stream, Kinde and Stripe as hosted services.
+      </p>
       <Code file="terminal">{`cd websocket
 docker compose up -d --build
 docker compose logs -f server`}</Code>
