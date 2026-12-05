@@ -94,7 +94,7 @@ export function Shot({ name, alt, children }: { name: ShotName; alt: string; chi
   const src = `/blog/study-talk/${name}.webp`;
   return (
     <figure className="bp-fig">
-      <a href={src} target="_blank" rel="noopener" aria-label={`${alt} (opens the full-size screenshot)`}>
+      <a href={src} data-lightbox aria-label={`${alt} (opens the full-size screenshot)`}>
         <img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" />
       </a>
       {children && <figcaption>{children}</figcaption>}

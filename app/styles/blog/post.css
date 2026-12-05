@@ -21,7 +21,8 @@
  *   15. Data model cards
  *   16. Charts
  *   17. Hot-score explorer
- *   18. Wider screens and phones
+ *   18. Screenshot lightbox
+ *   19. Wider screens and phones
  */
 
 /* 1. Base
@@ -849,7 +850,111 @@
   font-weight: 500;
 }
 
-/* 18. Wider screens and phones
+/* 18. Screenshot lightbox (app/blog/Lightbox.tsx)
+   ================================================================================================ */
+.blog-lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  max-height: none;
+  margin: 0;
+  padding: 56px 72px 24px;
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  color: #f2f2ee;
+}
+.blog-lightbox::backdrop {
+  background: rgba(5, 5, 6, 0.88);
+}
+.blog-lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lightbox-in 0.18s ease-out;
+}
+.blog-lightbox figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+}
+.blog-lightbox img {
+  display: block;
+  min-height: 0;
+  max-width: 100%;
+  max-height: calc(100vh - 140px);
+  object-fit: contain;
+  border: 1px solid #2a2a2e;
+}
+.blog-lightbox figcaption {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+  font:
+    400 13px/1.5 var(--font-mono),
+    monospace;
+  color: #a3a39e;
+  text-align: center;
+}
+.blog-lightbox figcaption span {
+  color: #6b6b66;
+}
+.blog-lightbox button {
+  position: fixed;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #2a2a2e;
+  background: #121214;
+  color: #f2f2ee;
+  font-size: 20px;
+  cursor: pointer;
+}
+.blog-lightbox button:hover,
+.blog-lightbox button:focus-visible {
+  border-color: #b4e35a;
+  outline: 0;
+}
+.blog-lightbox-close {
+  top: 12px;
+  right: 12px;
+}
+.blog-lightbox-prev,
+.blog-lightbox-next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.blog-lightbox-prev {
+  left: 12px;
+}
+.blog-lightbox-next {
+  right: 12px;
+}
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 640px) {
+  .blog-lightbox {
+    padding: 60px 8px 72px;
+  }
+  .blog-lightbox-prev,
+  .blog-lightbox-next {
+    top: auto;
+    bottom: 12px;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blog-lightbox[open] {
+    animation: none;
+  }
+}
+
+/* 19. Wider screens and phones
    ================================================================================================ */
 
 @media (min-width: 1440px) {

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import Lightbox from '../Lightbox';
 import { formatDate, getPost, posts } from '../posts';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -38,6 +39,7 @@ export default async function PostPage({ params }: Props) {
         <img className="blog-hero" src={post.thumbnail.src} alt={post.thumbnail.alt} width={1200} height={630} />
       )}
       <div className="blog-body">{post.body}</div>
+      <Lightbox />
     </article>
   );
 }
