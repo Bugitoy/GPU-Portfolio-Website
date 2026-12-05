@@ -30,7 +30,9 @@ export const metadata: Metadata = {
   description:
     'Lefika Moalosi, Electrical & Computer Engineering student at The Ohio State University. A portfolio told as a layer-by-layer teardown of an Nvidia 5090 GPU.',
   alternates: { canonical: '/' },
-  openGraph: { type: 'website', siteName: 'Lefika Moalosi', url: '/' }
+  openGraph: { type: 'website', siteName: 'Lefika Moalosi', url: '/' },
+  // proves ownership to Google Search Console (public by design; removing it un-verifies the site)
+  verification: { google: 'N68JGmhIhQQtTopEGMOGoxNc3Fguck1LWSEupdOXUsw' }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
