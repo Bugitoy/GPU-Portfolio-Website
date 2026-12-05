@@ -1,8 +1,8 @@
-export default function Die({ z }: { z: Record<string, string> }) {
+export default function Die({ pos }: { pos: string }) {
   return (
     <>
       {/* ═════ 5 · die floorplan (starts inside the package's die) ═════ */}
-      <div className={`zoom-layer layer-die ${z.z5}`}>
+      <div className={`zoom-layer layer-die ${pos}`}>
         <svg className="art" viewBox="0 0 640 560">
           <defs>
             <g id="smp">

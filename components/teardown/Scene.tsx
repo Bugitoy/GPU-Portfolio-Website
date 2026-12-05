@@ -1,27 +1,25 @@
-// The illustrated stage: the 3D rack and card (layers 0–3) and the matched-geometry zoom layers (4–9).
-// `z` holds each layer's position class (is-active / is-past / is-next).
-import Rack from './scene/Rack';
-import Card from './scene/Card';
-import Package from './scene/Package';
-import Die from './scene/Die';
-import SM from './scene/SM';
-import Logic from './scene/Logic';
-import Transistor from './scene/Transistor';
+// The illustration: the 3D rack and card (layers 0–3) and the matched-geometry zoom layers (4–9), all drawn at
+// once and stacked inside the world box. `pos` holds each drawn layer's position classes (see layerPositions).
 import Atoms from './scene/Atoms';
+import Card from './scene/Card';
+import Die from './scene/Die';
+import Logic from './scene/Logic';
+import Package from './scene/Package';
+import Rack from './scene/Rack';
+import SM from './scene/SM';
+import Transistor from './scene/Transistor';
 
-type Props = { z: Record<string, string> };
-
-export default function Scene({ z }: Props) {
+export default function Scene({ pos }: { pos: Record<string, string> }) {
   return (
     <>
       <Rack />
-      <Card z={z} />
-      <Package z={z} />
-      <Die z={z} />
-      <SM z={z} />
-      <Logic z={z} />
-      <Transistor z={z} />
-      <Atoms z={z} />
+      <Card pos={pos.card} />
+      <Package pos={pos.package} />
+      <Die pos={pos.die} />
+      <SM pos={pos.sm} />
+      <Logic pos={pos.logic} />
+      <Transistor pos={pos.transistor} />
+      <Atoms pos={pos.atoms} />
     </>
   );
 }

@@ -1,8 +1,8 @@
-export default function Logic({ z }: { z: Record<string, string> }) {
+export default function Logic({ pos }: { pos: string }) {
   return (
     <>
       {/* ═════ 7 · standard cells under their metal stack (start inside the SM's highlighted cores) ═════ */}
-      <div className={`zoom-layer layer-logic ${z.z7}`}>
+      <div className={`zoom-layer layer-logic ${pos}`}>
         <svg className="svg-defs" width="0" height="0" aria-hidden="true">
           <defs>
             <pattern id="cell" width="24" height="48" patternUnits="userSpaceOnUse">

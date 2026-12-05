@@ -1,12 +1,4 @@
-export default function CoolerPanel({
-  eduHsOpen,
-  eduHsBtn,
-  toggleEduHs
-}: {
-  eduHsOpen: boolean;
-  eduHsBtn: string;
-  toggleEduHs: () => void;
-}) {
+export default function CoolerPanel({ eduHsOpen, toggleEduHs }: { eduHsOpen: boolean; toggleEduHs: () => void }) {
   return (
     <>
       <div className="panel-copy">
@@ -73,7 +65,7 @@ export default function CoolerPanel({
         <div className="entry">
           <p className="edu-tease">Earlier: Legae Academy · Gaborone, Botswana · IGCSE &amp; A-Levels</p>
           <button className="btn edu-more" type="button" onClick={toggleEduHs}>
-            {eduHsBtn}
+            {eduHsOpen ? 'Show less' : 'Show high school background'}
           </button>
           {eduHsOpen && (
             <>

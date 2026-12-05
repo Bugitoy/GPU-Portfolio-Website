@@ -1,38 +1,46 @@
-// The copy panel for each layer; only the active layer's panel is rendered.
-import RackPanel from './panels/RackPanel';
+// The copy beside the illustration: one panel per layer, and only the current layer's panel is mounted.
+import AtomsPanel from './panels/AtomsPanel';
+import BoardPanel from './panels/BoardPanel';
 import CardPanel from './panels/CardPanel';
 import CoolerPanel from './panels/CoolerPanel';
-import BoardPanel from './panels/BoardPanel';
-import PackagePanel from './panels/PackagePanel';
 import DiePanel from './panels/DiePanel';
-import SMPanel from './panels/SMPanel';
 import LogicPanel from './panels/LogicPanel';
+import PackagePanel from './panels/PackagePanel';
+import RackPanel from './panels/RackPanel';
+import SMPanel from './panels/SMPanel';
 import TransistorPanel from './panels/TransistorPanel';
-import AtomsPanel from './panels/AtomsPanel';
 
 type Props = {
-  show: Record<string, boolean>;
+  level: number;
+  // the open/closed state of the two expandable sections lives here, so it survives leaving the layer
   eduHsOpen: boolean;
-  eduHsBtn: string;
   toggleEduHs: () => void;
   letterOpen: boolean;
   toggleLetter: () => void;
   restart: () => void;
 };
 
-export default function Panels({ show, eduHsOpen, eduHsBtn, toggleEduHs, letterOpen, toggleLetter, restart }: Props) {
-  return (
-    <>
-      {show.s0 && <RackPanel />}
-      {show.s1 && <CardPanel />}
-      {show.s2 && <CoolerPanel eduHsOpen={eduHsOpen} eduHsBtn={eduHsBtn} toggleEduHs={toggleEduHs} />}
-      {show.s3 && <BoardPanel />}
-      {show.s4 && <PackagePanel />}
-      {show.s5 && <DiePanel />}
-      {show.s6 && <SMPanel />}
-      {show.s7 && <LogicPanel />}
-      {show.s8 && <TransistorPanel />}
-      {show.s9 && <AtomsPanel letterOpen={letterOpen} toggleLetter={toggleLetter} restart={restart} />}
-    </>
-  );
+export default function Panels({ level, eduHsOpen, toggleEduHs, letterOpen, toggleLetter, restart }: Props) {
+  switch (level) {
+    case 0:
+      return <RackPanel />;
+    case 1:
+      return <CardPanel />;
+    case 2:
+      return <CoolerPanel eduHsOpen={eduHsOpen} toggleEduHs={toggleEduHs} />;
+    case 3:
+      return <BoardPanel />;
+    case 4:
+      return <PackagePanel />;
+    case 5:
+      return <DiePanel />;
+    case 6:
+      return <SMPanel />;
+    case 7:
+      return <LogicPanel />;
+    case 8:
+      return <TransistorPanel />;
+    default:
+      return <AtomsPanel letterOpen={letterOpen} toggleLetter={toggleLetter} restart={restart} />;
+  }
 }

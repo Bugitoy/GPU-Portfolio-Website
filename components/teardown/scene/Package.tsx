@@ -1,8 +1,8 @@
-export default function Package({ z }: { z: Record<string, string> }) {
+export default function Package({ pos }: { pos: string }) {
   return (
     <>
       {/* ═════ 4 · package, as a 3D cutaway (starts inside the PCB's shim) ═════ */}
-      <div className={`zoom-layer layer-package ${z.z4}`}>
+      <div className={`zoom-layer layer-package ${pos}`}>
         <svg className="svg-defs" width="0" height="0" aria-hidden="true">
           <defs>
             <pattern id="dtx" width="24" height="24" patternUnits="userSpaceOnUse">

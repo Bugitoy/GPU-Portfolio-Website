@@ -1,8 +1,8 @@
-export default function Card({ z }: { z: Record<string, string> }) {
+export default function Card({ pos }: { pos: string }) {
   return (
     <>
       {/* ═════ 1–3 · the card as real 3D layers: shroud, fans, fins, vapor chamber, PCB ═════ */}
-      <div className={`layer-card ${z.za}`}>
+      <div className={`layer-card ${pos}`}>
         <div className="card-3d">
           <div className="card-part part-pcb">
             <svg viewBox="0 0 580 280">

@@ -1,8 +1,8 @@
-export default function SM({ z }: { z: Record<string, string> }) {
+export default function SM({ pos }: { pos: string }) {
   return (
     <>
       {/* ═════ 6 · one SM (starts inside the die's highlighted SM tile) ═════ */}
-      <div className={`zoom-layer layer-sm ${z.z6}`}>
+      <div className={`zoom-layer layer-sm ${pos}`}>
         <svg className="art" viewBox="0 0 640 560">
           <defs>
             <pattern id="cc2" width="27.675" height="12" patternUnits="userSpaceOnUse">

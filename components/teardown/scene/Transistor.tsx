@@ -1,8 +1,8 @@
-export default function Transistor({ z }: { z: Record<string, string> }) {
+export default function Transistor({ pos }: { pos: string }) {
   return (
     <>
       {/* ═════ 8 · FinFET, as a 3D cutaway (starts inside the full-adder tile) ═════ */}
-      <div className={`zoom-layer layer-transistor ${z.z8}`}>
+      <div className={`zoom-layer layer-transistor ${pos}`}>
         <svg className="svg-defs" width="0" height="0" aria-hidden="true">
           <defs>
             <pattern id="noise" width="6" height="6" patternUnits="userSpaceOnUse">

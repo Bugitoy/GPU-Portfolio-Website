@@ -1,8 +1,8 @@
-export default function Atoms({ z }: { z: Record<string, string> }) {
+export default function Atoms({ pos }: { pos: string }) {
   return (
     <>
       {/* ═════ 9 · silicon lattice, in depth (starts inside the channel) ═════ */}
-      <div className={`zoom-layer layer-atoms ${z.z9}`}>
+      <div className={`zoom-layer layer-atoms ${pos}`}>
         <svg className="svg-defs" width="0" height="0" aria-hidden="true">
           <defs>
             <pattern id="atom" width="44" height="38" patternUnits="userSpaceOnUse">
