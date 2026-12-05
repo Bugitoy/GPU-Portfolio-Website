@@ -73,7 +73,7 @@ export default function PackagePanel() {
           </ul>
           <a
             className="entry-link"
-            href="https://github.com/Bugitoy/GPU-Breakdown-Portfolio-Website"
+            href="https://github.com/Bugitoy/GPU-Portfolio-Website"
             target="_blank"
             rel="noopener"
           >

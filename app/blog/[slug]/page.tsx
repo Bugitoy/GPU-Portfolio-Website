@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${post.title} - Lefika Moalosi`,
     description: post.summary,
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: post.thumbnail ? { images: [{ url: post.thumbnail.src, alt: post.thumbnail.alt }] } : undefined
   };
 }

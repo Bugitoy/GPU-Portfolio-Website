@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Barlow_Condensed, JetBrains_Mono, Poppins } from 'next/font/google';
+import { SITE_URL } from '@/components/site';
 import './globals.css';
 
 // the CSS supplies its own generic fallbacks (sans-serif / monospace), as the original Google Fonts link did
@@ -23,8 +24,13 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
+  // the site's address: link previews, canonical links and the sitemap are built from it
+  metadataBase: new URL(SITE_URL),
   title: 'Lefika Moalosi - GPU Teardown',
-  description: 'Portfolio of Lefika Moalosi, told as a layer-by-layer teardown of an Nvidia 5090 GPU.'
+  description:
+    'Lefika Moalosi, Electrical & Computer Engineering student at The Ohio State University. A portfolio told as a layer-by-layer teardown of an Nvidia 5090 GPU.',
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', siteName: 'Lefika Moalosi', url: '/' }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

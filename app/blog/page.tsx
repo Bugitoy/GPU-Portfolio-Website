@@ -4,7 +4,8 @@ import { formatDate, posts } from './posts';
 
 export const metadata: Metadata = {
   title: 'Blog - Lefika Moalosi',
-  description: 'Writing by Lefika Moalosi on software, graphics, GPU computing and chip design.'
+  description: 'Writing by Lefika Moalosi on software, graphics, GPU computing and chip design.',
+  alternates: { canonical: '/blog' }
 };
 
 export default function BlogIndex() {
