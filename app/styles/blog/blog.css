@@ -284,22 +284,10 @@
   }
 }
 @media (max-width: 640px) {
-  /* the header on phones: the name over the links, everything on the same left edge as the page below, and a
-     rule under it. The links keep their 8px side padding for a bigger tap target, so the row is pulled left by
-     that much to line the first word up with the name. */
-  .blog .site-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    padding: 14px 16px 6px;
-    border-bottom: 1px solid var(--line);
-  }
+  /* the header's phone layout is shared with the home page (teardown/responsive.css, 3b); the blog also keeps
+     its BLOG label, which the home page hides */
   .blog .brand span {
     display: inline;
-  }
-  .blog .site-links {
-    gap: 0;
-    margin-left: -8px;
   }
   .blog-list .blog-parts {
     grid-auto-flow: row;

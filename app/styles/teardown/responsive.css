@@ -178,6 +178,25 @@
   }
 }
 
+/* 3b. Up to 640px: the site header on phones, here and on the blog
+   ================================================================================================ */
+/* the name over the links, everything on the page's 16px left edge, and a rule under it. The links keep their 8px
+   side padding for a bigger tap target, so the row is pulled left by that much to line the first word up with
+   the name. */
+@media (max-width: 640px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 14px 16px 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .site-links {
+    gap: 0;
+    margin-left: -8px;
+  }
+}
+
 /* 4. Landscape phones
    ================================================================================================ */
 /* landscape phones: too short to stack, so the scene and the copy sit side by side */
