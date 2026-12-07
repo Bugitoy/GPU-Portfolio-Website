@@ -1,6 +1,6 @@
 import { CommitsChart, HotScoreExplorer } from './charts';
 import { ArchitectureDiagram, QuizSyncDiagram, StudyTimeDiagram, TalkDiagram } from './diagrams';
-import { Code, Diagram, Gallery, NextPart, Note, SeriesNav, Shot, Stats, Toc } from './ui';
+import { Code, Diagram, Gallery, NextPart, SeriesNav, Shot, Stats, Toc } from './ui';
 
 // Part 1: what Study-Talk is, a tour with screenshots, and how each feature works
 
@@ -43,8 +43,7 @@ export function StudyTalkOverview() {
           ['payments', 'Plans and payments'],
           ['safety', 'Keeping it safe'],
           ['timeline', 'How it came together'],
-          ['lessons', "What I'd change"],
-          ['run-it', 'Running it yourself']
+          ['lessons', "What I'd change"]
         ]}
       />
 
@@ -687,29 +686,6 @@ if (description.type === 'offer') {
           Recharts and Framer Motion, are never imported.
         </li>
       </ul>
-
-      <h2 id="run-it">Running it yourself</h2>
-      <p>
-        You will need free accounts with MongoDB Atlas, Kinde and Stream (Stripe only if you want payments), Node 18 or
-        newer, and Docker for the Talk server and Redis. The short version:
-      </p>
-      <Code file="terminal">{`npm install
-
-# fill in .env and websocket/.env (Part 3 lists every variable)
-
-npx prisma generate
-npx prisma db push
-npm run db:seed-topics
-npm run db:seed-questions
-
-cd websocket && docker compose up -d && cd ..   # Talk server + Redis
-npm run dev                                      # http://localhost:8080`}</Code>
-      <Note label="Full guide">
-        <p>
-          Part 3 covers each account, every environment variable, the webhooks that need a tunnel to reach your laptop,
-          and what to do when something doesn&apos;t work.
-        </p>
-      </Note>
 
       <hr />
       <NextPart to="study-talk-codebase" />

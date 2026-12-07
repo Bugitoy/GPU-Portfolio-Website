@@ -28,6 +28,7 @@ export function StudyTalkSetup() {
           ['webhooks', '6. Webhooks'],
           ['admin', '7. Make yourself an admin'],
           ['smoke', 'Check that it works'],
+          ['restart', 'Starting it again later'],
           ['trouble', 'When something goes wrong']
         ]}
       />
@@ -255,8 +256,9 @@ docker compose up -d --build
 docker compose logs -f server`}</Code>
       <p>
         Wait for <code>port running at 3001</code> and <code>database connected</code> (that is Redis). After editing
-        the server&apos;s code, run <code>docker compose restart server</code>; stop everything with{' '}
-        <code>docker compose down</code>.
+        the server&apos;s code, run <code>docker compose restart server</code>. Docker Desktop has to be open for any{' '}
+        <code>docker compose</code> command to work. How to stop the containers, and start them again another day, is
+        in <a href="#restart">Starting it again later</a>.
       </p>
 
       <h2 id="run">5. Start the app</h2>
@@ -339,6 +341,63 @@ stripe listen --forward-to localhost:8080/api/webhooks/stripe`}</Code>
           <b>Payments</b>Pricing → Plus → test card. Back on <code>/account</code>, your plan reads Plus.
         </li>
       </ol>
+
+      <h2 id="restart">Starting it again later</h2>
+      <p>
+        Most of this part is one-time work. Installing packages, filling in the env files, pushing the schema and
+        seeding the database never need repeating, because the data stays in Atlas. Coming back to the app another day
+        takes two commands.
+      </p>
+      <ol className="bp-steps">
+        <li>
+          <b>Open Docker Desktop</b>Wait until it says the engine is running. While it is closed, every{' '}
+          <code>docker compose</code> command fails.
+        </li>
+        <li>
+          <b>Start the Talk server and Redis</b>
+          <code>cd websocket &amp;&amp; docker compose up -d &amp;&amp; cd ..</code>. No <code>--build</code> this time:
+          that is only needed the first time, or after <code>websocket/Dockerfile</code> or{' '}
+          <code>websocket/package.json</code> changes. If the containers are already running, the command does nothing.
+        </li>
+        <li>
+          <b>Start the app</b>
+          <code>npm run dev</code>, then open <code>http://localhost:8080</code>.
+        </li>
+        <li>
+          <b>Webhooks, if you need them</b>Start the tunnel again and paste its new address into Stream, because free
+          tunnels get a new one each time. Run <code>stripe listen</code> again, and check the <code>whsec_</code>{' '}
+          secret it prints still matches <code>STRIPE_WEBHOOK_SECRET</code>.
+        </li>
+      </ol>
+
+      <h3>Shutting it down</h3>
+      <p>
+        Press Ctrl+C in the terminal running <code>npm run dev</code>. That stops the app but not
+        the containers: <code>up -d</code> runs them in the background, so they keep using memory until you stop them.
+        Any one of these does it:
+      </p>
+      <ul>
+        <li>
+          <strong>In Docker Desktop:</strong> open <strong>Containers</strong> and press Stop (■) on the{' '}
+          <code>websocket</code> group. Avoid the trash icon, which deletes the containers instead of stopping them.
+        </li>
+        <li>
+          <strong>In the terminal:</strong> <code>cd websocket &amp;&amp; docker compose stop &amp;&amp; cd ..</code>
+        </li>
+        <li>
+          <strong>Quit Docker Desktop</strong> from its icon in the menu bar or system tray. That stops every container
+          and frees all of Docker&apos;s memory.
+        </li>
+      </ul>
+      <Note label="Stop or down?">
+        <p>
+          <code>docker compose stop</code> pauses the containers and keeps them. <code>docker compose down</code>{' '}
+          deletes them, and the next <code>up -d</code> recreates them. For Study-Talk either is fine: Redis only holds
+          the list of people waiting for a Talk match, and the real data lives in Atlas. The compose file doesn&apos;t
+          set a restart policy, so the containers never start on their own when Docker opens. Run{' '}
+          <code>docker compose up -d</code> each time.
+        </p>
+      </Note>
 
       <h2 id="trouble">When something goes wrong</h2>
       <div className="bp-table">
