@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { GptPost } from './_gpt/Gpt';
 import { PytorchTutorialPost } from './_pytorch/PytorchTutorial';
 import { RayTracingPost } from './_ray-tracing/RayTracing';
 import { StudyTalkCodebase } from './_study-talk/Codebase';
@@ -43,6 +44,19 @@ export const posts: Post[] = [
     summary:
       'A brief overview of how PyTorch works: tensors, autograd, the operations you need, a training loop written from scratch, then the same model rebuilt with torch.nn and torch.optim, and how it all connects to an LLM.',
     body: <PytorchTutorialPost />
+  },
+  {
+    slug: 'gpt-from-scratch',
+    title: 'How GPT works, through a small one I trained on Shakespeare',
+    date: '2025-10-05',
+    summary:
+      'How a GPT turns text into numbers, lets each character look back at the ones before it, and learns to write in the style of Shakespeare, explained line by line through a 10.8M-parameter model I trained, with figures built from its real weights.',
+    thumbnail: {
+      src: '/blog/gpt.jpg',
+      card: '/blog/gpt-card.jpg',
+      alt: 'The Transformer architecture diagram from Attention Is All You Need beside the title A GPT from scratch'
+    },
+    body: <GptPost />
   },
   {
     slug: 'study-talk',

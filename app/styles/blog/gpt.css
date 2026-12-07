@@ -1,0 +1,807 @@
+/**
+ * Blog · the GPT post (app/blog/_gpt)
+ *
+ * The tokenizer, the batch, the attention steps and explorer, the prediction heatmap, the loss chart, the training
+ * snapshots and the diagrams. Scoped to .blog-body; the palette comes from blog.css, post.css and ray-tracing.css.
+ *
+ * Contents
+ *   1. Shared pieces: labels, code lines, segmented buttons, text cells, scales
+ *   2. Tokenizer
+ *   3. Batch
+ *   4. Attention, step by step
+ *   5. Attention explorer
+ *   6. Prediction heatmap
+ *   7. Loss chart and snapshots
+ *   8. Diagrams and the paper side by side
+ *   9. Phones
+ */
+
+/* 1. Shared pieces
+   ================================================================================================ */
+.blog-body .gp-label {
+  display: block;
+  margin: 14px 0 6px;
+  font:
+    400 11px var(--font-mono),
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.blog-body .gp-codeline {
+  margin: 10px 0 0;
+  font:
+    400 12px/1.6 var(--font-mono),
+    monospace;
+  color: #dcdcd7;
+  overflow-wrap: anywhere;
+}
+.gp-codeline > span:first-child {
+  color: var(--accent);
+}
+.gp-codeline em {
+  font-style: normal;
+  color: var(--muted);
+}
+.gp-arrow {
+  color: var(--muted);
+}
+.gp-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.gp-seg > span {
+  margin-right: 4px;
+  font:
+    400 11px var(--font-mono),
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.gp-seg button,
+.gp-tabs button {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: #dcdcd7;
+  font:
+    400 12px var(--font-mono),
+    monospace;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.gp-seg button:hover,
+.gp-tabs button:hover,
+.gp-seg button:focus-visible,
+.gp-tabs button:focus-visible {
+  border-color: var(--accent);
+  outline: 0;
+}
+.gp-seg button[aria-pressed='true'],
+.gp-tabs button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* a passage drawn as one cell per character */
+.blog-body .gp-text {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: #0f0f11;
+  font:
+    400 14px/1.9 var(--font-mono),
+    monospace;
+  white-space: pre-wrap;
+  color: #dcdcd7;
+}
+.gp-text:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.gp-tc {
+  padding: 2px 0;
+  cursor: pointer;
+  transition: background-color 0.12s;
+}
+.gp-tc.q {
+  outline: 2px solid var(--ink);
+  outline-offset: -1px;
+  background: var(--panel2);
+  color: var(--ink);
+}
+.gp-tc.fut {
+  color: #4a4a50;
+}
+.gp-scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 8px;
+  font:
+    400 11px var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.gp-scale i {
+  width: 120px;
+  height: 8px;
+  background: linear-gradient(90deg, #17171a, #b4e35a);
+  border: 1px solid var(--line);
+}
+.gp-scale em {
+  margin-left: auto;
+  font-style: normal;
+  color: #6b6b70;
+}
+.blog-body .gp-warn {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-left: 2px solid var(--s3);
+  background: rgba(231, 102, 36, 0.08);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* 2. Tokenizer
+   ================================================================================================ */
+.gp-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: #0f0f11;
+  color: var(--ink);
+  font:
+    400 15px/1.5 var(--font-mono),
+    monospace;
+  resize: vertical;
+}
+.gp-input:focus {
+  border-color: var(--accent);
+  outline: 0;
+}
+.blog-body .gp-chips,
+.blog-body .gp-vocab {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.gp-chips li,
+.gp-vocab li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 30px;
+  margin: 0;
+  padding: 4px 2px 3px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  font-family: var(--font-mono), monospace;
+}
+.gp-chips b,
+.gp-vocab b {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.gp-chips span,
+.gp-vocab span {
+  font-size: 11px;
+  color: var(--accent);
+}
+.gp-chips li.bad {
+  border-color: var(--s3);
+}
+.gp-chips li.bad span {
+  color: var(--s3);
+}
+.blog-body .gp-vocab {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+}
+.gp-vocab li {
+  min-width: 0;
+}
+.gp-vocab span {
+  color: var(--muted);
+}
+.gp-vocab li.on {
+  border-color: var(--accent);
+  background: rgba(180, 227, 90, 0.1);
+}
+.gp-vocab li.on span {
+  color: var(--accent);
+}
+
+/* 3. Batch
+   ================================================================================================ */
+.gp-batch-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.gp-batch-scroll,
+.gp-mat-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.gp-batch-grid {
+  border-collapse: separate;
+  border-spacing: 2px;
+  font:
+    400 13px var(--font-mono),
+    monospace;
+}
+.gp-batch-grid th {
+  padding: 0 8px 4px 0;
+  font-size: 11px;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.gp-batch-grid tbody th {
+  padding-right: 10px;
+  text-align: right;
+  color: #dcdcd7;
+}
+.gp-batch-grid td {
+  width: 30px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  text-align: center;
+}
+.gp-batch-grid td.y {
+  background: #0f0f11;
+  color: var(--muted);
+}
+.gp-batch-grid td.first.y {
+  border-left-color: var(--edge);
+}
+.gp-batch-grid td.y.first {
+  box-shadow: -8px 0 0 var(--panel);
+}
+.gp-batch-grid td button {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.gp-batch-grid td button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.gp-batch-grid td.ctx {
+  border-color: var(--accent);
+  background: rgba(180, 227, 90, 0.12);
+  color: var(--ink);
+}
+.gp-batch-grid td.end {
+  background: rgba(180, 227, 90, 0.3);
+}
+.gp-batch-grid td.tgt {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--panel2);
+}
+.blog-body .gp-pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font:
+    400 12px/1.6 var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.gp-pairs li {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  white-space: pre;
+}
+.gp-pairs .c {
+  color: #dcdcd7;
+}
+.gp-pairs .tg {
+  color: var(--ink);
+}
+.gp-pairs li.on .c,
+.gp-pairs li.on .tg {
+  color: var(--accent);
+}
+
+/* 4. Attention, step by step
+   ================================================================================================ */
+.gp-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-bottom: 14px;
+}
+.gp-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.gp-tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 44px;
+  text-align: left;
+}
+.gp-tabs small {
+  font-size: 10px;
+  color: var(--muted);
+}
+.blog-body .gp-stage-code {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-top: 0;
+  background: #0f0f11;
+}
+.blog-body .gp-say {
+  margin: 10px 0 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #dcdcd7;
+}
+.gp-mat {
+  border-collapse: separate;
+  border-spacing: 2px;
+  margin: 0 auto;
+  font:
+    400 12px var(--font-mono),
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+.gp-mat th {
+  min-width: 26px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.gp-mat th.dim {
+  color: #4a4a50;
+}
+.gp-mat th.corner {
+  min-width: 0;
+  padding-right: 4px;
+  vertical-align: bottom;
+}
+.gp-mat th.corner span {
+  display: block;
+  width: 52px;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: right;
+  color: var(--muted);
+}
+.gp-mat tbody th button {
+  width: 100%;
+  min-height: 30px;
+  border: 1px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.gp-mat tbody th button:focus-visible {
+  border-color: var(--accent);
+  outline: 0;
+}
+.gp-mat tr.on th button {
+  border-color: var(--ink);
+}
+.gp-mat td {
+  width: 46px;
+  height: 30px;
+  padding: 0;
+  text-align: center;
+  cursor: pointer;
+}
+.gp-mat td.off {
+  color: #4a4a50;
+  background: repeating-linear-gradient(135deg, #141416 0 4px, #19191c 4px 8px);
+}
+.gp-mat tr.on td {
+  box-shadow: inset 0 0 0 1px rgba(242, 242, 238, 0.65);
+}
+.gp-steps-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: 12px;
+}
+.gp-steps-foot .rt-verdict {
+  flex: 1 1 320px;
+  margin: 0;
+}
+.gp-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  font:
+    400 12px var(--font-mono),
+    monospace;
+  color: #dcdcd7;
+  cursor: pointer;
+}
+.gp-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* 5. Attention explorer
+   ================================================================================================ */
+.gp-explore-skel {
+  height: 380px;
+  border: 1px solid var(--line);
+  background: #0f0f11;
+}
+.gp-explore-grid {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.gp-heads-cols,
+.gp-heads-row {
+  display: grid;
+  grid-template-columns: 22px repeat(6, minmax(0, 1fr));
+  gap: 3px;
+  align-items: center;
+}
+.gp-heads-cols {
+  margin-bottom: 3px;
+}
+.gp-heads-cols::before {
+  content: '';
+}
+.gp-heads-cols span,
+.gp-heads-row > span {
+  font:
+    400 10px var(--font-mono),
+    monospace;
+  text-align: center;
+  color: var(--muted);
+}
+.gp-heads-row {
+  margin-bottom: 3px;
+}
+.gp-heads-row button {
+  display: block;
+  aspect-ratio: 1;
+  padding: 2px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  cursor: pointer;
+}
+.gp-heads-row button canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.gp-heads-row button:hover,
+.gp-heads-row button:focus-visible {
+  border-color: var(--muted);
+  outline: 0;
+}
+.gp-heads-row button[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.blog-body .gp-heads-note {
+  margin: 8px 0 0;
+  font:
+    400 11px/1.5 var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.blog-body .gp-explore-title {
+  margin: 0 0 8px;
+  font:
+    500 14px var(--font-poppins),
+    sans-serif;
+  color: var(--ink);
+}
+.gp-explore-title span {
+  display: block;
+  font:
+    400 12px/1.5 var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.blog-body .gp-explore-read {
+  margin: 10px 0 0;
+  font:
+    400 12px/1.6 var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.gp-explore-read b {
+  font-weight: 400;
+  color: var(--ink);
+  white-space: pre;
+}
+
+/* 6. Prediction heatmap
+   ================================================================================================ */
+.gp-pred-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 20px;
+  align-items: start;
+}
+.blog-body .gp-pred-text {
+  font-size: 13px;
+  line-height: 1.85;
+}
+.gp-scale-surprise i {
+  background: linear-gradient(90deg, #17171a, rgb(201 91 35));
+}
+.blog-body .gp-pred-ctx {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: #0f0f11;
+  font:
+    400 12px/1.5 var(--font-mono),
+    monospace;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.gp-pred-ctx span {
+  color: var(--muted);
+}
+.blog-body .gp-bars {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gp-bars li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 46px;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 3px;
+  font:
+    400 12px var(--font-mono),
+    monospace;
+}
+.gp-bars b {
+  font-weight: 500;
+  text-align: center;
+  color: var(--ink);
+}
+.gp-bars .bar {
+  height: 14px;
+  background: #0f0f11;
+}
+.gp-bars .bar i {
+  display: block;
+  height: 100%;
+  background: #8fb54a;
+  border-radius: 0 3px 3px 0;
+}
+.gp-bars .v {
+  text-align: right;
+  color: #dcdcd7;
+  font-variant-numeric: tabular-nums;
+}
+.gp-bars li.hit b {
+  outline: 1px solid var(--ink);
+}
+.gp-bars li.hit .bar i {
+  background: var(--accent);
+}
+.gp-pred-side .rt-verdict {
+  margin-top: 10px;
+}
+.blog-body .gp-pred-foot {
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: #dcdcd7;
+}
+
+/* 7. Loss chart and snapshots
+   ================================================================================================ */
+.gp-loss svg {
+  max-width: 100%;
+  height: auto;
+}
+.gp-loss .gp-ref {
+  stroke: #6b6b70;
+  stroke-dasharray: 4 4;
+}
+.gp-snap-slider {
+  margin-bottom: 12px;
+  font:
+    400 12px var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+/* samples show in full, with no scroll box */
+.blog-body .gp-sample {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  color: #dcdcd7;
+}
+.blog-body .gp-sample-static {
+  margin: 0 0 20px;
+}
+/* every snapshot sits in the same grid cell, so the box is as tall as the longest one at any width and the page
+   doesn't jump while the slider moves; only the chosen one is visible */
+.blog-body .gp-snap-stack {
+  display: grid;
+}
+.blog-body .gp-snap-stack > * {
+  grid-area: 1 / 1;
+}
+.blog-body .gp-snap-stack > [hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+/* 8. Diagrams and the paper side by side
+   ================================================================================================ */
+.dg .gp-pos {
+  fill: #e76624;
+}
+.dg .gp-neg {
+  fill: #338ced;
+}
+.dg .gp-op {
+  font-size: 16px;
+  fill: var(--muted);
+}
+.dg .gp-rowlbl {
+  font-size: 10px;
+  fill: #6b6b70;
+  text-anchor: end;
+}
+.gp-compare {
+  margin: 32px 0;
+}
+.gp-compare-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.gp-compare-grid > * {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 1px solid var(--line);
+}
+.gp-compare-grid > a {
+  justify-content: center;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+.gp-compare-grid > a:hover {
+  border-color: var(--accent);
+}
+.blog-body .gp-compare-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+}
+.gp-compare-grid > div {
+  justify-content: center;
+  padding: 12px;
+  background: var(--panel);
+}
+.gp-compare-grid svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gp-compare-grid small {
+  display: block;
+  padding: 0 0 8px;
+  font:
+    500 11px var(--font-mono),
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.gp-compare-grid > a small {
+  padding: 10px 12px 0;
+  color: #555;
+}
+.gp-compare figcaption {
+  margin-top: 10px;
+  font:
+    400 13px/1.55 var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.gp-compare figcaption b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.blog-body .bp-fig.gp-paper a {
+  background: #fff;
+}
+
+/* 9. Phones
+   ================================================================================================ */
+@media (max-width: 760px) {
+  .gp-explore-grid,
+  .gp-pred-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gp-heads {
+    max-width: 320px;
+  }
+}
+@media (max-width: 640px) {
+  .gp-compare-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .blog-body .gp-vocab {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+  .blog-body .gp-pairs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gp-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gp-mat td {
+    width: 40px;
+  }
+}
+/* phones: nine columns of weights have to fit in about 310px */
+@media (max-width: 440px) {
+  .gp-mat {
+    border-spacing: 1px;
+    font-size: 11px;
+  }
+  .gp-mat td {
+    width: 34px;
+  }
+  .gp-mat th.corner span {
+    width: 34px;
+  }
+}
