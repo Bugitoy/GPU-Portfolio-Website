@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { RayTracingPost } from './_ray-tracing/RayTracing';
 import { StudyTalkCodebase } from './_study-talk/Codebase';
 import { StudyTalkFeatures } from './_study-talk/Features';
 import { StudyTalkOverview } from './_study-talk/Overview';
@@ -21,6 +22,19 @@ export type Post = {
 // To publish a post, add an entry here, newest first. A series is listed once: its first part carries `series`,
 // and the later parts are `unlisted`.
 export const posts: Post[] = [
+  {
+    slug: 'ray-tracing',
+    title: 'How ray tracing works, through a ray tracer I built in C++',
+    date: '2025-11-10',
+    summary:
+      'How a small C++ ray tracer turns every pixel into a ray, finds where it meets a sphere and shades the hit, with the maths written out and figures you can drag.',
+    thumbnail: {
+      src: '/blog/ray-tracing.jpg',
+      card: '/blog/ray-tracing-card.jpg',
+      alt: 'A glowing yellow sphere lighting the floor and the side of a dark sphere beside it'
+    },
+    body: <RayTracingPost />
+  },
   {
     slug: 'study-talk',
     title: 'Building Study-Talk: a social study platform',
