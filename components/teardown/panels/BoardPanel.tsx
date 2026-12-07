@@ -29,7 +29,7 @@ export default function BoardPanel() {
           </ul>
           <div className="stats">
             <div className="stat">
-              <b>31 → &lt;8 ms</b>
+              <b>8 ms</b>
               <span>frame time</span>
             </div>
             <div className="stat">
