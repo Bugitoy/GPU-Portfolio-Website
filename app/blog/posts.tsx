@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { PytorchTutorialPost } from './_pytorch/PytorchTutorial';
 import { RayTracingPost } from './_ray-tracing/RayTracing';
 import { StudyTalkCodebase } from './_study-talk/Codebase';
 import { StudyTalkFeatures } from './_study-talk/Features';
@@ -34,6 +35,14 @@ export const posts: Post[] = [
       alt: 'A glowing yellow sphere lighting the floor and the side of a dark sphere beside it'
     },
     body: <RayTracingPost />
+  },
+  {
+    slug: 'pytorch-tutorial',
+    title: 'Give Me 1 Hour, You Will Build and Train a Neural Network From Scratch',
+    date: '2025-11-08',
+    summary:
+      'A brief overview of how PyTorch works: tensors, autograd, the operations you need, a training loop written from scratch, then the same model rebuilt with torch.nn and torch.optim, and how it all connects to an LLM.',
+    body: <PytorchTutorialPost />
   },
   {
     slug: 'study-talk',
