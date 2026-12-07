@@ -310,10 +310,10 @@ export function LocChart() {
 
 /* ---------- hot score explorer ---------- */
 
-function hot(b: number, d: number, c: number, v: number, hours: number, ignoreSplit = false) {
+function hot(b: number, d: number, c: number, hours: number, ignoreSplit = false) {
   const votes = b + d;
   const controversy = votes > 0 && !ignoreSplit ? 1 - Math.abs(b - d) / votes : 0;
-  const engagement = votes + c * 2 + v * 0.1;
+  const engagement = votes + c * 2;
   return engagement * (1 + controversy) * Math.exp(-hours / 24);
 }
 
@@ -329,7 +329,6 @@ export function HotScoreExplorer() {
   const [b, setB] = useState(12);
   const [d, setD] = useState(9);
   const [c, setC] = useState(4);
-  const [v, setV] = useState(120);
   const [t, setT] = useState<number | null>(null);
 
   const [plotRef, VW] = usePlotWidth();
@@ -345,8 +344,8 @@ export function HotScoreExplorer() {
 
   const votes = b + d;
   const controversy = votes > 0 ? 1 - Math.abs(b - d) / votes : 0;
-  const engagement = votes + c * 2 + v * 0.1;
-  const now = hot(b, d, c, v, 0);
+  const engagement = votes + c * 2;
+  const now = hot(b, d, c, 0);
   const max = niceMax(now);
   const X = (h: number) => ml + (h / H) * pw;
   const Y = (s: number) => base - (s / max) * ph;
@@ -355,19 +354,19 @@ export function HotScoreExplorer() {
   const line = (flat: boolean) =>
     Array.from({ length: H * 2 + 1 }, (_, i) => {
       const h = i / 2;
-      return `${i ? 'L' : 'M'}${X(h).toFixed(1)} ${Y(hot(b, d, c, v, h, flat)).toFixed(1)}`;
+      return `${i ? 'L' : 'M'}${X(h).toFixed(1)} ${Y(hot(b, d, c, h, flat)).toFixed(1)}`;
     }).join('');
   const paths = { split: line(false), flat: line(true) };
 
   const same = controversy === 0;
   const y1 = Y(now),
-    y2 = Y(hot(b, d, c, v, 0, true));
+    y2 = Y(hot(b, d, c, 0, true));
   const apart = Math.abs(y1 - y2) >= 16;
   // the blue label sits just above its line at 10 h, where the line has already dropped away to the right
   // (shown only if the green line clears the text's top all the way to its right end, about 56px on)
-  const yFlat10 = Y(hot(b, d, c, v, 10, true));
+  const yFlat10 = Y(hot(b, d, c, 10, true));
   const labelEndH = 10 + 56 / (pw / H);
-  const roomForFlat = yFlat10 - 20 - Y(hot(b, d, c, v, labelEndH)) >= 2;
+  const roomForFlat = yFlat10 - 20 - Y(hot(b, d, c, labelEndH)) >= 2;
 
   const move = (e: PointerEvent<SVGSVGElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -385,18 +384,18 @@ export function HotScoreExplorer() {
       ? null
       : {
           x: X(t),
-          y: Y(hot(b, d, c, v, t)),
+          y: Y(hot(b, d, c, t)),
           body: (
             <>
               <b>{t} h after posting</b>
               <span>
                 <i style={{ background: S1 }} />
-                this post: {hot(b, d, c, v, t).toFixed(1)}
+                this post: {hot(b, d, c, t).toFixed(1)}
               </span>
               {!same && (
                 <span>
                   <i style={{ background: S2 }} />
-                  no split: {hot(b, d, c, v, t, true).toFixed(1)}
+                  no split: {hot(b, d, c, t, true).toFixed(1)}
                 </span>
               )}
             </>
@@ -427,7 +426,6 @@ export function HotScoreExplorer() {
         {slider('Believe votes', b, setB, 40)}
         {slider('Doubt votes', d, setD, 40)}
         {slider('Comments', c, setC, 20)}
-        {slider('Views', v, setV, 500, 10)}
       </div>
       <div className="bp-legend" aria-hidden="true">
         <span>
@@ -487,9 +485,9 @@ export function HotScoreExplorer() {
             <g>
               <line x1={X(t)} x2={X(t)} y1={mt} y2={base} className="cross" />
               {!same && (
-                <circle cx={X(t)} cy={Y(hot(b, d, c, v, t, true))} r={4} fill={S2} stroke="#121214" strokeWidth={2} />
+                <circle cx={X(t)} cy={Y(hot(b, d, c, t, true))} r={4} fill={S2} stroke="#121214" strokeWidth={2} />
               )}
-              <circle cx={X(t)} cy={Y(hot(b, d, c, v, t))} r={4} fill={S1} stroke="#121214" strokeWidth={2} />
+              <circle cx={X(t)} cy={Y(hot(b, d, c, t))} r={4} fill={S1} stroke="#121214" strokeWidth={2} />
             </g>
           )}
         </svg>
@@ -523,8 +521,8 @@ export function HotScoreExplorer() {
             {[0, 6, 12, 24, 48, 72].map((h) => (
               <tr key={h}>
                 <td>{h}</td>
-                <td className="num">{hot(b, d, c, v, h).toFixed(1)}</td>
-                <td className="num">{hot(b, d, c, v, h, true).toFixed(1)}</td>
+                <td className="num">{hot(b, d, c, h).toFixed(1)}</td>
+                <td className="num">{hot(b, d, c, h, true).toFixed(1)}</td>
               </tr>
             ))}
           </tbody>

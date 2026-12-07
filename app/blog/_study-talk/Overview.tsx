@@ -504,14 +504,16 @@ call.state.custom$.subscribe((custom) => {
         repeats posts when new ones arrive. Every 30 seconds the page checks for new posts and offers a &ldquo;new
         confessions&rdquo; banner instead of shuffling the feed under your thumb.
       </p>
-      <p>The Hottest tab ranks posts by a score that is recalculated after every vote, comment and view:</p>
-      <Code file="src/lib/db-utils.ts · updateConfessionHotScore">{`engagement  = votes + 2 × comments + 0.1 × views
+      <p>The Hottest tab ranks posts by a score that is recalculated whenever someone votes or comments:</p>
+      <Code file="src/lib/db-utils.ts · updateConfessionHotScore">{`engagement  = votes + 2 × comments
 controversy = 1 − |believe − doubt| / votes        0 = everyone agrees, 1 = an even split
 hot score   = engagement × (1 + controversy) × e^(−hours since posting / 24)`}</Code>
       <p>
-        So a comment is worth two votes, and ten views are worth one. A post that splits its readers scores up to twice
+        So a comment is worth two votes, and views don&apos;t count. A post that splits its readers scores up to twice
         as much as one with the same engagement where everyone agrees. And the exponential decay leaves a post with 37%
-        of its score after a day and 5% after three, so the tab keeps moving. Try it:
+        of its score after a day and 5% after three. The decay only applies when the score is recalculated, so a post
+        that goes quiet keeps its last score until someone votes or comments again. The explorer shows the score a post
+        would get if it were recalculated at each hour. Try it:
       </p>
       <HotScoreExplorer />
       <p>
@@ -519,7 +521,8 @@ hot score   = engagement × (1 + controversy) × e^(−hours since posting / 24)
         follows. Each tab (Posts, Hottest, Saved, My Posts) kept its own copy of the feed, so you could vote on Posts,
         switch to Hottest before the request finished, and vote again. The server counted one vote; the screen showed
         two. The fix, <code>useVoteState</code>, keeps one vote store shared by every tab plus a set of votes still in
-        flight. A second tap on the same post is ignored until the first settles, and a failed request rolls the count
+        flight. A second tap on the same button of the same post is ignored until the first settles, and a failed
+        request rolls the count
         back.
       </p>
       <p>
@@ -625,8 +628,7 @@ if (description.type === 'offer') {
           confession. Reports land on an admin page.
         </li>
         <li>
-          <strong>Blocks and bans.</strong> An admin can block someone site-wide, in the database and in Stream; a host
-          can ban someone from one room. Both are checked before you join and again by the webhook when you do.
+          <strong>Blocks and bans.</strong> An admin can block someone site-wide; a host can ban someone from one room. Both are checked before you join and again by the webhook when you do.
         </li>
         <li>
           <strong>Limits.</strong> Per-IP rate limits on the busy endpoints, daily posting limits per plan, and
@@ -634,8 +636,9 @@ if (description.type === 'offer') {
         </li>
         <li>
           <strong>Reputation and bots.</strong> Each user has a reputation score built from their activity, the votes
-          their posts get and their report history, and a bot check looks for bursts of activity, repeated content and
-          suspiciously regular timing. Admins see both on a dashboard.
+          their posts get and their report history. A bot check estimates how likely an account is to be automated; so
+          far only two of its checks, on how much an account does and how much engagement it gets, are filled in.
+          Admins see both on a dashboard.
         </li>
       </ul>
 
