@@ -25,10 +25,11 @@ export default function Teardown() {
       <div className="teardown-grid">
         <section className="visual" aria-label="GPU teardown illustration">
           <Captions level={level} />
+          {/* on the caption's row, outside the viewport so its clipping doesn't hide it (phones and tablets only) */}
+          <div className="fov-badge" aria-hidden="true">
+            FOV {LEVELS[level].fov}
+          </div>
           <div className="viewport" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-            <div className="fov-badge" aria-hidden="true">
-              FOV {LEVELS[level].fov}
-            </div>
             {level === 0 && (
               <div className="swipe-hint" aria-hidden="true">
                 Swipe the scene or tap Dissect
