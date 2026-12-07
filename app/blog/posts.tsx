@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { StudyTalkCodebase } from './_study-talk/Codebase';
+import { StudyTalkFeatures } from './_study-talk/Features';
 import { StudyTalkOverview } from './_study-talk/Overview';
 import { StudyTalkSetup } from './_study-talk/Setup';
 import { SERIES } from './_study-talk/ui';
@@ -48,8 +49,21 @@ export const posts: Post[] = [
     body: <StudyTalkCodebase />
   },
   {
+    slug: 'study-talk-features',
+    title: 'Study-Talk, part 3: how each feature works',
+    date: '2025-08-06',
+    summary:
+      'Every Study-Talk feature explained from the code: sign-in, study rooms and the study clock, quiz battles, confessions, Talk, payments, moderation and reputation, step by step and with their edge cases.',
+    thumbnail: {
+      src: '/blog/study-talk.jpg',
+      alt: 'Screenshots of Study-Talk: a quiz question with four answers, a study room on video, and the confessions feed'
+    },
+    unlisted: true,
+    body: <StudyTalkFeatures />
+  },
+  {
     slug: 'study-talk-setup',
-    title: 'Study-Talk, part 3: running it locally',
+    title: 'Study-Talk, part 4: running it locally',
     date: '2025-08-06',
     summary:
       'Every account, environment variable and command needed to run Study-Talk on your own machine, including the webhooks, plus fixes for the problems you are most likely to hit.',

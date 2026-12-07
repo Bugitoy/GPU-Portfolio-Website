@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { LocalSetupDiagram } from './diagrams';
 import { Code, Diagram, Note, SeriesNav, Toc } from './ui';
 
-// Part 3: getting Study-Talk running on your own machine
+// Part 4: getting Study-Talk running on your own machine
 
 export function StudyTalkSetup() {
   return (
@@ -486,8 +486,9 @@ stripe listen --forward-to localhost:8080/api/webhooks/stripe`}</Code>
       <hr />
       <p>
         That is the whole series. To see how the pieces you just started fit together, go back to{' '}
-        <Link href="/blog/study-talk#architecture">the architecture in Part 1</Link>, or to{' '}
-        <Link href="/blog/study-talk-codebase#traces">the request traces in Part 2</Link>.
+        <Link href="/blog/study-talk#architecture">the architecture in Part 1</Link>, to{' '}
+        <Link href="/blog/study-talk-codebase#traces">the request traces in Part 2</Link>, or to{' '}
+        <Link href="/blog/study-talk-features">how each feature works in Part 3</Link>.
       </p>
     </>
   );

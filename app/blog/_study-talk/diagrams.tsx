@@ -411,7 +411,7 @@ export function TalkDiagram() {
   );
 }
 
-/* ---------- Part 3: what runs where ---------- */
+/* ---------- Part 4: what runs where ---------- */
 
 export function LocalSetupDiagram() {
   const id = 'local';
@@ -463,5 +463,35 @@ export function LocalSetupDiagram() {
       <Arrow id={id} d="M688 196H650V222H593" dash />
       <Arrow id={id} d="M688 280H650V242H593" dash />
     </svg>
+  );
+}
+
+/* ---------- Part 3: joining a study room ---------- */
+
+export function JoinRoomDiagram() {
+  return (
+    <Sequence
+      id="join"
+      height={560}
+      title="What happens when you join a study room"
+      desc="The browser asks the API whether you may join, and the API checks MongoDB for a block, a room ban, today's hours and the room's size. If allowed, the browser joins the Stream call. Stream's webhook then tells the API, which checks the block and ban again: if either applies it removes you through Stream, otherwise it marks you present and opens today's study session. Finally the browser updates your streak."
+      lanes={[
+        { x: 110, title: 'BROWSER' },
+        { x: 370, title: 'NEXT.JS API' },
+        { x: 620, title: 'STREAM' },
+        { x: 860, title: 'MONGODB' }
+      ]}
+      msgs={[
+        { from: 0, to: 1, y: 104, label: 'POST /api/room/access-check' },
+        { from: 1, to: 3, y: 150, label: 'blocked? banned here? hours left? room full?' },
+        { from: 1, to: 0, y: 196, label: 'hasAccess: true', dash: true },
+        { from: 0, to: 2, y: 250, label: 'call.join() · camera + mic', acc: true },
+        { from: 2, to: 1, y: 302, label: 'webhook: participant_joined' },
+        { from: 1, to: 3, y: 348, label: 'blocked or banned? (checked again)' },
+        { from: 1, to: 2, y: 396, label: 'if so: remove from call', dash: true },
+        { from: 1, to: 3, y: 444, label: "else: mark present · open today's StudySession" },
+        { from: 0, to: 1, y: 504, label: 'POST /api/user/streak' }
+      ]}
+    />
   );
 }

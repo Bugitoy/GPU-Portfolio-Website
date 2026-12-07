@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
-// building blocks shared by the three Study-Talk posts. The _ prefix keeps this folder out of routing.
+// building blocks shared by the four Study-Talk posts. The _ prefix keeps this folder out of routing.
 
 export const SERIES = [
   { slug: 'study-talk', title: 'The tour and the architecture' },
   { slug: 'study-talk-codebase', title: 'A field guide to the codebase' },
+  { slug: 'study-talk-features', title: 'How each feature works' },
   { slug: 'study-talk-setup', title: 'Running it locally' }
 ] as const;
 
@@ -14,7 +15,7 @@ export type SeriesSlug = (typeof SERIES)[number]['slug'];
 export function SeriesNav({ current }: { current: SeriesSlug }) {
   return (
     <nav className="bp-series" aria-label="Study-Talk series">
-      <p>Study-Talk · a three-part series</p>
+      <p>Study-Talk · a four-part series</p>
       <ol>
         {SERIES.map((s, i) => (
           <li key={s.slug}>
@@ -112,6 +113,15 @@ export function Note({ label, children }: { label?: string; children: ReactNode 
       {label && <span className="k">{label}</span>}
       {children}
     </aside>
+  );
+}
+
+// a link from a feature in Part 1 to its full explanation in Part 3
+export function HowItWorks({ id, label = 'How it works, in full' }: { id: string; label?: string }) {
+  return (
+    <p className="bp-how">
+      <Link href={`/blog/study-talk-features#${id}`}>{label} →</Link>
+    </p>
   );
 }
 

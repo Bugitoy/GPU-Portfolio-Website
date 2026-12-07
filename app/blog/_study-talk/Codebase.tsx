@@ -616,7 +616,7 @@ export function StudyTalkCodebase() {
           <strong>
             <code>npm run db:seed</code> is broken.
           </strong>{' '}
-          It points at a script that doesn&apos;t exist; run the individual seed scripts instead (Part 3).
+          It points at a script that doesn&apos;t exist; run the individual seed scripts instead (Part 4).
         </li>
         <li>
           <strong>Webhook logging.</strong> Set <code>STREAM_WEBHOOK_DEBUG=true</code> to see Stream&apos;s webhook
@@ -688,7 +688,7 @@ export function StudyTalkCodebase() {
       </div>
 
       <hr />
-      <NextPart to="study-talk-setup" />
+      <NextPart to="study-talk-features" />
     </>
   );
 }

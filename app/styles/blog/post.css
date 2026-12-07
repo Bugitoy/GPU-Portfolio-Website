@@ -22,7 +22,8 @@
  *   16. Charts
  *   17. Hot-score explorer
  *   18. Screenshot lightbox
- *   19. Wider screens and phones
+ *   19. "How it works" links
+ *   20. Wider screens and phones
  */
 
 /* 1. Base
@@ -91,14 +92,13 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line); /* the 1px gaps draw the lines between parts */
 }
 .bp-series li {
   margin: 0;
-  border-right: 1px solid var(--line);
-}
-.bp-series li:last-child {
-  border-right: 0;
+  background: var(--panel);
 }
 .bp-series a,
 .bp-series span {
@@ -967,7 +967,28 @@
   }
 }
 
-/* 19. Wider screens and phones
+/* 19. "How it works" links
+   ================================================================================================ */
+.blog-body .bp-incode {
+  font-size: 14px;
+  color: var(--muted);
+}
+.blog-body .bp-how {
+  margin: -4px 0 24px;
+  font:
+    500 13px var(--font-mono),
+    monospace;
+  letter-spacing: 0.04em;
+}
+.blog-body .bp-how a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.blog-body .bp-how a:hover {
+  text-decoration: underline;
+}
+
+/* 20. Wider screens and phones
    ================================================================================================ */
 
 @media (min-width: 1440px) {
@@ -982,13 +1003,6 @@
   }
   .bp-series ol {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .bp-series li {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .bp-series li:last-child {
-    border-bottom: 0;
   }
   .bp-toc ol {
     columns: 1;

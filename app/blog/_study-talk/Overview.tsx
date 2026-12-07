@@ -1,6 +1,6 @@
 import { CommitsChart, HotScoreExplorer } from './charts';
 import { ArchitectureDiagram, QuizSyncDiagram, StudyTimeDiagram, TalkDiagram } from './diagrams';
-import { Code, Diagram, Gallery, NextPart, SeriesNav, Shot, Stats, Toc } from './ui';
+import { Code, Diagram, Gallery, HowItWorks, NextPart, SeriesNav, Shot, Stats, Toc } from './ui';
 
 // Part 1: what Study-Talk is, a tour with screenshots, and how each feature works
 
@@ -17,7 +17,8 @@ export function StudyTalkOverview() {
       </p>
       <p>
         This first part is a tour of what it does, followed by a plain-language look at how each piece works. Part 2
-        maps the codebase folder by folder, and Part 3 walks through running it on your own machine.
+        maps the codebase folder by folder, Part 3 explains every feature in full, straight from the code, and Part 4
+        walks through running it on your own machine.
       </p>
 
       <Stats
@@ -94,6 +95,7 @@ export function StudyTalkOverview() {
           <b>Kinde</b> · sign-in
         </Shot>
       </Gallery>
+      <HowItWorks id="sign-in" label="How signing in works" />
 
       <h3>Study Groups</h3>
       <p>
@@ -137,6 +139,8 @@ export function StudyTalkOverview() {
       >
         <b>leaderboard</b> · hours studied, today or this week
       </Shot>
+      <HowItWorks id="rooms" label="How study rooms work" />
+      <HowItWorks id="study-time" label="How study time, streaks and the leaderboard work" />
 
       <h3>Compete</h3>
       <p>
@@ -189,6 +193,7 @@ export function StudyTalkOverview() {
           <b>room/[id]</b> · results
         </Shot>
       </Gallery>
+      <HowItWorks id="quiz" label="How quiz battles work" />
 
       <h3>Confessions</h3>
       <p>
@@ -222,6 +227,8 @@ export function StudyTalkOverview() {
           <b>universities</b> · about 14,000, worldwide
         </Shot>
       </Gallery>
+      <HowItWorks id="confessions" label="How confessions and votes work" />
+      <HowItWorks id="universities" label="How the universities tab works" />
 
       <h3>Talk</h3>
       <p>
@@ -235,6 +242,7 @@ export function StudyTalkOverview() {
       >
         <b>/meetups/talk</b> · waiting for a stranger
       </Shot>
+      <HowItWorks id="talk" label="How Talk works" />
 
       <h3>Plans</h3>
       <p>Every feature works on the free plan, within daily limits. Plus raises them and Premium removes them.</p>
@@ -291,6 +299,7 @@ export function StudyTalkOverview() {
       <Shot name="pricing" alt="The pricing page with Free, Plus and Premium cards and a monthly or annual toggle">
         <b>/pricing</b> · three plans, monthly or yearly
       </Shot>
+      <HowItWorks id="plans" label="How plans, limits and payments work" />
 
       <h2 id="architecture">The architecture in one picture</h2>
       <p>
@@ -641,6 +650,9 @@ if (description.type === 'offer') {
           Admins see both on a dashboard.
         </li>
       </ul>
+      <HowItWorks id="moderation" label="How reports, blocks and bans work" />
+      <HowItWorks id="reputation" label="How reputation and the bot check work" />
+      <HowItWorks id="limits" label="How rate limits and input cleaning work" />
 
       <h2 id="timeline">How it came together</h2>
       <p>
