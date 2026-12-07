@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { highlightPython } from '../highlight';
 
 // building blocks shared by the four Study-Talk posts. The _ prefix keeps this folder out of routing.
 
@@ -125,12 +126,13 @@ export function HowItWorks({ id, label = 'How it works, in full' }: { id: string
   );
 }
 
-export function Code({ file, children }: { file?: string; children: string }) {
+// `lang="python"` colours the code (see app/blog/highlight.tsx); without it the block is plain
+export function Code({ file, lang, children }: { file?: string; lang?: 'python'; children: string }) {
   return (
     <div className="bp-code">
       {file && <span>{file}</span>}
-      <pre>
-        <code>{children}</code>
+      <pre className={lang ? 'hl' : undefined}>
+        <code>{lang === 'python' ? highlightPython(children) : children}</code>
       </pre>
     </div>
   );

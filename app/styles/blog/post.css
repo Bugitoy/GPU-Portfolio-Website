@@ -293,6 +293,39 @@
   font-size: 13px;
   line-height: 1.6;
 }
+/* syntax colours for highlighted blocks (app/blog/highlight.tsx); unmarked code stays the base ink */
+.hl code {
+  color: #d6d6d0;
+}
+.hl .hl-c {
+  color: #74747a;
+  font-style: italic;
+}
+.hl .hl-k {
+  color: var(--accent);
+}
+.hl .hl-s {
+  color: #e8c27a;
+}
+.hl .hl-n {
+  color: #f0956a;
+}
+.hl .hl-f {
+  color: #7fb8f5;
+}
+.hl .hl-t {
+  color: #5fd0c0;
+}
+.hl .hl-b {
+  color: #c49cf5;
+}
+.hl .hl-v {
+  color: #ef8fb5;
+  font-style: italic;
+}
+.hl .hl-p {
+  color: #d6d6d0;
+}
 
 /* 9. Tables
    ================================================================================================ */
