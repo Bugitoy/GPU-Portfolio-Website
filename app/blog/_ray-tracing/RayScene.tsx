@@ -68,21 +68,23 @@ const cellCorners = (x: number, y: number): V3[] => {
   return [planeAt(u0, v0), planeAt(u1, v0), planeAt(u1, v1), planeAt(u0, v1)];
 };
 
-type View = { yaw: number; pitch: number };
-const START: View = { yaw: 0.78, pitch: 0.34 };
+type View = { yaw: number; pitch: number; dist: number; target: V3 };
 const TARGET: V3 = [0.5, -0.1, -1.4];
-const DIST = 12.5;
+const START: View = { yaw: 0.78, pitch: 0.34, dist: 12.5, target: TARGET };
+const MAX_PAN = 6; // how far the point the view orbits may wander from the scene, on each axis
+const MIN_DIST = 3.5; // closest zoom: just outside the blue sphere, seen from the target
+const MAX_DIST = 26;
 
 type Pt = [x: number, y: number, depth: number];
 
 function projector(view: View, w: number, h: number) {
   const cp = Math.cos(view.pitch);
-  const eye = add(TARGET, [
-    DIST * cp * Math.sin(view.yaw),
-    DIST * Math.sin(view.pitch),
-    DIST * cp * Math.cos(view.yaw)
+  const eye = add(view.target, [
+    view.dist * cp * Math.sin(view.yaw),
+    view.dist * Math.sin(view.pitch),
+    view.dist * cp * Math.cos(view.yaw)
   ]);
-  const f = normalize(sub(TARGET, eye));
+  const f = normalize(sub(view.target, eye));
   const r = normalize(cross(f, [0, 1, 0]));
   const u = cross(r, f);
   const F = Math.min(w * (w < 560 ? 1.1 : 0.95), h * 1.75); // focal length in pixels
@@ -91,7 +93,7 @@ function projector(view: View, w: number, h: number) {
     const z = Math.max(dot(d, f), 0.05);
     return [w / 2 + (dot(d, r) / z) * F, h / 2 - (dot(d, u) / z) * F, z];
   };
-  return { P, F, eye };
+  return { P, F, eye, r, u };
 }
 
 const STYLES: Record<string, [stroke: string, width: number]> = {
@@ -285,7 +287,10 @@ export function RayScene() {
   const playingRef = useRef(false);
   const dirty = useRef(true);
   const kick = useRef<() => void>(() => {});
-  const drag = useRef<{ x: number; y: number } | null>(null);
+  const drag = useRef<{ x: number; y: number; pan: boolean } | null>(null);
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ gap: number; x: number; y: number } | null>(null); // the two fingers at the last move
+  const zoomRef = useRef<(factor: number) => void>(() => {});
   const [count, setCount] = useState(0);
   const [playing, setPlaying] = useState(false);
 
@@ -369,7 +374,16 @@ export function RayScene() {
       kick.current();
     });
     io.observe(wrap);
+    // Ctrl + wheel zooms (a trackpad pinch arrives as one too); a plain wheel keeps scrolling the page. Added by hand
+    // because React's wheel listener is passive and can't stop the browser zooming the whole page.
+    const wheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      zoomRef.current(Math.exp(e.deltaY * 0.0025));
+    };
+    canvas.addEventListener('wheel', wheel, { passive: false });
     return () => {
+      canvas.removeEventListener('wheel', wheel);
       ro.disconnect();
       io.disconnect();
       cancelAnimationFrame(raf);
@@ -383,23 +397,77 @@ export function RayScene() {
     dirty.current = true;
     kick.current();
   };
+  // factor < 1 moves closer
+  const zoom = (factor: number) => {
+    view.current.dist = Math.max(MIN_DIST, Math.min(MAX_DIST, view.current.dist * factor));
+    dirty.current = true;
+    kick.current();
+  };
+  zoomRef.current = zoom;
+  // slides the view sideways and up or down by a screen distance in CSS pixels, so the scene follows the pointer
+  const pan = (dx: number, dy: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const { F, r, u } = projector(view.current, canvas.clientWidth, canvas.clientHeight);
+    const k = view.current.dist / F; // world units per pixel at the point the view orbits
+    const moved = add(view.current.target, add(scale(r, -dx * k), scale(u, dy * k)));
+    const clamp = (i: number) => Math.max(TARGET[i] - MAX_PAN, Math.min(TARGET[i] + MAX_PAN, moved[i]));
+    view.current.target = [clamp(0), clamp(1), clamp(2)];
+    dirty.current = true;
+    kick.current();
+  };
+
+  // One pointer orbits, or pans with Shift held or the right or middle mouse button. Two fingers on a touch screen
+  // pinch to zoom and drag together to pan.
+  const twoFingers = () => {
+    const [a, b] = [...pointers.current.values()];
+    return { gap: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  };
   const onDown = (e: PointerEvent<HTMLCanvasElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { x: e.clientX, y: e.clientY };
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    drag.current = { x: e.clientX, y: e.clientY, pan: e.shiftKey || e.button === 1 || e.button === 2 };
+    pinch.current = pointers.current.size === 2 ? twoFingers() : null;
   };
   const onMove = (e: PointerEvent<HTMLCanvasElement>) => {
+    if (!pointers.current.has(e.pointerId)) return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.current.size === 2) {
+      const now = twoFingers();
+      const last = pinch.current;
+      if (last && now.gap > 0) {
+        zoom(last.gap / now.gap);
+        pan(now.x - last.x, now.y - last.y);
+      }
+      pinch.current = now;
+      return;
+    }
     if (!drag.current) return;
-    turn(-(e.clientX - drag.current.x) * 0.006, (e.clientY - drag.current.y) * 0.005);
-    drag.current = { x: e.clientX, y: e.clientY };
+    const dx = e.clientX - drag.current.x;
+    const dy = e.clientY - drag.current.y;
+    if (drag.current.pan) pan(dx, dy);
+    else turn(-dx * 0.006, dy * 0.005);
+    drag.current = { ...drag.current, x: e.clientX, y: e.clientY };
   };
-  const onUp = () => {
-    drag.current = null;
+  const onUp = (e: PointerEvent<HTMLCanvasElement>) => {
+    pointers.current.delete(e.pointerId);
+    pinch.current = null;
+    // after a pinch, the finger left on the screen carries on orbiting from where it is
+    const rest = [...pointers.current.values()][0];
+    drag.current = rest ? { ...rest, pan: false } : null;
   };
   const onKey = (e: KeyboardEvent<HTMLCanvasElement>) => {
+    if (e.key === '+' || e.key === '=' || e.key === '-' || e.key === '_') {
+      e.preventDefault();
+      zoom(e.key === '+' || e.key === '=' ? 0.85 : 1 / 0.85);
+      return;
+    }
     const d = { ArrowLeft: [0.1, 0], ArrowRight: [-0.1, 0], ArrowUp: [0, 0.08], ArrowDown: [0, -0.08] }[e.key];
     if (!d) return;
     e.preventDefault();
-    turn(d[0], d[1]);
+    // Shift + arrows pan; the arrow says which way the scene moves
+    if (e.shiftKey) pan(-Math.sign(d[0]) * 30, -Math.sign(d[1]) * 30);
+    else turn(d[0], d[1]);
   };
 
   const toggle = () => {
@@ -436,12 +504,13 @@ export function RayScene() {
           ref={canvasRef}
           tabIndex={0}
           role="img"
-          aria-label="A 3D view of the scene: a camera at (0, 0, 3) looking at a small magenta sphere at the origin and a larger blue sphere behind it. Rays leave the camera through each cell of a 32 by 18 image plane; rays that hit a sphere stop at it and colour their cell, rays that miss fly on and leave their cell black. Drag or use the arrow keys to orbit."
+          aria-label="A 3D view of the scene: a camera at (0, 0, 3) looking at a small magenta sphere at the origin and a larger blue sphere behind it. Rays leave the camera through each cell of a 32 by 18 image plane; rays that hit a sphere stop at it and colour their cell, rays that miss fly on and leave their cell black. Drag or use the arrow keys to orbit; Shift and drag, right-drag, drag with two fingers or Shift and the arrow keys to pan; pinch, Ctrl and scroll, or the plus and minus keys to zoom."
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
           onPointerCancel={onUp}
           onKeyDown={onKey}
+          onContextMenu={(e) => e.preventDefault()}
         />
       </div>
       <div className="rt-bar">
@@ -454,6 +523,12 @@ export function RayScene() {
           </button>
           <button type="button" onClick={restart}>
             Restart
+          </button>
+          <button type="button" onClick={() => zoom(0.8)} aria-label="Zoom in">
+            +
+          </button>
+          <button type="button" onClick={() => zoom(1 / 0.8)} aria-label="Zoom out">
+            −
           </button>
           <button type="button" onClick={reset}>
             Reset view
@@ -483,9 +558,13 @@ export function RayScene() {
         </p>
       </div>
       <figcaption>
-        <b>Drag to orbit.</b> The camera fires one ray through each cell of a 32 × 18 image. A ray that hits a sphere
-        stops there and its cell takes the sphere&apos;s shaded colour; a ray that misses flies on and leaves its cell
-        black. The grid underneath is only there to show depth.
+        <b>
+          Drag to orbit; Shift + drag, right-drag or two fingers to pan; pinch, Ctrl + scroll or the + and − buttons to
+          zoom.
+        </b>{' '}
+        The camera fires one ray through each cell of a 32 × 18 image. A ray that hits a sphere stops there and its cell
+        takes the sphere&apos;s shaded colour; a ray that misses flies on and leaves its cell black. The grid underneath
+        is only there to show depth.
       </figcaption>
     </figure>
   );
