@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { CudaPost } from './_cuda/Cuda';
 import { GptPost } from './_gpt/Gpt';
 import { PytorchTutorialPost } from './_pytorch/PytorchTutorial';
 import { RayTracingPost } from './_ray-tracing/RayTracing';
@@ -24,6 +25,19 @@ export type Post = {
 // To publish a post, add an entry here, newest first. A series is listed once: its first part carries `series`,
 // and the later parts are `unlisted`.
 export const posts: Post[] = [
+  {
+    slug: 'cuda',
+    title: 'How CUDA works, through the NVIDIA course behind my certificate',
+    date: '2026-12-09',
+    summary:
+      'How CUDA runs C++ on a GPU, following NVIDIA’s course from parallel algorithms to streams, kernels, atomics and shared memory, with every example re-run and timed on my laptop’s RTX 5070 Ti, and the Maxwell’s equations simulator I wrote for the certificate.',
+    thumbnail: {
+      src: '/blog/cuda.jpg',
+      card: '/blog/cuda-card.jpg',
+      alt: 'A heat map of a plate warming from its top and bottom edges, divided into blocks of threads, beside the title How CUDA works'
+    },
+    body: <CudaPost />
+  },
   {
     slug: 'ray-tracing',
     title: 'How ray tracing works, through a ray tracer I built in C++',

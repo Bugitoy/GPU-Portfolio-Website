@@ -74,3 +74,65 @@ export function highlightPython(code: string): ReactNode[] {
   if (plain) out.push(plain);
   return out;
 }
+
+// The same idea for C++ and CUDA C++: comments, strings, #include lines, numbers (1.3f, 1 << 28), keywords, types
+// (the built-in ones, anything ending in _t, and Capitalized names), function names before ( or <<<, and CUDA's own
+// words (__global__, threadIdx, __syncthreads) in their own colour.
+
+const CPP_KEYWORDS = new Set(
+  'auto break case class const constexpr continue default delete do else enum extern for if inline namespace new operator private public return sizeof static static_cast reinterpret_cast struct switch template typename using while'.split(
+    ' '
+  )
+);
+const CPP_CONSTANTS = new Set(['true', 'false', 'nullptr']);
+const CPP_TYPES = new Set('void bool char int float double long short unsigned signed size_t'.split(' '));
+const CUDA_WORDS = new Set(
+  '__global__ __device__ __host__ __shared__ __syncthreads threadIdx blockIdx blockDim gridDim'.split(' ')
+);
+
+const CPP_TOKEN =
+  /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\.|[^"\\n])*"|'(?:\.|[^'\\n])*')|(#\s*[a-z]+)|([A-Za-z_]\w*)|(\d+(?:\.\d*)?(?:[eE][+-]?\d+)?[fFuUlL]*(?![\w])|\.\d+[fF]?)|(\s+|.)/gy;
+
+export function highlightCpp(code: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  let plain = '';
+  const push = (kind: Kind, text: string) => {
+    if (plain) out.push(plain);
+    plain = '';
+    out.push(
+      <span key={out.length} className={`hl-${kind}`}>
+        {text}
+      </span>
+    );
+  };
+
+  CPP_TOKEN.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = CPP_TOKEN.exec(code))) {
+    const [tok, comment, string, directive, word, number] = m;
+    if (comment) push('c', comment);
+    else if (string) push('s', string);
+    else if (directive) {
+      push('k', directive);
+      // the <header> of an #include reads as a string
+      const header = code.slice(CPP_TOKEN.lastIndex).match(/^(\s*)(<[^>\n]*>)/);
+      if (header) {
+        plain += header[1];
+        push('s', header[2]);
+        CPP_TOKEN.lastIndex += header[0].length;
+      }
+    } else if (word) {
+      const after = code.slice(CPP_TOKEN.lastIndex).match(/^\s*(<<<|.)/)?.[1];
+      if (CUDA_WORDS.has(word)) push('b', word);
+      else if (CPP_KEYWORDS.has(word)) push('k', word);
+      else if (CPP_CONSTANTS.has(word)) push('n', word);
+      else if (CPP_TYPES.has(word) || /_t$/.test(word)) push('t', word);
+      else if (after === '(' || after === '<<<') push('f', word);
+      else if (/^[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*$/.test(word)) push('t', word);
+      else plain += word;
+    } else if (number) push('n', number);
+    else plain += tok;
+  }
+  if (plain) out.push(plain);
+  return out;
+}

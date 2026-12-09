@@ -1,0 +1,715 @@
+/**
+ * Blog · the CUDA post (app/blog/_cuda)
+ *
+ * The copy race, the heat simulation, the fusion counter, the kernel ladder, the thread grid, the streams timeline,
+ * the race, the histogram lab and the block reduction. Scoped to .blog-body; the palette comes from blog.css,
+ * post.css and ray-tracing.css, and the buttons and labels from ray-tracing.css and gpt.css.
+ *
+ * Contents
+ *   1. Shared pieces: toolbars, sliders, readouts, captions
+ *   2. Heat simulation
+ *   3. Fusion counter
+ *   4. Kernel ladder
+ *   5. Thread grid
+ *   6. Streams timeline
+ *   7. Race
+ *   8. Histogram lab
+ *   9. Block reduction
+ *   10. Phones
+ */
+
+/* 1. Shared pieces
+   ================================================================================================ */
+.blog-body .rt-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  border-color: var(--line);
+}
+.cu-heat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 0 14px;
+}
+.blog-body .cu-steps {
+  margin-left: auto;
+  font:
+    400 12px var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.cu-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 0;
+  font:
+    400 12px var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.cu-range span {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.cu-range input {
+  flex: 1 1 auto;
+  min-width: 80px;
+  accent-color: var(--accent);
+}
+.cu-range output {
+  min-width: 60px;
+  color: var(--ink);
+}
+.blog-body .cu-read {
+  margin: 12px 0 0;
+  font:
+    400 13px/1.6 var(--font-mono),
+    monospace;
+  color: #dcdcd7;
+}
+.cu-read b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.blog-body .cu-read code,
+.blog-body .cu-note code {
+  font-size: 12px;
+}
+.blog-body .cu-note {
+  margin: 0;
+  font:
+    400 13px/1.6 var(--font-mono),
+    monospace;
+  color: #dcdcd7;
+}
+.blog-body .warn {
+  color: #f0956a;
+}
+.cu-heat figcaption,
+.cu-fuse figcaption,
+.cu-race figcaption {
+  margin-top: 12px;
+  font:
+    400 12px/1.55 var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.cu-heat figcaption b,
+.cu-fuse figcaption b,
+.cu-race figcaption b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.cu-copy svg {
+  cursor: ew-resize;
+}
+.cu-dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  margin: 0;
+  font:
+    400 12px/1.4 var(--font-mono),
+    monospace;
+}
+.cu-dl dt {
+  color: var(--muted);
+}
+.cu-dl dd {
+  margin: 0;
+  color: var(--ink);
+  text-align: right;
+}
+.cu-dl dd.acc {
+  color: var(--accent);
+}
+
+/* 2. Heat simulation
+   ================================================================================================ */
+.cu-heat-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.cu-heat-canvas {
+  position: relative;
+  border: 1px solid var(--line);
+  line-height: 0;
+  overflow: hidden;
+}
+.cu-heat-canvas canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 128 / 80;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+.cu-heat-canvas canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.cu-heat-block {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed rgba(242, 242, 238, 0.55);
+  border-bottom: 1px dashed rgba(242, 242, 238, 0.55);
+  background: rgba(242, 242, 238, 0.06);
+  pointer-events: none;
+}
+.cu-heat-cell {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.cu-heat-cell.me {
+  outline: 2px solid var(--accent);
+}
+.cu-heat-cell.nb {
+  outline: 1px solid #f2f2ee;
+}
+.cu-heat-read .gp-label:first-child {
+  margin-top: 0;
+}
+
+/* 3. Fusion counter
+   ================================================================================================ */
+.cu-fuse-rows {
+  display: grid;
+  grid-template-columns: 76px repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  font:
+    400 13px var(--font-mono),
+    monospace;
+}
+.cu-fuse-rows .k {
+  align-self: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.cu-fuse-rows .cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--ink);
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.cu-fuse-rows .cell.r {
+  border-color: var(--s2);
+  background: rgba(51, 140, 237, 0.18);
+}
+.cu-fuse-rows .cell.w {
+  border-color: var(--s3);
+  background: rgba(231, 102, 36, 0.2);
+}
+.cu-fuse-rows .cell.empty {
+  color: var(--muted);
+}
+.cu-fuse-rows .cell.ghost {
+  border-style: dashed;
+  background: transparent;
+  color: var(--accent);
+}
+.cu-counters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 12px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.cu-counters div {
+  padding: 10px 12px;
+  background: var(--panel2);
+}
+.cu-counters b {
+  display: block;
+  font:
+    600 28px/1 var(--font-barlow),
+    sans-serif;
+  color: var(--ink);
+}
+.cu-counters span {
+  display: block;
+  margin-top: 4px;
+  font:
+    400 11px/1.4 var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+
+/* 4. Kernel ladder
+   ================================================================================================ */
+.cu-ladder-axis {
+  position: relative;
+  height: 18px;
+  margin-left: 170px;
+  font:
+    400 11px var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.cu-ladder-axis span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.blog-body .cu-ladder-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.blog-body .cu-ladder-rows li {
+  margin: 0;
+}
+.cu-ladder-rows button,
+.cu-hist-bars button {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #dcdcd7;
+  font:
+    400 12px var(--font-mono),
+    monospace;
+  text-align: left;
+  cursor: pointer;
+}
+.cu-ladder-rows button:hover .lbl,
+.cu-ladder-rows button:focus-visible .lbl,
+.cu-hist-bars button:hover .lbl,
+.cu-hist-bars button:focus-visible .lbl {
+  color: var(--ink);
+}
+.cu-ladder-rows button:focus-visible,
+.cu-hist-bars button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+.cu-ladder-rows button[aria-pressed='true'] .lbl,
+.cu-hist-bars button[aria-pressed='true'] .lbl {
+  color: var(--accent);
+}
+.cu-ladder-rows .lbl,
+.cu-hist-bars .lbl {
+  padding-right: 10px;
+}
+.cu-ladder-rows .track,
+.cu-hist-bars .track {
+  position: relative;
+  height: 20px;
+}
+.cu-ladder-rows .track i {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 1px;
+  background: #232327;
+}
+.cu-ladder-rows .bar,
+.cu-hist-bars .bar {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  background: #5a5a60;
+}
+.cu-ladder-rows .bar.cpu {
+  background: var(--s2);
+}
+.cu-ladder-rows .bar.many,
+.cu-hist-bars .bar {
+  background: var(--s1);
+}
+.cu-ladder-rows button[aria-pressed='true'] .bar,
+.cu-hist-bars button[aria-pressed='true'] .bar {
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.cu-ladder-rows .val {
+  position: absolute;
+  top: 2px;
+  margin-left: 6px;
+  color: #dcdcd7;
+  white-space: nowrap;
+}
+.cu-ladder-rows .val.in {
+  margin-left: -6px;
+  transform: translateX(-100%);
+  color: var(--ink);
+}
+.cu-ladder-read {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.blog-body .cu-ladder-read code {
+  display: block;
+  overflow-x: auto;
+  white-space: pre;
+  font-size: 12px;
+}
+.blog-body .cu-ladder-read p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 5. Thread grid
+   ================================================================================================ */
+.cu-tg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-bottom: 12px;
+}
+.cu-tg-controls .cu-range {
+  flex: 1 1 220px;
+  margin: 0;
+}
+.blog-body .cu-tg-launch {
+  display: block;
+  overflow-x: auto;
+  white-space: pre;
+  font-size: 12px;
+}
+.cu-tg-launch span {
+  color: #74747a;
+}
+.cu-tg-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cu-tg-block {
+  padding: 6px;
+  border: 1px solid;
+  background: var(--panel2);
+}
+.cu-tg-block .k {
+  display: block;
+  margin-bottom: 4px;
+  font:
+    400 11px var(--font-mono),
+    monospace;
+}
+.cu-tg-block .ts {
+  display: flex;
+  gap: 3px;
+}
+.cu-tg-block .t {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  background: #0f0f11;
+  color: #dcdcd7;
+  font:
+    400 12px var(--font-mono),
+    monospace;
+  cursor: pointer;
+}
+.cu-tg-block .t:hover,
+.cu-tg-block .t:focus-visible {
+  border-color: var(--accent);
+  outline: 0;
+}
+.cu-tg-block .t.idle {
+  color: #5a5a60;
+  border-style: dashed;
+}
+.cu-tg-block .t.on {
+  color: #0b0b0c;
+  font-weight: 600;
+}
+.cu-tg-data {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.cu-tg-data .e {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--edge);
+  background: var(--panel2);
+  color: #dcdcd7;
+  font:
+    400 11px var(--font-mono),
+    monospace;
+}
+.cu-tg-data .e.on {
+  color: #0b0b0c;
+  font-weight: 600;
+}
+.cu-tg-data .e.lost {
+  border: 1px dashed #f0956a;
+  color: #f0956a;
+}
+
+/* 6. Streams timeline
+   ================================================================================================ */
+.cu-tl-seg rect {
+  fill: #5a5a60;
+}
+.cu-tl-seg.cpu rect {
+  fill: var(--s2);
+}
+.cu-tl-seg.copy rect {
+  fill: var(--s3);
+}
+.cu-tl-seg.gpu rect {
+  fill: var(--s1);
+}
+.cu-tl-seg.small rect {
+  fill: #c49cf5;
+}
+.cu-tl-seg text {
+  font:
+    400 11px var(--font-mono),
+    monospace;
+  fill: #0b0b0c;
+  pointer-events: none;
+}
+.cu-tl-end {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+/* 7. Race
+   ================================================================================================ */
+.cu-race-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 140px;
+  gap: 12px;
+}
+.cu-race-thread,
+.cu-race-mem {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+}
+.cu-race-thread .gp-label,
+.cu-race-mem .gp-label {
+  margin-top: 0;
+}
+.blog-body .cu-race-thread ol {
+  margin: 0 0 8px;
+  padding-left: 22px;
+}
+.blog-body .cu-race-thread li {
+  margin: 0 0 4px;
+  color: var(--muted);
+}
+.cu-race-thread li.done code {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+.cu-race-thread li.next code {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.blog-body .cu-reg {
+  margin: 0 0 8px;
+  font:
+    400 12px var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.cu-reg b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.cu-race-mem {
+  display: flex;
+  flex-direction: column;
+}
+.cu-race-mem b {
+  margin: auto 0;
+  font:
+    600 56px/1 var(--font-barlow),
+    sans-serif;
+  color: var(--accent);
+  text-align: center;
+}
+.blog-body .cu-race-log {
+  min-height: 20px;
+  margin: 12px 0 0;
+  padding-left: 22px;
+  font:
+    400 12px/1.5 var(--font-mono),
+    monospace;
+  color: #dcdcd7;
+}
+.blog-body .cu-race-log li {
+  margin: 0;
+}
+.cu-race-log b {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* 8. Histogram lab
+   ================================================================================================ */
+.cu-hist-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.cu-hist-bars button {
+  grid-template-columns: 200px minmax(0, 1fr);
+}
+.blog-body .cu-hist-bars {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.blog-body .cu-hist-bars li {
+  margin: 0 0 4px;
+}
+.cu-hist-bars .val {
+  position: absolute;
+  top: 2px;
+  margin-left: 6px;
+  color: #dcdcd7;
+  white-space: nowrap;
+}
+.cu-hist-read {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.cu-hist-read .gp-label {
+  margin-top: 0;
+}
+.blog-body .cu-hist-read p {
+  margin: 0 0 10px;
+}
+.blog-body .cu-hist-read .bp-code {
+  margin: 0 0 10px;
+}
+.blog-body .cu-hist-read .bp-code pre {
+  font-size: 12px;
+}
+.cu-hist-out {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  height: 170px;
+}
+.cu-hist-out .col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+}
+.cu-hist-out .b {
+  width: 100%;
+  background: var(--s3);
+}
+.cu-hist-out .n,
+.cu-hist-out .l {
+  font:
+    400 11px var(--font-mono),
+    monospace;
+  white-space: nowrap;
+}
+.cu-hist-out .n {
+  margin-bottom: 4px;
+  color: #dcdcd7;
+}
+.cu-hist-out .l {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+/* 9. Block reduction
+   ================================================================================================ */
+.cu-red-t {
+  font:
+    400 12px var(--font-mono),
+    monospace;
+  fill: var(--muted);
+}
+.cu-red-t.on {
+  fill: var(--accent);
+}
+.cu-red-reg {
+  fill: #0f0f11;
+  stroke: var(--edge);
+}
+.cu-red-sh {
+  fill: var(--panel2);
+  stroke: var(--edge);
+}
+.cu-red-sh.empty {
+  stroke-dasharray: 3 3;
+}
+.cu-red-sh.stale {
+  opacity: 0.45;
+}
+.cu-red-sh.on {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.bp-chart .vl.stale {
+  fill: #5a5a60;
+}
+.cu-red-sync {
+  stroke: #f0956a;
+  stroke-dasharray: 6 4;
+}
+
+/* 10. Phones
+   ================================================================================================ */
+@media (max-width: 760px) {
+  .cu-heat-grid,
+  .cu-hist-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cu-race-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .cu-race-mem {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .cu-ladder-axis {
+    margin-left: 0;
+  }
+  .cu-ladder-rows button,
+  .cu-hist-bars button {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 4px 0;
+  }
+  .cu-counters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cu-fuse-rows {
+    grid-template-columns: 56px repeat(6, minmax(0, 1fr));
+  }
+  .blog-body .cu-steps {
+    margin-left: 0;
+  }
+}
