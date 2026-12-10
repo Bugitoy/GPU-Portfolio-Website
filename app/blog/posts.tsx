@@ -5,6 +5,7 @@ import { NvidiaDataCenter } from './_nvidia/DataCenter';
 import { NvidiaGpus } from './_nvidia/EveryGpu';
 import { NvidiaHub } from './_nvidia/Hub';
 import { NvidiaModels } from './_nvidia/Models';
+import { NvidiaPhysicalAi } from './_nvidia/PhysicalAi';
 import { NV_SERIES } from './_nvidia/series';
 import { NvidiaSoftware } from './_nvidia/Software';
 import { PytorchTutorialPost } from './_pytorch/PytorchTutorial';
@@ -81,6 +82,15 @@ export const posts: Post[] = [
       'NVIDIA’s Nemotron models from 8B to 550B parameters, how a hybrid Mamba-Transformer mixture of experts works, how open each family of open models really is, the agent stack around OpenClaw, and the Hugging Face deal.',
     unlisted: true,
     body: <NvidiaModels />
+  },
+  {
+    slug: 'nvidia-physical-ai',
+    title: 'NVIDIA, part 6: physical AI and OpenUSD',
+    date: '2026-12-10',
+    summary:
+      'How OpenUSD builds a scene from layers, with a demo, Omniverse digital twins, Cosmos world models, the Isaac and GR00T robot stack against other simulators, self-driving with DRIVE and Alpamayo, and Earth-2.',
+    unlisted: true,
+    body: <NvidiaPhysicalAi />
   },
   {
     slug: 'cuda',
