@@ -1,0 +1,1638 @@
+/**
+ * Blog · the NVIDIA series (app/blog/_nvidia)
+ *
+ * The GPU lab (filters, atlas, explorer, detail card), the comparison, the architecture strip, the stack, timelines,
+ * tables, the charts and demos, and the series' smaller pieces. Scoped to .blog-body; the palette comes from blog.css
+ * and post.css, buttons and toggles from ray-tracing.css (.rt-btn) and gpt.css (.gp-seg), readouts from cuda.css.
+ *
+ * Blocks that are also .bp-wide set only their top and bottom margins: .bp-wide (post.css) centres them with a
+ * negative margin-left, and a `margin` shorthand here, which loads later at the same specificity, would undo it.
+ *
+ * Contents
+ *   1. Small shared pieces
+ *   2. Series navigation and part cards
+ *   3. GPU lab: filters
+ *   4. GPU lab: atlas
+ *   5. GPU lab: explorer and detail card
+ *   6. Comparison
+ *   7. Architecture strip
+ *   8. Stack, timelines, tables, terms
+ *   9. Revenue chart
+ *   10. Bar charts
+ *   11. Rack explorer
+ *   12. Mixture-of-experts demo
+ *   13. OpenUSD layers demo
+ *   14. DLSS pixels demo
+ *   15. Three computers
+ *   16. Phones and narrow screens
+ */
+
+/* 1. Small shared pieces
+   ================================================================================================ */
+.blog-body .nv-dim {
+  color: var(--muted);
+}
+.blog-body .nv-small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.nv-wait,
+.nv-none {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+  font:
+    400 13px var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.nv-lab.nv-wait {
+  min-height: 1180px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.nv-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    400 11px var(--font-mono),
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.nv-field select,
+.nv-field input {
+  min-height: 34px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--panel2);
+  color: var(--ink);
+  font:
+    400 13px var(--font-mono),
+    monospace;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.nv-field select:focus-visible,
+.nv-field input:focus-visible {
+  outline: 0;
+  border-color: var(--accent);
+}
+.nv-field input[aria-invalid='true'] {
+  border-color: #eb6263;
+}
+.blog-body .nv-deeper {
+  margin: 8px 0 28px;
+  padding: 12px 16px;
+  border-left: 2px solid var(--accent);
+  background: var(--panel);
+}
+.nv-deeper p {
+  margin: 0 0 6px;
+  font:
+    400 11px var(--font-mono),
+    monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.blog-body .nv-deeper ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+}
+.nv-deeper li {
+  margin-bottom: 4px;
+}
+.nv-deeper span {
+  color: var(--muted);
+}
+.blog-body .nv-next {
+  margin-top: 40px;
+}
+/* text for screen readers only */
+.nv-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+/* a ring instead of a dot marks laptop and mobile GPUs */
+.nv-legend i.ring,
+.nv-rows i.ring,
+.nv-kick i.ring {
+  background: none !important;
+  box-shadow: inset 0 0 0 1.5px var(--muted);
+}
+
+/* 2. Series navigation and part cards
+   ================================================================================================ */
+.nv-series ol {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.blog-body .nv-parts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 0;
+  margin-bottom: 32px;
+  padding: 0;
+  list-style: none;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.nv-parts li {
+  margin: 0;
+  background: var(--panel);
+}
+.nv-parts a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  text-decoration: none;
+  color: #dcdcd7;
+}
+.nv-parts a:hover {
+  background: var(--panel2);
+}
+.nv-parts small {
+  font:
+    400 11px var(--font-mono),
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.nv-parts b {
+  font:
+    600 20px/1.15 var(--font-barlow),
+    sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.nv-parts span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* 3. GPU lab: filters
+   ================================================================================================ */
+.blog-body .nv-lab {
+  margin-top: 28px;
+  margin-bottom: 16px;
+}
+.nv-filters {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.nv-chips button {
+  min-height: 30px;
+}
+.nv-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+.nv-search {
+  flex: 1 1 260px;
+}
+.nv-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* 4. GPU lab: atlas
+   ================================================================================================ */
+.blog-body .nv-atlas {
+  margin: 0 0 12px;
+}
+.nv-atlas-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.nv-atlas-head .bc-sub {
+  margin-bottom: 10px;
+}
+.blog-body .nv-legend {
+  padding: 0;
+  list-style: none;
+}
+.nv-legend li {
+  margin: 0;
+}
+.nv-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.nv-atlas-plot {
+  position: relative;
+}
+.nv-atlas-plot svg {
+  cursor: crosshair;
+}
+.nv-dots .f {
+  stroke: var(--panel);
+  stroke-width: 1;
+}
+.nv-dots .h {
+  fill: var(--panel);
+  stroke-width: 1.6;
+}
+.nv-dots.off {
+  opacity: 0.12;
+}
+.nv-trend {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+  opacity: 0.55;
+}
+.nv-sel circle {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.nv-sel text {
+  font:
+    500 13px var(--font-mono),
+    monospace;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.nv-hov {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.nv-atlas .bp-tip b {
+  display: block;
+  color: var(--ink);
+  font-weight: 500;
+}
+.blog-body .nv-atlas-read {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+/* 5. GPU lab: explorer and detail card
+   ================================================================================================ */
+.nv-explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.nv-list,
+.nv-card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.nv-list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.blog-body .nv-list-head p {
+  flex: 1 1 auto;
+  margin: 0;
+  font:
+    400 12px var(--font-mono),
+    monospace;
+  color: var(--ink);
+}
+.blog-body .nv-rows {
+  position: relative;
+  height: 640px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  overscroll-behavior: contain;
+}
+.nv-rows li {
+  display: flex;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+.nv-rows li.on {
+  background: var(--panel2);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.nv-rows .pick {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) 44px 98px;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 7px 4px 7px 12px;
+  border: 0;
+  background: none;
+  color: #dcdcd7;
+  text-align: left;
+  font:
+    400 13px/1.35 var(--font-poppins),
+    sans-serif;
+  cursor: pointer;
+}
+.nv-rows .pick:hover .nm,
+.nv-rows .pick[aria-pressed='true'] .nm {
+  color: var(--ink);
+}
+.nv-rows .pick:focus-visible,
+.nv-rows .plus:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+.nv-rows i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.nv-rows .nm {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nv-rows small {
+  display: block;
+  margin-top: 1px;
+  font:
+    400 11px/1.35 var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.nv-rows .yr,
+.nv-rows .val {
+  font:
+    400 12px var(--font-mono),
+    monospace;
+  color: var(--muted);
+  text-align: right;
+}
+.nv-rows .val {
+  color: #dcdcd7;
+}
+.nv-rows .plus {
+  flex: 0 0 40px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  font:
+    400 16px var(--font-mono),
+    monospace;
+  cursor: pointer;
+}
+.nv-rows .plus:hover {
+  color: var(--ink);
+  background: var(--panel2);
+}
+.nv-rows .plus[aria-pressed='true'] {
+  color: var(--accent);
+}
+.blog-body .nv-card {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 16px 18px;
+  box-sizing: border-box;
+}
+.blog-body .nv-card p {
+  margin: 0;
+}
+.blog-body .nv-kick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    400 11px/1.4 var(--font-mono),
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.nv-kick i {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.blog-body .nv-card h4 {
+  margin: 6px 0 2px;
+  font:
+    600 26px/1.1 var(--font-barlow),
+    sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.blog-body .nv-variant,
+.blog-body .nv-arch {
+  font:
+    400 12px/1.5 var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.blog-body .nv-cnote {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #dcdcd7;
+}
+.blog-body .nv-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+  margin: 14px 0 0;
+}
+.nv-specs div {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+.nv-specs dt {
+  font:
+    400 10.5px var(--font-mono),
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.nv-specs dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.nv-ranks {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.blog-body .nv-ranks > p,
+.blog-body .nv-same > p {
+  margin: 0 0 6px;
+  font:
+    400 10.5px var(--font-mono),
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.nv-rank {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) 100px;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0;
+  font:
+    400 12px var(--font-mono),
+    monospace;
+  color: #dcdcd7;
+}
+.nv-rank > span:last-child {
+  text-align: right;
+  color: var(--muted);
+}
+.nv-rank .bar,
+.nv-cmp .bar {
+  display: block;
+  height: 6px;
+  background: #232327;
+}
+.nv-rank .bar b,
+.nv-cmp .bar b {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 0 3px 3px 0;
+}
+.nv-same {
+  margin-top: 14px;
+}
+.blog-body .nv-same ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nv-same li {
+  margin: 0;
+  font-size: 12px;
+}
+.nv-same button {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: #dcdcd7;
+  font:
+    400 12px var(--font-poppins),
+    sans-serif;
+  cursor: pointer;
+}
+.nv-same button:hover,
+.nv-same button:focus-visible {
+  border-color: var(--accent);
+  outline: 0;
+}
+.nv-card-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.blog-body .nv-card-act .rt-btn[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.blog-body .nv-src {
+  margin-top: 12px;
+  font:
+    400 11px/1.5 var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+
+/* 6. Comparison
+   ================================================================================================ */
+.nv-presets {
+  margin: 0 0 12px;
+}
+.nv-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 0 14px;
+}
+.nv-add .nv-field {
+  flex: 1 1 320px;
+}
+.nv-add input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.nv-miss {
+  font:
+    400 12px var(--font-mono),
+    monospace;
+  color: #eb6263;
+}
+.nv-cmp-scroll {
+  overflow-x: auto;
+}
+.nv-cmp {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.nv-cmp thead th {
+  position: relative;
+  padding: 8px 30px 10px 10px;
+  vertical-align: bottom;
+  text-align: left;
+  border-bottom: 1px solid var(--edge);
+}
+.nv-cmp thead td {
+  width: 150px;
+}
+.nv-cmp .nm {
+  display: block;
+  font:
+    600 17px/1.15 var(--font-barlow),
+    sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.nv-cmp thead small {
+  display: block;
+  margin-top: 2px;
+  font:
+    400 11px/1.4 var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.nv-cmp thead button {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+.nv-cmp thead button:hover,
+.nv-cmp thead button:focus-visible {
+  color: var(--ink);
+  outline: 1px solid var(--accent);
+}
+.nv-cmp tbody th {
+  padding: 8px 10px 8px 0;
+  text-align: left;
+  font:
+    400 11px/1.3 var(--font-mono),
+    monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  cursor: help;
+}
+.nv-cmp td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  font:
+    400 13px var(--font-mono),
+    monospace;
+  color: #dcdcd7;
+  vertical-align: top;
+}
+.nv-cmp td .v {
+  margin-right: 6px;
+}
+.nv-cmp td small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.nv-cmp td .bar {
+  margin-top: 6px;
+}
+.nv-cmp td.best .v {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* 7. Architecture strip
+   ================================================================================================ */
+.blog-body .nv-archs {
+  margin-top: 20px;
+  margin-bottom: 28px;
+}
+.blog-body .nv-archs ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 236px;
+  gap: 1px;
+  margin: 0;
+  padding: 0 0 8px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--edge) transparent;
+}
+.nv-archs li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  scroll-snap-align: start;
+}
+.nv-archs li.plan {
+  border-style: dashed;
+  background: none;
+}
+.blog-body .nv-archs p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.blog-body .nv-archs .yrs {
+  font:
+    400 11px var(--font-mono),
+    monospace;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.blog-body .nv-archs h4 {
+  margin: 0;
+  font:
+    600 22px/1.1 var(--font-barlow),
+    sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.blog-body .nv-archs .after {
+  font:
+    400 11px/1.4 var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.blog-body .nv-archs .chips {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.nv-archs .rt-btn {
+  align-self: flex-start;
+}
+
+/* 8. Stack, timelines, tables, terms
+   ================================================================================================ */
+.blog-body .nv-stack {
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+.blog-body .nv-stack ol {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nv-stack li {
+  margin: 0;
+}
+.nv-stack a {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  /* the layers widen toward the bottom, like a pyramid on its base */
+  margin: 0 calc((8 - var(--i)) * 1.4%);
+  background: linear-gradient(90deg, rgba(180, 227, 90, calc(0.03 + var(--i) * 0.012)), var(--panel) 60%);
+  color: #dcdcd7;
+  text-decoration: none;
+}
+.nv-stack a:hover {
+  border-color: var(--accent);
+}
+.nv-stack b {
+  font:
+    600 17px/1.1 var(--font-barlow),
+    sans-serif;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+.nv-stack span {
+  font-size: 13px;
+  line-height: 1.45;
+}
+.nv-stack figcaption,
+.nv-table figcaption {
+  margin-top: 10px;
+  font:
+    400 12px/1.6 var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.blog-body .nv-time {
+  --w: 76px; /* the date column */
+  --g: 16px; /* the gap after it; the line and the dots sit on its right edge */
+  margin: 20px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.blog-body .nv-time.wide {
+  --w: 116px;
+}
+.nv-time li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--w) minmax(0, 1fr);
+  gap: var(--g);
+  margin: 0;
+  padding: 0 0 18px;
+}
+.nv-time li::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: -6px;
+  left: calc(var(--w) + var(--g) - 1px);
+  width: 1px;
+  background: var(--line);
+}
+.nv-time li:last-child::before {
+  display: none;
+}
+.nv-time time {
+  font:
+    500 13px/1.6 var(--font-mono),
+    monospace;
+  color: var(--accent);
+  text-align: right;
+}
+.nv-time li > div {
+  position: relative;
+  padding-left: 16px;
+}
+.nv-time li > div::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.nv-time li.next > div::before {
+  box-shadow: inset 0 0 0 2px var(--muted);
+}
+.nv-time li.next time {
+  color: var(--muted);
+}
+.nv-time b {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+.blog-body .nv-time p {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.blog-body .nv-table {
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+/* a table in the text column: clear the browser's default figure indent */
+.blog-body .nv-table:not(.bp-wide) {
+  margin-left: 0;
+  margin-right: 0;
+}
+.blog-body .nv-table .bp-table {
+  margin: 0;
+}
+/* row headers read as the first column of text, not as column headings */
+.nv-table tbody th {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  text-align: left;
+  vertical-align: top;
+  font:
+    600 14px/1.5 var(--font-poppins),
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+.nv-table tr:last-child th {
+  border-bottom: 0;
+}
+.blog-body .nv-terms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0 0 28px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.nv-terms div {
+  padding: 12px 14px;
+  background: var(--panel);
+}
+.nv-terms dt {
+  font:
+    500 13px var(--font-mono),
+    monospace;
+  color: var(--accent);
+}
+.nv-terms dd {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* 9. Revenue chart
+   ================================================================================================ */
+.nv-rev g.dim > rect:not(.hit) {
+  opacity: 0.45;
+}
+.nv-outlook {
+  fill: none;
+  stroke: #e76624;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+.bp-legend i.dash {
+  height: 0;
+  border-top: 2px dashed #e76624;
+}
+
+/* 10. Bar charts
+   ================================================================================================ */
+.blog-body .nv-bar-rows {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nv-bar-rows li {
+  display: grid;
+  grid-template-columns: minmax(110px, 28%) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 3px 0;
+  transition: opacity 0.15s;
+}
+.nv-bar-rows li.dim {
+  opacity: 0.4;
+}
+.nv-bar-rows .lbl {
+  font:
+    400 12px/1.3 var(--font-mono),
+    monospace;
+  color: #dcdcd7;
+  text-align: right;
+}
+.nv-bar-rows .track {
+  position: relative;
+  height: 20px;
+}
+/* bars start at the axis and round only their data end */
+.nv-bar-rows .bar {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  border-radius: 0 4px 4px 0;
+}
+.nv-bar-rows .val {
+  position: absolute;
+  top: 50%;
+  padding-left: 8px;
+  transform: translateY(-50%);
+  font:
+    400 12px var(--font-mono),
+    monospace;
+  color: var(--ink);
+  white-space: nowrap;
+}
+/* on a long bar the value sits inside its end, in dark text */
+.nv-bar-rows .val.in {
+  padding: 0 8px 0 0;
+  transform: translate(-100%, -50%);
+  color: #0b0b0c;
+}
+.nv-bar-rows .val em {
+  font-style: normal;
+  color: var(--muted);
+}
+.nv-bar-rows .val.in em {
+  color: inherit;
+  opacity: 0.75;
+}
+.blog-body .nv-bars-read {
+  min-height: 3.2em;
+}
+.blog-body .nv-bars-foot {
+  margin: 8px 0 0;
+  font:
+    400 11.5px/1.5 var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+
+/* 11. Rack explorer
+   ================================================================================================ */
+.nv-rack {
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.nv-rack svg {
+  max-width: 300px;
+}
+.nv-rack .frame {
+  fill: #0f0f11;
+  stroke: var(--edge);
+}
+.nv-rack .tray,
+.nv-rack .chip,
+.nv-rack .pipe,
+.nv-rack .spine {
+  cursor: pointer;
+}
+.nv-rack .tray {
+  stroke: #0f0f11;
+  transition: fill 0.15s;
+}
+.nv-rack .tray.cp {
+  fill: #1e1e23;
+}
+.nv-rack .tray.sw {
+  fill: #25252c;
+}
+.nv-rack .tray.pw {
+  fill: #19191d;
+}
+.nv-rack .chip {
+  transition: fill 0.15s;
+}
+.nv-rack .chip.gpu {
+  fill: #33404f;
+}
+.nv-rack .chip.cpu {
+  fill: #45454d;
+}
+.nv-rack .chip.nic,
+.nv-rack .chip.sw {
+  fill: #3a3a44;
+}
+.nv-rack .pipe {
+  fill: #1f3340;
+}
+.nv-rack .spine line {
+  stroke: #3a3a40;
+  stroke-width: 2;
+}
+/* the part being described */
+.nv-rack .tray.on {
+  fill: #2d3a1e;
+}
+.nv-rack .chip.on,
+.nv-rack .tray.sw.on ~ .chip.sw,
+.nv-rack .pipe.on {
+  fill: var(--accent);
+}
+.nv-rack .spine.on line {
+  stroke: var(--accent);
+}
+.nv-rack-side {
+  display: grid;
+  gap: 14px;
+}
+.nv-rack-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.nv-rack-parts button {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: #dcdcd7;
+  font:
+    400 12px var(--font-mono),
+    monospace;
+  cursor: pointer;
+}
+.nv-rack-parts button:hover,
+.nv-rack-parts button:focus-visible {
+  border-color: var(--accent);
+  outline: 0;
+}
+.nv-rack-parts button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.nv-rack-read h5 {
+  margin: 0 0 6px;
+  font:
+    600 20px/1.2 var(--font-barlow),
+    sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.blog-body .nv-rack-read p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.blog-body .nv-rack-read dl {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.nv-rack-read dl div {
+  display: grid;
+  grid-template-columns: minmax(110px, 38%) minmax(0, 1fr);
+  gap: 12px;
+  padding: 7px 10px;
+  background: var(--panel);
+}
+.nv-rack-read dt {
+  font:
+    400 12px/1.5 var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.nv-rack-read dd {
+  margin: 0;
+  font:
+    400 12.5px/1.5 var(--font-mono),
+    monospace;
+  color: var(--ink);
+}
+
+/* 12. Mixture-of-experts demo
+   ================================================================================================ */
+.blog-body .nv-moe-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.nv-moe-tokens li {
+  margin: 0;
+}
+.nv-moe-tokens button {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: #dcdcd7;
+  font:
+    400 13px var(--font-mono),
+    monospace;
+  cursor: pointer;
+}
+.nv-moe-tokens button:hover,
+.nv-moe-tokens button:focus-visible {
+  border-color: var(--accent);
+  outline: 0;
+}
+.nv-moe-tokens button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.nv-moe-grid {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 4px;
+}
+.nv-moe-grid span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  background: #0f0f11;
+  font:
+    400 11px var(--font-mono),
+    monospace;
+  color: #6a6a70;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.nv-moe-grid span.was {
+  background: rgba(180, 227, 90, 0.12);
+  color: var(--muted);
+}
+.nv-moe-grid span.on {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #0b0b0c;
+  font-weight: 600;
+}
+.nv-moe-bar,
+.nv-usd-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* 13. OpenUSD layers demo
+   ================================================================================================ */
+.blog-body .nv-usd-scene {
+  max-width: 620px;
+  margin: 0 auto 14px;
+}
+.nv-usd-scene .floor {
+  stroke: var(--edge);
+  stroke-width: 1.5;
+}
+.nv-usd-scene .belt {
+  fill: #1a1a1e;
+  stroke: var(--edge);
+}
+.nv-usd-scene .roller {
+  fill: #2c2c32;
+}
+.nv-usd-scene .move,
+.nv-usd-scene .turn {
+  transition: transform 0.5s ease;
+}
+.nv-usd-scene .box {
+  stroke: #0f0f11;
+  transition: fill 0.3s;
+}
+.nv-usd-scene .robot {
+  transition:
+    fill 0.3s,
+    stroke 0.3s;
+}
+.nv-usd-scene .boom {
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.nv-usd-scene .grip {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* no layer gives a colour: the schema's fallback is no paint at all */
+.nv-usd-scene .bare {
+  fill: none;
+  stroke: var(--muted);
+  stroke-dasharray: 3 3;
+}
+.nv-usd-scene .bare .boom {
+  stroke-width: 2;
+}
+.nv-usd-scene text {
+  font:
+    400 11px var(--font-mono),
+    monospace;
+  fill: var(--muted);
+}
+.nv-usd-grid {
+  overflow-x: auto;
+}
+/* only phones need telling that the table scrolls */
+.nv-usd-hint {
+  display: none;
+}
+.nv-usd-grid table {
+  width: 100%;
+  min-width: 660px;
+  border-collapse: collapse;
+  font:
+    400 12.5px/1.45 var(--font-mono),
+    monospace;
+}
+.nv-usd-grid th,
+.nv-usd-grid td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.nv-usd-grid code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+.nv-usd-grid thead th {
+  background: var(--panel2);
+  font-weight: 400;
+  color: var(--muted);
+}
+.nv-usd-grid thead th code {
+  display: block;
+  color: var(--ink);
+}
+.nv-usd-grid thead th small {
+  display: block;
+  margin: 2px 0 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.nv-usd-grid thead th.off code,
+.nv-usd-grid thead th.off small {
+  opacity: 0.45;
+}
+.nv-usd-grid .ctl {
+  display: flex;
+  gap: 4px;
+}
+.nv-usd-grid .ctl button {
+  min-width: 32px;
+  min-height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: #dcdcd7;
+  font: inherit;
+  cursor: pointer;
+}
+.nv-usd-grid .ctl button:hover:not(:disabled),
+.nv-usd-grid .ctl button:focus-visible {
+  border-color: var(--accent);
+  outline: 0;
+}
+.nv-usd-grid .ctl button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.nv-usd-grid .ctl button[aria-pressed='false'] {
+  text-decoration: line-through;
+}
+.nv-usd-grid .ctl button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.nv-usd-grid tbody th {
+  font-weight: 400;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.nv-usd-grid tbody th code {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.nv-usd-grid td {
+  color: var(--muted);
+}
+.nv-usd-grid .res {
+  background: rgba(255, 255, 255, 0.025);
+}
+.nv-usd-grid td.res b {
+  display: block;
+  font-weight: 500;
+  color: var(--ink);
+}
+.nv-usd-grid td.res small {
+  font-size: 11px;
+  color: var(--muted);
+}
+/* the opinion that wins, and the ones in switched-off layers */
+.nv-usd-grid td.win {
+  background: rgba(180, 227, 90, 0.14);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--ink);
+}
+.nv-usd-grid td.off {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+.nv-usd-grid tfoot td {
+  padding: 6px 10px 0;
+  border: 0;
+}
+.nv-usd-grid td.nv-usd-axis {
+  display: table-cell;
+  font-size: 11px;
+  color: var(--muted);
+}
+.nv-usd-axis span:last-child {
+  float: right;
+}
+
+/* 14. DLSS pixels demo
+   ================================================================================================ */
+.nv-dlss-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 0 0 16px;
+}
+.blog-body .nv-dlss-frames {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.nv-dlss-frames li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.nv-dlss-frames .grid {
+  --c: 9px;
+  display: grid;
+  grid-template-columns: repeat(12, var(--c));
+  gap: 1px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  background: #0f0f11;
+}
+.nv-dlss-frames li.rendered .grid {
+  border-color: var(--accent);
+}
+.nv-dlss-frames i {
+  display: block;
+  width: var(--c);
+  height: var(--c);
+  background: #2c2c33;
+}
+.nv-dlss-frames i.on {
+  background: var(--accent);
+}
+.nv-dlss-frames small {
+  font:
+    400 11px var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+.nv-legend i.nv-dlss-key {
+  width: 10px;
+  height: 10px;
+  border-radius: 0;
+  background: #2c2c33;
+}
+.nv-legend i.nv-dlss-key.on {
+  background: var(--accent);
+}
+
+/* 15. Three computers
+   ================================================================================================ */
+.blog-body .nv-three {
+  margin-top: 24px;
+  margin-bottom: 28px;
+}
+.blog-body .nv-three ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nv-three li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.nv-three li + li::before {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  left: -21px;
+  transform: translateY(-50%);
+  font:
+    400 16px var(--font-mono),
+    monospace;
+  color: var(--accent);
+}
+.nv-three small {
+  font:
+    400 11px var(--font-mono),
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.nv-three b {
+  font:
+    600 18px/1.2 var(--font-barlow),
+    sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.nv-three span {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #dcdcd7;
+}
+.nv-three figcaption {
+  margin-top: 10px;
+  font:
+    400 12px/1.6 var(--font-mono),
+    monospace;
+  color: var(--muted);
+}
+
+/* 16. Phones and narrow screens
+   ================================================================================================ */
+@media (max-width: 900px) {
+  .nv-explorer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .blog-body .nv-rows {
+    height: 420px;
+  }
+  .blog-body .nv-card {
+    position: static;
+    max-height: none;
+  }
+  .nv-series ol,
+  .blog-body .nv-parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nv-rack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nv-rack svg {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 640px) {
+  .nv-rows .pick {
+    grid-template-columns: 10px minmax(0, 1fr) 84px;
+  }
+  .nv-rows .yr {
+    display: none;
+  }
+  .blog-body .nv-specs,
+  .blog-body .nv-terms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nv-rank {
+    grid-template-columns: 96px minmax(0, 1fr) 92px;
+  }
+  .nv-stack a {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    margin: 0;
+  }
+  .blog-body .nv-time {
+    --w: 56px;
+    --g: 12px;
+  }
+  .blog-body .nv-time.wide {
+    --w: 88px;
+  }
+  .nv-bar-rows li {
+    grid-template-columns: minmax(84px, 34%) minmax(0, 1fr);
+    gap: 8px;
+  }
+  .nv-bar-rows .lbl {
+    font-size: 11px;
+  }
+  .nv-rack-read dl div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .nv-moe-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .nv-dlss-frames .grid {
+    --c: 5px;
+  }
+  .nv-usd-grid table {
+    min-width: 540px;
+    font-size: 11.5px;
+  }
+  .nv-usd-grid th,
+  .nv-usd-grid td {
+    padding: 6px 7px;
+  }
+  .nv-usd-grid tbody th code {
+    display: none;
+  }
+  .nv-usd-hint {
+    display: inline;
+  }
+  .nv-dlss-ctl .gp-seg {
+    width: 100%;
+  }
+  .nv-dlss-ctl .gp-seg > span {
+    flex-basis: 100%;
+    margin: 0 0 2px;
+  }
+  .blog-body .nv-three ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .nv-three li + li::before {
+    content: '↓';
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
