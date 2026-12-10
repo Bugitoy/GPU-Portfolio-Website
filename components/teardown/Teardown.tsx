@@ -18,6 +18,9 @@ export default function Teardown() {
   const { onWheel, onTouchStart, onTouchEnd } = useStepGestures(step);
   const [eduHsOpen, setEduHsOpen] = useState(false);
   const [letterOpen, setLetterOpen] = useState(false);
+  // until the visitor first goes a layer deeper, the Dissect button pulses (phones and tablets) to show the way on
+  const [dissected, setDissected] = useState(false);
+  if (level > 0 && !dissected) setDissected(true);
 
   // phones and tablets scroll the whole page, so a step taken from further down (Dissect, Back, Reassemble, or
   // Restart at the end of the copy) brings the page back to the top, where the scene plays it
@@ -58,7 +61,7 @@ export default function Teardown() {
         </section>
         <FovRail level={level} />
       </div>
-      <Footer level={level} go={go} step={step} />
+      <Footer level={level} go={go} step={step} nudge={!dissected} />
     </div>
   );
 }

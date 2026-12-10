@@ -125,9 +125,23 @@
     padding: 4px 8px;
     z-index: 20;
   }
-  /* the panel's "scroll, swipe, or press" line is for the desktop: here only the buttons change layers */
+  /* the panel's "scroll, swipe, or press" line is for the desktop: here only the buttons change layers, so until the
+     first step deeper the Dissect button sends out a ring instead (transform and opacity only, so no repaint) */
   .panel-copy .hint {
     display: none;
+  }
+  .btn.is-nudge {
+    position: relative;
+  }
+  .btn.is-nudge::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border: 2px solid var(--selection);
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    animation: nudge 2.8s 1.5s ease-out infinite;
   }
   .panel {
     padding-left: 0;
@@ -291,7 +305,8 @@
   .flow,
   .glow,
   .target-ring,
-  .panel-copy {
+  .panel-copy,
+  .btn.is-nudge::after {
     animation: none;
   }
   .zoom-layer,

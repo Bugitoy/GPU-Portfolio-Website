@@ -1,9 +1,10 @@
 import { LAST, LEVELS } from './levels';
 
-type Props = { level: number; go: (n: number) => void; step: (d: number) => void };
+type Props = { level: number; go: (n: number) => void; step: (d: number) => void; nudge: boolean };
 
-// Under the teardown: the legend, a dot per layer, and the Back / Dissect buttons.
-export default function Footer({ level, go, step }: Props) {
+// Under the teardown: the legend, a dot per layer, and the Back / Dissect buttons. nudge makes Dissect pulse
+// (phones and tablets only) until the visitor first goes a layer deeper.
+export default function Footer({ level, go, step, nudge }: Props) {
   const num = String(level + 1).padStart(2, '0');
   return (
     <footer className="site-footer">
@@ -46,7 +47,11 @@ export default function Footer({ level, go, step }: Props) {
           </svg>
           Back
         </button>
-        <button className="btn btn-primary" type="button" onClick={() => (level === LAST ? go(0) : step(1))}>
+        <button
+          className={'btn btn-primary' + (nudge ? ' is-nudge' : '')}
+          type="button"
+          onClick={() => (level === LAST ? go(0) : step(1))}
+        >
           {level === LAST ? 'Reassemble' : 'Dissect'}
           <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 5v14M5 12l7 7 7-7" />

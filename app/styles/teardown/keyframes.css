@@ -3,7 +3,7 @@
  *
  * Every animation the teardown uses. blink: status LEDs · pulse: target rings · flow: carriers crossing the
  * transistor channel · glow: highlighted atoms · panel-in: a panel arriving · pulse-border: the rack target ·
- * spin: fans.
+ * spin: fans · nudge: the ring around Dissect on phones.
  */
 @keyframes blink {
   50% {
@@ -57,5 +57,17 @@
 @keyframes spin {
   to {
     transform: rotateZ(360deg);
+  }
+}
+/* a ring leaves the button's edge and fades about 8px out on every side (the button is about 106×44), then rests */
+@keyframes nudge {
+  0% {
+    opacity: 0.7;
+    transform: none;
+  }
+  45%,
+  100% {
+    opacity: 0;
+    transform: scale(1.15, 1.4);
   }
 }
