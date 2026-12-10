@@ -139,14 +139,6 @@ export const posts: Post[] = [
     body: <RayTracingPost />
   },
   {
-    slug: 'pytorch-tutorial',
-    title: 'Give Me 1 Hour, You Will Build and Train a Neural Network From Scratch',
-    date: '2025-11-08',
-    summary:
-      'A brief overview of how PyTorch works: tensors, autograd, the operations you need, a training loop written from scratch, then the same model rebuilt with torch.nn and torch.optim, and how it all connects to an LLM.',
-    body: <PytorchTutorialPost />
-  },
-  {
     slug: 'gpt-from-scratch',
     title: 'How GPT works, through a small one I trained on Shakespeare',
     date: '2025-10-05',
@@ -158,6 +150,14 @@ export const posts: Post[] = [
       alt: 'The Transformer architecture diagram from Attention Is All You Need beside the title A GPT from scratch'
     },
     body: <GptPost />
+  },
+  {
+    slug: 'pytorch-tutorial',
+    title: 'Give Me 1 Hour, You Will Build and Train a Neural Network From Scratch',
+    date: '2025-09-28',
+    summary:
+      'A brief overview of how PyTorch works: tensors, autograd, the operations you need, a training loop written from scratch, then the same model rebuilt with torch.nn and torch.optim, and how it all connects to an LLM.',
+    body: <PytorchTutorialPost />
   },
   {
     slug: 'study-talk',
