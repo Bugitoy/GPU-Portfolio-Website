@@ -3,6 +3,7 @@ import { CudaPost } from './_cuda/Cuda';
 import { GptPost } from './_gpt/Gpt';
 import { NvidiaDataCenter } from './_nvidia/DataCenter';
 import { NvidiaGpus } from './_nvidia/EveryGpu';
+import { NvidiaGaming } from './_nvidia/Gaming';
 import { NvidiaHub } from './_nvidia/Hub';
 import { NvidiaModels } from './_nvidia/Models';
 import { NvidiaPhysicalAi } from './_nvidia/PhysicalAi';
@@ -91,6 +92,15 @@ export const posts: Post[] = [
       'How OpenUSD builds a scene from layers, with a demo, Omniverse digital twins, Cosmos world models, the Isaac and GR00T robot stack against other simulators, self-driving with DRIVE and Alpamayo, and Earth-2.',
     unlisted: true,
     body: <NvidiaPhysicalAi />
+  },
+  {
+    slug: 'nvidia-gaming',
+    title: 'NVIDIA, part 7: GeForce, RTX and DLSS',
+    date: '2026-12-10',
+    summary:
+      'RT and Tensor cores, every version of DLSS with a demo of how few pixels are really rendered, DLSS against FSR and XeSS, latency, GeForce NOW, and what buying a graphics card in 2026 was like.',
+    unlisted: true,
+    body: <NvidiaGaming />
   },
   {
     slug: 'cuda',
