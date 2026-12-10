@@ -15,7 +15,7 @@
 
 /* 1. Page
    ================================================================================================ */
-/* .blog is its own scroll container, since teardown/responsive.css locks html/body scrolling on mobile */
+/* .blog is its own scroll container, since teardown/responsive.css locks html/body scrolling on landscape phones */
 .blog {
   --accent: #b4e35a;
   --ink: #f2f2ee;

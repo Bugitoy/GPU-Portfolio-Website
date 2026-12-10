@@ -2,8 +2,9 @@ import type React from 'react';
 import { useRef } from 'react';
 
 /**
- * Turns the mouse wheel and swipes into single layer steps. The wheel is desktop only (phones scroll the
- * panel), steps at most once per gesture, and lets a long panel scroll to its end before it steps.
+ * Turns the mouse wheel and swipes into single layer steps, on the desktop layout only: phones and tablets
+ * scroll the page and step with the Back / Dissect buttons. The wheel steps at most once per gesture, and lets
+ * a long panel scroll to its end before it steps.
  */
 export function useStepGestures(step: (d: number) => void) {
   const gesture = useRef({ lastEvent: 0, lastStep: 0, touch: null as { x: number; y: number } | null });
@@ -39,7 +40,7 @@ export function useStepGestures(step: (d: number) => void) {
   function onTouchEnd(e: React.TouchEvent) {
     const g = gesture.current;
     const t = e.changedTouches[0];
-    if (!t || !g.touch) return;
+    if (!t || !g.touch || window.innerWidth <= 980) return;
     const dx = t.clientX - g.touch.x;
     const dy = t.clientY - g.touch.y;
     g.touch = null;

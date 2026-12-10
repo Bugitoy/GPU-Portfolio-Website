@@ -47,18 +47,14 @@
 /* 3. Up to 980px: phones and tablets, stacked
    ================================================================================================ */
 @media (max-width: 980px) {
-  /* phones and tablets: one fixed screen, no page scroll — the scene sits on top, the copy scrolls inside its own
-   panel, and layers change only through Back / Dissect or a swipe on the scene itself */
-  html,
-  body {
-    height: 100%;
-    overflow: hidden;
-    overscroll-behavior: none;
-  }
+  /* phones and tablets: an ordinary scrolling page — the scene on top, the copy under it at full height, and the
+   footer pinned to the bottom of the screen. Scrolling only moves the page; layers change through Back / Dissect.
+   overflow: clip still trims stray overflow but, unlike hidden, leaves the page as the footer's scroller */
   .teardown {
-    height: 100vh;
-    height: 100dvh;
-    min-height: 0;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: clip;
   }
   .site-header {
     padding: 10px 16px;
@@ -74,7 +70,7 @@
   }
   .teardown-grid {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(220px, 46%) minmax(0, 1fr);
+    grid-template-rows: auto auto;
     gap: 4px;
     padding: 0 16px;
   }
@@ -88,8 +84,14 @@
     font-size: 20px;
     text-align: left;
   }
+  /* the scene as wide as the screen, in the world's 640×560 shape, but never more than half the screen tall
+     (small viewport units, so it doesn't resize as the browser's toolbar hides on scroll); it takes no gestures */
   .viewport {
-    touch-action: none;
+    flex: none;
+    aspect-ratio: 640 / 560;
+    max-height: 50vh;
+    max-height: 50svh;
+    touch-action: auto;
   }
   /* phone GPUs: the pulsing glows repaint their whole drawing with a blur filter every frame, so pulse opacity only */
   .target-ring {
@@ -123,42 +125,27 @@
     padding: 4px 8px;
     z-index: 20;
   }
-  /* the scene's own hint replaces the panel's "scroll, swipe, or press" line, since scrolling doesn't change layers here */
+  /* the panel's "scroll, swipe, or press" line is for the desktop: here only the buttons change layers */
   .panel-copy .hint {
     display: none;
-  }
-  .swipe-hint {
-    display: block;
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 4px;
-    text-align: center;
-    white-space: nowrap;
-    font:
-      500 11px var(--font-mono),
-      monospace;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-    z-index: 20;
-    pointer-events: none;
-    animation: panel-in 0.7s 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
   .panel {
     padding-left: 0;
     justify-content: flex-start;
-    -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent);
-    mask-image: linear-gradient(#000 calc(100% - 28px), transparent);
   }
   .panel::before {
     display: none;
   }
+  /* a clear break under the scene, and an end that sits about as far above the footer as the
+     sections sit from each other: the last entry drops the space after its last block, so every layer ends the same */
   .panel-copy {
-    height: 100%;
     max-width: none;
-    padding: 8px 0 32px;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
+    overflow: visible;
+    padding: 24px 0 8px;
+  }
+  .panel-copy > .entry:last-child > :last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
   }
   .panel-title {
     font-size: 32px;
@@ -166,7 +153,11 @@
   .stat b {
     font-size: 24px;
   }
+  /* pinned to the bottom of the screen, so Back / Dissect are in reach however far down the copy has been read */
   .site-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 30;
     grid-template-columns: auto minmax(0, 1fr);
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
     background: rgba(11, 11, 12, 0.95);
@@ -215,8 +206,21 @@
 
 /* 4. Landscape phones
    ================================================================================================ */
-/* landscape phones: too short to stack, so the scene and the copy sit side by side */
+/* landscape phones: too short to stack, so the scene and the copy sit side by side on one fixed screen, as on a
+   desktop: no page scroll, and the copy scrolls inside its own column */
 @media (max-width: 980px) and (orientation: landscape) and (max-height: 560px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .teardown {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
   .site-header {
     padding: 6px 16px;
   }
@@ -224,6 +228,22 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
     gap: 16px;
+  }
+  .viewport {
+    flex: 1;
+    aspect-ratio: auto;
+    max-height: none;
+  }
+  .panel {
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 28px), transparent);
+  }
+  .panel-copy {
+    height: 100%;
+    padding: 8px 0 32px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
   .captions {
     height: 30px;
