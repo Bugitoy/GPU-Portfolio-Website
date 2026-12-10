@@ -5,6 +5,7 @@ import { NvidiaDataCenter } from './_nvidia/DataCenter';
 import { NvidiaGpus } from './_nvidia/EveryGpu';
 import { NvidiaHub } from './_nvidia/Hub';
 import { NV_SERIES } from './_nvidia/series';
+import { NvidiaSoftware } from './_nvidia/Software';
 import { PytorchTutorialPost } from './_pytorch/PytorchTutorial';
 import { RayTracingPost } from './_ray-tracing/RayTracing';
 import { StudyTalkCodebase } from './_study-talk/Codebase';
@@ -61,6 +62,15 @@ export const posts: Post[] = [
       'How NVIDIA’s data center GPUs grew from the V100 to Rubin, a 72-GPU Vera Rubin rack you can explore part by part, NVLink and networking, the Groq 3 LPU, power, and how AMD’s, Google’s and Amazon’s chips compare.',
     unlisted: true,
     body: <NvidiaDataCenter />
+  },
+  {
+    slug: 'nvidia-software',
+    title: 'NVIDIA, part 4: CUDA and the software stack',
+    date: '2026-12-10',
+    summary:
+      'CUDA and the CUDA-X libraries, the two unrelated Tritons, TensorRT-LLM, Dynamo, NeMo and NIM, set against PyTorch, vLLM, SGLang, ROCm and the rest, with GitHub stars for each.',
+    unlisted: true,
+    body: <NvidiaSoftware />
   },
   {
     slug: 'cuda',
