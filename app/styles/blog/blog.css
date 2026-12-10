@@ -138,6 +138,11 @@
   padding: 0;
   border: 0;
 }
+/* a long series (the NVIDIA guide has eight parts) wraps into rows of four */
+.blog-list .blog-parts:has(> li:nth-child(5)) {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
 .blog-parts a {
   display: block;
   box-sizing: border-box;
@@ -291,6 +296,9 @@
   }
   .blog-list .blog-parts {
     grid-auto-flow: row;
+  }
+  .blog-list .blog-parts:has(> li:nth-child(5)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .blog-main {
     padding: 16px 16px 72px;
