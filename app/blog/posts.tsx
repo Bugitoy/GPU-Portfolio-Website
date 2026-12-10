@@ -4,6 +4,7 @@ import { GptPost } from './_gpt/Gpt';
 import { NvidiaDataCenter } from './_nvidia/DataCenter';
 import { NvidiaGpus } from './_nvidia/EveryGpu';
 import { NvidiaHub } from './_nvidia/Hub';
+import { NvidiaModels } from './_nvidia/Models';
 import { NV_SERIES } from './_nvidia/series';
 import { NvidiaSoftware } from './_nvidia/Software';
 import { PytorchTutorialPost } from './_pytorch/PytorchTutorial';
@@ -71,6 +72,15 @@ export const posts: Post[] = [
       'CUDA and the CUDA-X libraries, the two unrelated Tritons, TensorRT-LLM, Dynamo, NeMo and NIM, set against PyTorch, vLLM, SGLang, ROCm and the rest, with GitHub stars for each.',
     unlisted: true,
     body: <NvidiaSoftware />
+  },
+  {
+    slug: 'nvidia-models',
+    title: 'NVIDIA, part 5: Nemotron, open models and agents',
+    date: '2026-12-10',
+    summary:
+      'NVIDIA’s Nemotron models from 8B to 550B parameters, how a hybrid Mamba-Transformer mixture of experts works, how open each family of open models really is, the agent stack around OpenClaw, and the Hugging Face deal.',
+    unlisted: true,
+    body: <NvidiaModels />
   },
   {
     slug: 'cuda',
