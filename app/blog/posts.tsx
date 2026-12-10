@@ -17,7 +17,8 @@ export type Post = {
   date: string; // YYYY-MM-DD
   summary: string; // one or two sentences, shown on /blog and in link previews
   // image in public/, e.g. '/blog/my-post.png'; best at 1200×630. `card` is an optional squarer version (about
-  // 5:4) for the /blog list, where the thumbnail sits beside the text and is as tall as it
+  // 5:4) for the /blog list, where the thumbnail sits beside the text and is as tall as it (taller than 5:4 for a
+  // long series: the NVIDIA guide's entry, with its eight parts, is about 280×435, so its card is 840×1240)
   thumbnail?: { src: string; alt: string; card?: string };
   series?: readonly { slug: string; title: string }[]; // a series' parts, linked from its one card on /blog
   unlisted?: boolean; // left off /blog (later parts of a series), but still published at its URL
@@ -33,6 +34,11 @@ export const posts: Post[] = [
     date: '2026-12-10',
     summary:
       'An eight-part guide to NVIDIA: what it makes and how the pieces fit, an atlas of all 1,070 GPUs it has released that you can filter, sort and compare, its AI racks, CUDA and its AI software set against the alternatives, Nemotron and its open models, physical AI and OpenUSD, GeForce and DLSS, and every major announcement of 2026.',
+    thumbnail: {
+      src: '/blog/nvidia.jpg',
+      card: '/blog/nvidia-card.jpg',
+      alt: 'A scatter plot of 936 NVIDIA GPUs by launch year and transistor count, rising from NV1 at 1 million to Rubin at 336 billion, beside the title A guide to NVIDIA'
+    },
     series: NV_SERIES,
     body: <NvidiaHub />
   },
