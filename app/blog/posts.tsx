@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { CudaPost } from './_cuda/Cuda';
 import { GptPost } from './_gpt/Gpt';
+import { NvidiaGpus } from './_nvidia/EveryGpu';
 import { NvidiaHub } from './_nvidia/Hub';
 import { NV_SERIES } from './_nvidia/series';
 import { PytorchTutorialPost } from './_pytorch/PytorchTutorial';
@@ -41,6 +42,15 @@ export const posts: Post[] = [
     },
     series: NV_SERIES,
     body: <NvidiaHub />
+  },
+  {
+    slug: 'nvidia-gpus',
+    title: 'NVIDIA, part 2: every GPU from NV1 to Rubin',
+    date: '2026-12-10',
+    summary:
+      'All 1,070 GPUs NVIDIA has released, from the 1995 NV1 to the 2026 Rubin, in an atlas you can filter and sort, with a detail card for each GPU, a side-by-side comparison, and the nineteen architectures behind them.',
+    unlisted: true,
+    body: <NvidiaGpus />
   },
   {
     slug: 'cuda',
