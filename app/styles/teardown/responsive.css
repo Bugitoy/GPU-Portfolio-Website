@@ -161,6 +161,10 @@
     margin-bottom: 0;
     padding-bottom: 0;
   }
+  /* the credit's job title is dropped so it fits on one row */
+  .cite-role {
+    display: none;
+  }
   .panel-title {
     font-size: 32px;
   }

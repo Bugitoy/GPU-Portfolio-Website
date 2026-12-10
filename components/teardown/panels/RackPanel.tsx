@@ -15,7 +15,9 @@ export default function RackPanel() {
         </p>
         <blockquote className="quote">
           <p>"The word I have consistently used to describe Lefika is go-getter."</p>
-          <cite>Liz Pawley · Assistant Professor, University of Cincinnati</cite>
+          <cite>
+            Liz Pawley · <span className="cite-role">Assistant Professor, </span>University of Cincinnati
+          </cite>
         </blockquote>
         <dl className="meta">
           <dt>Based</dt>

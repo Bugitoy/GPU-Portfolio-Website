@@ -314,15 +314,15 @@
 
 /* 6. Quotes and the letter
    ================================================================================================ */
+/* flush with the copy, the credit in the accent green; a little more room under it than other blocks get, since the
+   credit's small text otherwise makes the gap below read tighter than the rest */
 .quote {
-  margin: 0 0 18px;
-  padding: 2px 0 2px 16px;
-  border-left: 2px solid var(--accent);
+  margin: 0 0 24px;
 }
 .quote p {
   margin: 0;
   font:
-    italic 400 15px/1.65 var(--font-poppins),
+    400 15px/1.65 var(--font-poppins),
     sans-serif;
   color: #e6e6e1;
 }
@@ -332,7 +332,7 @@
   font:
     normal 400 11.5px/1.5 var(--font-mono),
     monospace;
-  color: var(--muted);
+  color: var(--accent);
   letter-spacing: 0.04em;
 }
 .entry .quote {
