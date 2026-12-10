@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { CudaPost } from './_cuda/Cuda';
 import { GptPost } from './_gpt/Gpt';
+import { NvidiaDataCenter } from './_nvidia/DataCenter';
 import { NvidiaGpus } from './_nvidia/EveryGpu';
 import { NvidiaHub } from './_nvidia/Hub';
 import { NV_SERIES } from './_nvidia/series';
@@ -51,6 +52,15 @@ export const posts: Post[] = [
       'All 1,070 GPUs NVIDIA has released, from the 1995 NV1 to the 2026 Rubin, in an atlas you can filter and sort, with a detail card for each GPU, a side-by-side comparison, and the nineteen architectures behind them.',
     unlisted: true,
     body: <NvidiaGpus />
+  },
+  {
+    slug: 'nvidia-data-center',
+    title: 'NVIDIA, part 3: AI factories, racks and the chips inside them',
+    date: '2026-12-10',
+    summary:
+      'How NVIDIA’s data center GPUs grew from the V100 to Rubin, a 72-GPU Vera Rubin rack you can explore part by part, NVLink and networking, the Groq 3 LPU, power, and how AMD’s, Google’s and Amazon’s chips compare.',
+    unlisted: true,
+    body: <NvidiaDataCenter />
   },
   {
     slug: 'cuda',
