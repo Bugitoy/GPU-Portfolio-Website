@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { CudaPost } from './_cuda/Cuda';
 import { GptPost } from './_gpt/Gpt';
+import { NvidiaHub } from './_nvidia/Hub';
+import { NV_SERIES } from './_nvidia/series';
 import { PytorchTutorialPost } from './_pytorch/PytorchTutorial';
 import { RayTracingPost } from './_ray-tracing/RayTracing';
 import { StudyTalkCodebase } from './_study-talk/Codebase';
@@ -25,6 +27,15 @@ export type Post = {
 // To publish a post, add an entry here, newest first. A series is listed once: its first part carries `series`,
 // and the later parts are `unlisted`.
 export const posts: Post[] = [
+  {
+    slug: 'nvidia',
+    title: 'A guide to NVIDIA: every GPU, the software, the models and what comes next',
+    date: '2026-12-10',
+    summary:
+      'An eight-part guide to NVIDIA: what it makes and how the pieces fit, an atlas of all 1,070 GPUs it has released that you can filter, sort and compare, its AI racks, CUDA and its AI software set against the alternatives, Nemotron and its open models, physical AI and OpenUSD, GeForce and DLSS, and every major announcement of 2026.',
+    series: NV_SERIES,
+    body: <NvidiaHub />
+  },
   {
     slug: 'cuda',
     title: 'How CUDA works, through the NVIDIA course behind my certificate',
