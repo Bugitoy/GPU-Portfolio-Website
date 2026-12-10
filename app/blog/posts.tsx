@@ -115,7 +115,7 @@ export const posts: Post[] = [
   {
     slug: 'cuda',
     title: 'How CUDA works, through the NVIDIA course behind my certificate',
-    date: '2026-12-09',
+    date: '2025-12-15',
     summary:
       'How CUDA runs C++ on a GPU, following NVIDIA’s course from parallel algorithms to streams, kernels, atomics and shared memory, with every example re-run and timed on my laptop’s RTX 5070 Ti, and the Maxwell’s equations simulator I wrote for the certificate.',
     thumbnail: {
