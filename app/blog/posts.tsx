@@ -6,6 +6,7 @@ import { NvidiaGpus } from './_nvidia/EveryGpu';
 import { NvidiaGaming } from './_nvidia/Gaming';
 import { NvidiaHub } from './_nvidia/Hub';
 import { NvidiaModels } from './_nvidia/Models';
+import { NvidiaNews } from './_nvidia/News';
 import { NvidiaPhysicalAi } from './_nvidia/PhysicalAi';
 import { NV_SERIES } from './_nvidia/series';
 import { NvidiaSoftware } from './_nvidia/Software';
@@ -101,6 +102,15 @@ export const posts: Post[] = [
       'RT and Tensor cores, every version of DLSS with a demo of how few pixels are really rendered, DLSS against FSR and XeSS, latency, GeForce NOW, and what buying a graphics card in 2026 was like.',
     unlisted: true,
     body: <NvidiaGaming />
+  },
+  {
+    slug: 'nvidia-news',
+    title: 'NVIDIA, part 8: 2026 and what comes next',
+    date: '2026-12-10',
+    summary:
+      'NVIDIA’s 2026 event by event, its quarterly results, the eleven days in November when Jensen Huang was not its CEO, its deals and roadmap, and the dates to watch in 2027.',
+    unlisted: true,
+    body: <NvidiaNews />
   },
   {
     slug: 'cuda',
