@@ -13,7 +13,8 @@ import VaporChamber from './card/VaporChamber';
 // the same camera and move as one, so the picture is the same, but each scene depth-sorts only its own faces. A
 // browser sorts a 3D scene by cutting every face along the plane of every other face: with all 181 faces in one
 // scene that came to about 12,000 pieces to draw on every frame, which phones could not keep up with. The camera
-// is always above the card, so stacking the scenes bottom part first puts them in the right order without sorting.
+// is always above the card, so stacking the scenes bottom part first puts them in the right order without sorting
+// (card.css restacks them for the one flight where the parts pass each other).
 export default function Card({ pos }: { pos: string }) {
   return (
     <>
