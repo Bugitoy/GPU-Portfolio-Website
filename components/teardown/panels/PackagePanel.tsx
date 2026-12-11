@@ -61,25 +61,6 @@ export default function PackagePanel() {
             View code ↗
           </a>
         </div>
-        <div className="entry">
-          <div className="entry-head">
-            <h3>
-              This portfolio <span className="tag">In progress</span>
-            </h3>
-          </div>
-          <p className="entry-org">A GPU teardown, from datacenter rack to atoms</p>
-          <ul className="bullets">
-            <li>A scroll-driven site that takes one GPU apart layer by layer, with my story told along the way.</li>
-          </ul>
-          <a
-            className="entry-link"
-            href="https://github.com/Bugitoy/GPU-Portfolio-Website"
-            target="_blank"
-            rel="noopener"
-          >
-            View code ↗
-          </a>
-        </div>
       </div>
     </>
   );

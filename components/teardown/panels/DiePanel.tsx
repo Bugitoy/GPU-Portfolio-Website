@@ -8,6 +8,24 @@ export default function DiePanel() {
         <p className="subtitle">GPU &amp; web · thinking in parallel</p>
         <div className="entry">
           <div className="entry-head">
+            <h3>This portfolio</h3>
+            <span className="entry-date">Oct – Dec 2026</span>
+          </div>
+          <p className="entry-org">A GPU teardown, from datacenter rack to atoms</p>
+          <ul className="bullets">
+            <li>A scroll-driven site that takes one GPU apart layer by layer, with my story told along the way.</li>
+          </ul>
+          <a
+            className="entry-link"
+            href="https://github.com/Bugitoy/GPU-Portfolio-Website"
+            target="_blank"
+            rel="noopener"
+          >
+            View code ↗
+          </a>
+        </div>
+        <div className="entry">
+          <div className="entry-head">
             <h3>CUDA-Accelerated Maxwell Equation Simulator</h3>
             <span className="entry-date">Sep – Oct 2025</span>
           </div>
