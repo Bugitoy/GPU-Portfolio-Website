@@ -18,6 +18,11 @@
   position: absolute;
   inset: 0;
   transform-origin: 0 0;
+}
+/* the camera */
+.card-stage {
+  position: absolute;
+  inset: 0;
   perspective: 200cqw;
   perspective-origin: 50% 50%;
 }

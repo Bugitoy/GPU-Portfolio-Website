@@ -12,13 +12,15 @@ export default function Card({ pos }: { pos: string }) {
   return (
     <>
       <div className={`layer-card ${pos}`}>
-        <div className="card-3d">
-          <Pcb />
-          <Bracket />
-          <VaporChamber />
-          <Fins />
-          <Fans />
-          <Shroud />
+        <div className="card-stage">
+          <div className="card-3d">
+            <Pcb />
+            <Bracket />
+            <VaporChamber />
+            <Fins />
+            <Fans />
+            <Shroud />
+          </div>
         </div>
       </div>
       <CardLabels />
