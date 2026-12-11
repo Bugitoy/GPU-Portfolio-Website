@@ -26,7 +26,7 @@ export default function BoardPanel() {
         <div className="entry">
           <div className="entry-head">
             <h3>Graphics Engineer</h3>
-            <span className="entry-date">Jan – May 2026</span>
+            <span className="entry-date">Jan – Apr 2026</span>
           </div>
           <p className="entry-org">Experiential Exploratory Program · University of Cincinnati</p>
           <ul className="bullets">
