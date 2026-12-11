@@ -113,6 +113,14 @@ export default function TransistorPanel() {
           <p className="entry-org">NVIDIA</p>
           <ul className="bullets">
             <li>
+              Ported C++ code to the GPU with parallel algorithms, then wrote custom CUDA kernels, using atomics, shared
+              memory and cooperative algorithms to optimize a parallel histogram.
+            </li>
+            <li>
+              Overlapped compute with data transfers using CUDA streams and pinned memory, and profiled the results with
+              Nsight Systems and NVTX.
+            </li>
+            <li>
               GPU-accelerated heat-conduction and Maxwell's-equations simulators — the Maxwell work is on Layer 06.
             </li>
           </ul>
