@@ -8,7 +8,7 @@ export default function DiePanel() {
         <p className="subtitle">GPU &amp; web · thinking in parallel</p>
         <div className="entry">
           <div className="entry-head">
-            <h3>This portfolio</h3>
+            <h3>GPU Portfolio Website</h3>
             <span className="entry-date">Oct – Dec 2026</span>
           </div>
           <p className="entry-org">A GPU teardown, from datacenter rack to atoms</p>
