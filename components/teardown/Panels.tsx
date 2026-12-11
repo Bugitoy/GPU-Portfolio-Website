@@ -17,10 +17,9 @@ type Props = {
   toggleEduHs: () => void;
   letterOpen: boolean;
   toggleLetter: () => void;
-  restart: () => void;
 };
 
-export default function Panels({ level, eduHsOpen, toggleEduHs, letterOpen, toggleLetter, restart }: Props) {
+export default function Panels({ level, eduHsOpen, toggleEduHs, letterOpen, toggleLetter }: Props) {
   switch (level) {
     case 0:
       return <RackPanel />;
@@ -41,6 +40,6 @@ export default function Panels({ level, eduHsOpen, toggleEduHs, letterOpen, togg
     case 8:
       return <TransistorPanel />;
     default:
-      return <AtomsPanel letterOpen={letterOpen} toggleLetter={toggleLetter} restart={restart} />;
+      return <AtomsPanel letterOpen={letterOpen} toggleLetter={toggleLetter} />;
   }
 }

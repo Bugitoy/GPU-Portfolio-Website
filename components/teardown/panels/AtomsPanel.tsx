@@ -1,14 +1,6 @@
 import { EMAIL_HREF } from '../../contact';
 
-export default function AtomsPanel({
-  letterOpen,
-  toggleLetter,
-  restart
-}: {
-  letterOpen: boolean;
-  toggleLetter: () => void;
-  restart: () => void;
-}) {
+export default function AtomsPanel({ letterOpen, toggleLetter }: { letterOpen: boolean; toggleLetter: () => void }) {
   return (
     <>
       <div className="panel-copy">
@@ -101,9 +93,6 @@ export default function AtomsPanel({
             <a className="btn" href="https://www.linkedin.com/in/lefikamoalosi/" target="_blank" rel="noopener">
               LinkedIn
             </a>
-            <button className="btn" type="button" onClick={restart}>
-              Reassemble
-            </button>
           </div>
         </div>
       </div>

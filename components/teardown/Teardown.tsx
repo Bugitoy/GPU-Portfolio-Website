@@ -22,8 +22,8 @@ export default function Teardown() {
   const [dissected, setDissected] = useState(false);
   if (level > 0 && !dissected) setDissected(true);
 
-  // phones and tablets scroll the whole page, so a step taken from further down (Dissect, Back, Reassemble, or
-  // Restart at the end of the copy) brings the page back to the top, where the scene plays it
+  // phones and tablets scroll the whole page, so a step taken from further down (Dissect, Back or Reassemble)
+  // brings the page back to the top, where the scene plays it
   const shownLevel = useRef(level);
   useEffect(() => {
     if (shownLevel.current === level) return;
@@ -56,7 +56,6 @@ export default function Teardown() {
             toggleEduHs={() => setEduHsOpen((open) => !open)}
             letterOpen={letterOpen}
             toggleLetter={() => setLetterOpen((open) => !open)}
-            restart={() => go(0)}
           />
         </section>
         <FovRail level={level} />
