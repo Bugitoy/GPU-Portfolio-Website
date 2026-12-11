@@ -131,9 +131,12 @@
     opacity 0.9s ease,
     visibility 0s 2.1s;
 }
+/* the hidden rack's status LEDs are among them: their blink runs on the page's main thread, and left running it kept
+   that thread busy on every frame of the card's own steps */
 .zoom-layer:not(.is-active) *,
 .layer-card:not(.is-active) *,
 .world:not(.level-0) .rack-target,
+.world:not(.level-0):not(.from-0) .rack-scene *,
 .world[data-zoom] * {
   animation-play-state: paused;
 }
