@@ -336,6 +336,11 @@
   overflow-y: auto;
   list-style: none;
   overscroll-behavior: contain;
+  /* scrolls without a bar: the row cut off at the bottom already shows there is more */
+  scrollbar-width: none;
+}
+.blog-body .nv-rows::-webkit-scrollbar {
+  display: none;
 }
 .nv-rows li {
   display: flex;
