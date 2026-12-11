@@ -110,7 +110,7 @@ export default function TransistorPanel() {
             <h3>Accelerated Computing in Modern CUDA C++</h3>
             <span className="entry-date">Sep 2025</span>
           </div>
-          <p className="entry-org">Certificate of Competency · NVIDIA</p>
+          <p className="entry-org">NVIDIA</p>
           <ul className="bullets">
             <li>
               GPU-accelerated heat-conduction and Maxwell's-equations simulators — the Maxwell work is on Layer 06.
@@ -122,7 +122,7 @@ export default function TransistorPanel() {
             <h3>AWS re/Start Graduate</h3>
             <span className="entry-date">Apr – Jun 2024</span>
           </div>
-          <p className="entry-org">Amazon Web Services · cloud fundamentals</p>
+          <p className="entry-org">Amazon Web Services</p>
           <ul className="chips" style={{ marginTop: '8px' }}>
             <li className="chip">EC2</li>
             <li className="chip">Lambda</li>
