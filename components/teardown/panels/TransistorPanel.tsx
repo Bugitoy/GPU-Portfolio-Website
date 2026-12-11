@@ -79,6 +79,20 @@ export default function TransistorPanel() {
         <p className="subtitle">Formal training credentials</p>
         <div className="entry">
           <div className="entry-head">
+            <h3>Diffusion and Autoregressive Models</h3>
+            <span className="entry-date">Dec 2026</span>
+          </div>
+          <p className="entry-org">Massachusetts Institute of Technology</p>
+          <ul className="bullets">
+            <li>
+              Built and compared VAEs, GANs, diffusion and flow-matching models, and autoregressive models, weighing
+              diffusion sampling steps against sample quality and compute cost.
+            </li>
+            <li>Designed, ran and wrote up an original controlled experiment as the course capstone.</li>
+          </ul>
+        </div>
+        <div className="entry">
+          <div className="entry-head">
             <h3>Accelerated Computing in Modern CUDA C++</h3>
             <span className="entry-date">Sep 2025</span>
           </div>
