@@ -8,6 +8,23 @@ export default function BoardPanel() {
         <p className="subtitle">The traces everything else runs on</p>
         <div className="entry">
           <div className="entry-head">
+            <h3>Undergraduate Researcher</h3>
+            <span className="entry-date">Dec 2026 – Present</span>
+          </div>
+          <p className="entry-org">Interactive Visual Computing Lab · The Ohio State University</p>
+          <ul className="bullets">
+            <li>
+              Research in scientific visualization, 3D reconstruction and applied AI under Dr. Jian Chen.
+            </li>
+            <li>
+              Evaluating and quantifying 3D generative reconstruction algorithms, such as Meshy, on scientific vector field
+              visualizations.
+            </li>
+            <li>Collaborating on AI-based image similarity methods using the VisImageNavigator dataset.</li>
+          </ul>
+        </div>
+        <div className="entry">
+          <div className="entry-head">
             <h3>Graphics Engineer</h3>
             <span className="entry-date">Jan – May 2026</span>
           </div>
