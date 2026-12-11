@@ -79,6 +79,20 @@ export default function TransistorPanel() {
         <p className="subtitle">Formal training credentials</p>
         <div className="entry">
           <div className="entry-head">
+            <h3>Neural Network Architectures</h3>
+            <span className="entry-date">Dec 2026</span>
+          </div>
+          <p className="entry-org">Massachusetts Institute of Technology</p>
+          <ul className="bullets">
+            <li>
+              Built and compared convolutional networks, transformers and graph neural networks in PyTorch, matching
+              each architecture to image, sequence and graph data.
+            </li>
+            <li>Ran model comparisons to judge where each architecture works well, where it falls short, and why.</li>
+          </ul>
+        </div>
+        <div className="entry">
+          <div className="entry-head">
             <h3>Diffusion and Autoregressive Models</h3>
             <span className="entry-date">Dec 2026</span>
           </div>
