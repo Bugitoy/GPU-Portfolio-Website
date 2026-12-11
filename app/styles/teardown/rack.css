@@ -129,6 +129,9 @@
   background: linear-gradient(#2e6a4a, #1b3d2b);
   border-top: 2px solid #c9a245;
 }
+.dimm-edge {
+  background: #c9a245;
+}
 .psu-top {
   background: linear-gradient(90deg, #2a2b2f, #1e1f22);
   border: 1px solid #3a3b40;

@@ -6,6 +6,8 @@ const GPUS = [-11.25, -3.75, 3.75, 11.25];
 const PICKED = 2;
 // three DIMMs either side of each CPU
 const DIMMS = [-14.375, -13.5938, -12.8125, -2.1875, -1.4062, -0.625, 0.625, 1.4062, 2.1875, 12.8125, 13.5938, 14.375];
+// how thick a DIMM is, seen from above
+const DIMM_EDGE = 0.16;
 
 function ServerGpu({ x, picked }: { x: number; picked: boolean }) {
   const lifts = picked ? ' picked-gpu' : '';
@@ -259,6 +261,19 @@ export default function Drawer() {
           x={-4.0625}
           y={-1.25}
           transform={`translate3d(${cqw(x)},1.0938cqw,-25.7812cqw) rotateY(90deg)`}
+        />
+      ))}
+      {/* each DIMM's top edge. A stick is one flat face, and the camera passes straight over the sticks as it
+          comes down on the drawer: without an edge to look at, they thin to nothing for a few frames */}
+      {DIMMS.map((x) => (
+        <Face
+          key={x}
+          className="dimm-edge"
+          w={DIMM_EDGE}
+          h={8.125}
+          x={0}
+          y={-4.0625}
+          transform={`translate3d(${cqw(x)},-0.1562cqw,-25.7812cqw) rotateX(90deg)`}
         />
       ))}
       <div
