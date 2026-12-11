@@ -336,20 +336,30 @@
   overflow-y: auto;
   list-style: none;
   overscroll-behavior: contain;
-  /* a thin dark bar, as on the architecture strip, instead of the browser's light one */
-  scrollbar-width: thin;
-  scrollbar-color: var(--edge) transparent;
 }
-/* Safari ignores scrollbar-color, so it gets the same bar this way */
+/* a dark bar in the architecture strip's grey instead of the browser's light one. Chrome and Safari draw it here, a
+   little wider and with a minimum length, since with over a thousand rows the browser's own thumb is a sliver;
+   Firefox can't size it, so it only takes the colors */
 .blog-body .nv-rows::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
 }
 .blog-body .nv-rows::-webkit-scrollbar-track {
   background: transparent;
 }
 .blog-body .nv-rows::-webkit-scrollbar-thumb {
+  min-height: 48px;
   background: var(--edge);
-  border-radius: 4px;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background-clip: padding-box;
+}
+.blog-body .nv-rows::-webkit-scrollbar-thumb:hover {
+  background-color: #4a4a52;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .blog-body .nv-rows {
+    scrollbar-color: var(--edge) transparent;
+  }
 }
 .nv-rows li {
   display: flex;
