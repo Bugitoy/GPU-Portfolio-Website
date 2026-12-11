@@ -24,7 +24,7 @@ export const LEVELS: Level[] = [
 
 export const LAST = LEVELS.length - 1;
 
-// the card stays one 3D scene (.layer-card) through layer 3; layers 4+ are matched-geometry zoom layers
+// the card stays one 3D layer (.layer-card) through layer 3; layers 4+ are matched-geometry zoom layers
 export const FIRST_ZOOM = 4;
 
 // the element a layer is drawn in
