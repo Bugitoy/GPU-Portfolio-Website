@@ -19,8 +19,9 @@
   inset: 0;
   transform-origin: 0 0;
 }
-/* the camera. It is this box, not the card inside it, that fades the card in as it leaves the rack and out as it goes
-   back, so the card can be drawn in pieces and still fade as one solid card */
+/* the camera. The card's parts are drawn as several .card-3d scenes stacked in this box (see Card.tsx), so it is
+   the box, not each scene, that fades the card in as it leaves the rack and out as it goes back: one solid card,
+   where scenes fading on their own would show the parts through each other */
 .card-stage {
   position: absolute;
   inset: 0;
@@ -38,10 +39,11 @@
 .from-0:not(.level-0) .card-stage {
   transition-delay: 1.05s;
 }
-/* the card's own opacity only ever moves between 0.999 and 1, in step with the stage's fade. That is invisible, but a
-   browser draws a 3D scene flat while its opacity is changing (Chrome from the moment the change is scheduled, delay
-   included), and that is what lays the card flat as it flies back into its slot. The card did that when it faded by
-   itself, and this keeps it */
+/* every scene has the same box and the same transform, so they move as one card. A scene's opacity only ever moves
+   between 0.999 and 1, in step with the stage's fade. That is invisible, but a browser draws a 3D scene flat while
+   its opacity is changing (Chrome from the moment the change is scheduled, delay included), and that is what lays
+   the card flat as it flies back into its slot. The card did that when it was one scene fading by itself, and this
+   keeps it */
 .card-3d {
   position: absolute;
   left: 4.6875%;
