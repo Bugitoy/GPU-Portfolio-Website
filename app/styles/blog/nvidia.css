@@ -336,11 +336,20 @@
   overflow-y: auto;
   list-style: none;
   overscroll-behavior: contain;
-  /* scrolls without a bar: the row cut off at the bottom already shows there is more */
-  scrollbar-width: none;
+  /* a thin dark bar, as on the architecture strip, instead of the browser's light one */
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
 }
+/* Safari ignores scrollbar-color, so it gets the same bar this way */
 .blog-body .nv-rows::-webkit-scrollbar {
-  display: none;
+  width: 8px;
+}
+.blog-body .nv-rows::-webkit-scrollbar-track {
+  background: transparent;
+}
+.blog-body .nv-rows::-webkit-scrollbar-thumb {
+  background: var(--edge);
+  border-radius: 4px;
 }
 .nv-rows li {
   display: flex;
