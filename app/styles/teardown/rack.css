@@ -79,8 +79,14 @@
 .rack-front {
   box-shadow: 0 0 0 1px #2c2d31;
 }
-.neighbor {
-  filter: brightness(0.55);
+/* the neighbours at 55% brightness: a 45% black layer over each face and its 1px edge multiplies every colour by .55,
+   as filter: brightness(.55) would. A filter on a 3D face costs the GPU an extra offscreen pass on every frame, one
+   for each face in view; this is painted into the face itself */
+.neighbor::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: rgba(0, 0, 0, 0.45);
 }
 .rack-top {
   background: linear-gradient(#1b1c1f, #121315);
