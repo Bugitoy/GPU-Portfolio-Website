@@ -93,6 +93,9 @@ export default function AtomsPanel({ letterOpen, toggleLetter }: { letterOpen: b
             <a className="btn" href="https://www.linkedin.com/in/lefikamoalosi/" target="_blank" rel="noopener">
               LinkedIn
             </a>
+            <a className="btn" href="https://github.com/Bugitoy" target="_blank" rel="noopener">
+              GitHub
+            </a>
           </div>
         </div>
       </div>
