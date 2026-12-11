@@ -46,6 +46,12 @@ export default function Rack() {
               <use href="#dcu" x="10" y="429" />
               <rect x="1" y="1" width="218" height="468" fill="none" stroke="#2C2D31" strokeWidth="2" />
             </g>
+            {/* our cabinet's front with the drawer's slot cut out of it. The opening is the inside of the drawer
+                (between its side walls, from its floor to just under its rim) and no bigger, so the closed drawer's
+                front panel covers it from every angle the camera takes and nothing but the drawer shows through */}
+            <clipPath id="dcslot">
+              <path clipRule="evenodd" d="M0 0H220V470H0Z M12 245H208V274H12Z" />
+            </clipPath>
             <g id="gbl">
               <path d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" fill="#3E4146" transform="rotate(0)" />
               <path d="M28 -6 C60 -30 92 -40 112 -18 C96 -8 70 2 30 10 Z" fill="#3E4146" transform="rotate(51.4286)" />

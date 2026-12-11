@@ -22,9 +22,18 @@ function Cabinet({ x, neighbour }: { x: number; neighbour: boolean }) {
         }}
       >
         <svg viewBox="0 0 220 470" preserveAspectRatio="none">
-          <use href="#dcrf" />
-          {/* the open slot our server drawer slides out of */}
-          {!neighbour && <rect x="9" y="243" width="202" height="32" fill="#040405" />}
+          {neighbour ? (
+            <use href="#dcrf" />
+          ) : (
+            // The slot our server drawer slides out of: a black surround with a real opening in it (the #dcslot
+            // clip in Rack.tsx), so the drawer's contents are seen through it as they come out from under the
+            // unit above. Painted solid, the front hid them until they crossed it and then sliced them where they
+            // crossed, so for a few frames the heatsinks and DIMMs came out in pieces.
+            <g clipPath="url(#dcslot)">
+              <use href="#dcrf" />
+              <rect x="9" y="243" width="202" height="32" fill="#040405" />
+            </g>
+          )}
         </svg>
       </div>
       <Face
