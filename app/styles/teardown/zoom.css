@@ -131,12 +131,14 @@
     opacity 0.9s ease,
     visibility 0s 2.1s;
 }
-/* the hidden rack's status LEDs are among them: their blink runs on the page's main thread, and left running it kept
-   that thread busy on every frame of the card's own steps */
+/* the rack's two (its status LEDs and the pulse around our server's slot) stop as soon as it starts to open. The LEDs
+   blink on the page's main thread, and left running they restyled the page and recommitted every layer on every
+   frame of the rack opening, of the card's own steps and of the card at rest; held for the second the rack is still
+   in view, they don't look any different. They are named rather than matched with *: a rule ending in * under the
+   world's level class makes every step restyle the whole scene before its first frame */
 .zoom-layer:not(.is-active) *,
 .layer-card:not(.is-active) *,
-.world:not(.level-0) .rack-target,
-.world:not(.level-0):not(.from-0) .rack-scene *,
+.world:not(.level-0) .rack-scene :is(.blink, .rack-target),
 .world[data-zoom] * {
   animation-play-state: paused;
 }
