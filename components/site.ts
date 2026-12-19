@@ -1,5 +1,5 @@
 // Where the site lives and who it is about: used for canonical URLs, the sitemap and search engines' structured data.
-export const SITE_URL = 'https://lefika-moalosi.vercel.app';
+export const SITE_URL = 'https://www.lefikatheboy.com';
 
 // the person the site is about, as schema.org data (rendered as JSON-LD on the home page)
 export const PERSON = {
